@@ -1,0 +1,86 @@
+/** Aqueous Atelier: a calm, structured footer that keeps placeholder business information explicit. */
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "wouter";
+import { BrandMark } from "@/components/BrandMark";
+import { businessConfig } from "@/config/business";
+
+const footerLinks = [
+  {
+    title: "Company",
+    links: [
+      ["About", "/about"],
+      ["Services", "/services"],
+      ["Contact", "/contact"],
+    ],
+  },
+  {
+    title: "Services",
+    links: [
+      ["Laundry", "/services"],
+      ["Dry Cleaning", "/services"],
+      ["Iron & Press", "/services"],
+      ["Premium Care", "/services"],
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      ["FAQ", "/faq"],
+      ["Privacy Policy", "/privacy"],
+      ["Terms & Conditions", "/terms"],
+    ],
+  },
+];
+
+export function Footer() {
+  return (
+    <footer className="bg-[#102B46] text-white">
+      <div className="container py-16 sm:py-20">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr] lg:gap-20">
+          <div>
+            <BrandMark className="[&_span]:text-white" />
+            <p className="mt-6 max-w-xs font-display text-3xl leading-none tracking-[-0.055em] text-white/90">
+              Fresh Clothes. <em className="text-[#8FC1FF]">Zero Hassle.</em>
+            </p>
+            <p className="mt-6 max-w-sm text-sm leading-6 text-white/62">
+              A polished customer-facing prototype for a future-ready doorstep laundry experience.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3">
+            {footerLinks.map((group) => (
+              <div key={group.title}>
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8FC1FF]">{group.title}</p>
+                <div className="mt-4 grid gap-3">
+                  {group.links.map(([label, href]) => (
+                    <Link key={label} href={href} className="text-sm text-white/70 transition-colors hover:text-white">
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-14 grid gap-6 border-t border-white/12 pt-7 sm:grid-cols-[1fr_auto] sm:items-end">
+          <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-white/70">
+            <a href={`tel:${businessConfig.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-white">
+              {businessConfig.phone}
+            </a>
+            <a href={`mailto:${businessConfig.email}`} className="transition-colors hover:text-white">
+              {businessConfig.email}
+            </a>
+          </div>
+          <div className="flex gap-4 text-sm text-white/70">
+            {["Instagram", "Facebook", "WhatsApp"].map((social) => (
+              <span key={social} className="inline-flex items-center gap-1">
+                {social} <ArrowUpRight className="h-3 w-3" />
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
