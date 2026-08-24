@@ -73,6 +73,18 @@ describe("Phase C Supabase authentication and RLS", () => {
     expect(primaryAddressError).toBeNull();
     expect(primaryAddress?.user_id).toBe(generated.user.id);
 
+    const { data: updatedProfile, error: updatedProfileError } = await restoredClient.from("profiles").update({ full_name: "Phase C Profile Updated", phone: "+919876543210" }).eq("id", generated.user.id).select("full_name, phone").single();
+    expect(updatedProfileError).toBeNull();
+    expect(updatedProfile).toMatchObject({ full_name: "Phase C Profile Updated", phone: "+919876543210" });
+
+    const { data: updatedAddress, error: updatedAddressError } = await restoredClient.from("addresses").update({ label: "Primary updated", city: "Development City" }).eq("id", primaryAddress!.id).eq("user_id", generated.user.id).select("label, city").single();
+    expect(updatedAddressError).toBeNull();
+    expect(updatedAddress).toMatchObject({ label: "Primary updated", city: "Development City" });
+
+    const { data: publicCatalog, error: publicCatalogError } = await createClient(url, anonKey, { auth: { autoRefreshToken: false, persistSession: false } }).from("services").select("id, name").eq("is_active", true);
+    expect(publicCatalogError).toBeNull();
+    expect(publicCatalog).toEqual([]);
+
     const { data: secondaryAddress, error: secondaryAddressError } = await admin.from("addresses").insert(address(secondUser.user!.id, "Secondary test")).select("id, user_id").single();
     expect(secondaryAddressError).toBeNull();
 
