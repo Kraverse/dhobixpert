@@ -1,3 +1,5 @@
+"use client";
+
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import About from "@/pages/About";

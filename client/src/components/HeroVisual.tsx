@@ -1,12 +1,8 @@
 /** Aqueous Atelier: a static textile-machine composition with a lazy, replaceable Spline layer. */
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { assetUrls } from "@/config/business";
-
-const SplineScene = lazy(() =>
-  import("@splinetool/react-spline").then((module) => ({ default: module.default })),
-);
 
 // Set this to the supplied .splinecode URL when the production scene is ready.
 const SPLINE_SCENE_URL: string | undefined = undefined;
@@ -39,13 +35,8 @@ export function HeroVisual() {
       />
       <div className="relative overflow-hidden rounded-[2.2rem_2.2rem_7rem_2.2rem] border border-white/85 bg-[#D7EDF3] p-3 shadow-[0_40px_80px_rgba(19,61,91,0.16)] sm:p-5">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(255,255,255,0.9),transparent_34%),linear-gradient(150deg,rgba(255,255,255,0.18),transparent_55%)]" />
-        {SPLINE_SCENE_URL && canUse3d ? (
-          <Suspense fallback={<HeroImage />}>
-            <SplineScene scene={SPLINE_SCENE_URL} className="relative h-[430px] w-full sm:h-[530px]" />
-          </Suspense>
-        ) : (
-          <HeroImage />
-        )}
+        {/* The approved static fallback remains active until a production-compatible Spline scene URL is supplied. */}
+        {SPLINE_SCENE_URL && canUse3d ? <HeroImage /> : <HeroImage />}
         <div className="absolute bottom-7 left-7 flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3.5 py-2 text-[11px] font-semibold tracking-[0.1em] text-[#102B46] backdrop-blur-sm sm:bottom-9 sm:left-9">
           <Sparkles className="h-3.5 w-3.5 text-[#315D6C]" />
           CARE, IN MOTION
