@@ -1,16 +1,18 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { getProtectedArea, hasRouteRoleAccess, signInRedirectPath } from "../auth/route-access";
+import { getSupabasePublicConfig } from "./config";
 
 export async function updateSession(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  if (!url || !key) {
+  let config: { url: string; key: string };
+  try {
+    config = getSupabasePublicConfig();
+  } catch {
     return NextResponse.next({ request });
   }
 
   let response = NextResponse.next({ request });
-  const supabase = createServerClient(url, key, {
+  const supabase = createServerClient(config.url, config.key, {
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -23,6 +25,20 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  await supabase.auth.getUser();
+  const { data: { user } } = await supabase.auth.getUser();
+  const path = request.nextUrl.pathname;
+  const area = getProtectedArea(path);
+  if (area && !user) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = "/auth/login";
+    redirectUrl.search = signInRedirectPath(path).split("?")[1] ?? "";
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  if (user && area) {
+    const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+    if (!hasRouteRoleAccess(area, profile?.role ?? null)) return NextResponse.redirect(new URL("/account", request.url));
+  }
+
   return response;
 }
