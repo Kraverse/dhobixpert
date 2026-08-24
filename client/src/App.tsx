@@ -1,6 +1,14 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import About from "@/pages/About";
+import Book from "@/pages/Book";
+import Contact from "@/pages/Contact";
+import Faq from "@/pages/Faq";
+import HowItWorks from "@/pages/HowItWorks";
+import { Legal } from "@/pages/Legal";
 import NotFound from "@/pages/NotFound";
+import Services from "@/pages/Services";
+import Tracking from "@/pages/Tracking";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -11,6 +19,15 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/services"} component={Services} />
+      <Route path={"/how-it-works"} component={HowItWorks} />
+      <Route path={"/about"} component={About} />
+      <Route path={"/contact"} component={Contact} />
+      <Route path={"/faq"} component={Faq} />
+      <Route path={"/book"} component={Book} />
+      <Route path={"/tracking"} component={Tracking} />
+      <Route path={"/privacy"} component={() => <Legal type="privacy" />} />
+      <Route path={"/terms"} component={() => <Legal type="terms" />} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
