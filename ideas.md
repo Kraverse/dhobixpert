@@ -88,3 +88,9 @@ The logo combines a compact **folded-fabric droplet** mark with a bespoke-style 
 ## Signature Brand Color
 
 **Rinse Blue — #1D67E8**. A confident blue that signals a clean, dependable interaction wherever the customer can take action.
+
+## Style Decisions
+
+- Prototype reassurance belongs only beside interactive demo flows and must never interrupt primary brand copy, pricing, service-area stories, or calls to action.
+- Rinse Blue is reserved for primary actions, active progress, and live-status markers. Mineral aqua, pale blue-grey, and midnight ink handle environmental color and supporting cues.
+- Textile care imagery leads the visual system: folded cotton, garment detail, water or steam contours, brushed metal, and careful handling should take precedence over appliance-led technology imagery.

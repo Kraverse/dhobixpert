@@ -5,12 +5,12 @@ export const businessConfig = {
     "Professional laundry, dry cleaning and iron press with convenient doorstep pickup and delivery.",
   phone: "+91 XXXXX XXXXX",
   email: "hello@dhobyexpert.com",
-  serviceArea: "[City / Areas]",
+  serviceArea: "Launch neighborhoods to be announced",
 } as const;
 
 export const assetUrls = {
   logo: "/manus-storage/dhobyexpert-mark_45c040ff.png",
-  hero: "/manus-storage/dhobyexpert-hero-laundry-tech_49d10d7b.jpg",
+  hero: "/manus-storage/dhobyexpert-textile-care-hero_10c0446e.jpg",
   laundry: "/manus-storage/dhobyexpert-laundry-care-replacement_a73b4b2c.jpg",
   dryCleaning: "/manus-storage/dhobyexpert-drycleaning-care-replacement_053a7d2a.jpg",
   pressing: "/manus-storage/dhobyexpert-pressing-care-replacement_94928ae1.jpg",
@@ -29,28 +29,28 @@ export const services = [
     key: "laundry",
     title: "Laundry",
     description: "Everyday washing, drying and folding with care built into every step.",
-    price: "Starting from ₹XX",
+    price: "Pricing at booking",
     image: assetUrls.laundry,
   },
   {
     key: "dry-cleaning",
     title: "Dry Cleaning",
     description: "Considered attention for delicate and premium garments.",
-    price: "Starting from ₹XX",
+    price: "Pricing at booking",
     image: assetUrls.dryCleaning,
   },
   {
     key: "iron-press",
     title: "Iron & Press",
     description: "Crisp, wrinkle-free clothes prepared for the week ahead.",
-    price: "Starting from ₹XX",
+    price: "Pricing at booking",
     image: assetUrls.pressing,
   },
   {
     key: "premium-care",
     title: "Premium Care",
     description: "Specialized handling for fabrics that deserve added attention.",
-    price: "Starting from ₹XX",
+    price: "Pricing at booking",
     image: assetUrls.hero,
   },
 ] as const;

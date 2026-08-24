@@ -47,13 +47,10 @@ export function HeroVisual() {
           <HeroImage />
         )}
         <div className="absolute bottom-7 left-7 flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3.5 py-2 text-[11px] font-semibold tracking-[0.1em] text-[#102B46] backdrop-blur-sm sm:bottom-9 sm:left-9">
-          <Sparkles className="h-3.5 w-3.5 text-[#1D67E8]" />
+          <Sparkles className="h-3.5 w-3.5 text-[#315D6C]" />
           CARE, IN MOTION
         </div>
       </div>
-      <p className="mt-3 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-[#688299]">
-        Static fallback active until the 3D scene is supplied
-      </p>
     </div>
   );
 }

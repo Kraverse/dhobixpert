@@ -43,7 +43,7 @@ export function Footer() {
               Fresh Clothes. <em className="text-[#8FC1FF]">Zero Hassle.</em>
             </p>
             <p className="mt-6 max-w-sm text-sm leading-6 text-white/62">
-              A polished customer-facing prototype for a future-ready doorstep laundry experience.
+              Doorstep laundry care, thoughtfully designed for the pace of modern life.
             </p>
           </div>
 

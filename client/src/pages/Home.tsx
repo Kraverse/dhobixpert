@@ -28,7 +28,7 @@ import { assetUrls, businessConfig, faqs, services } from "@/config/business";
 const benefits = [
   { icon: MapPin, title: "Doorstep pickup", copy: "We collect your clothes from your doorstep." },
   { icon: ShieldCheck, title: "Professional care", copy: "Clothes are handled with appropriate care." },
-  { icon: BadgeCheck, title: "Transparent service", copy: "Clear service placeholders, no guesswork." },
+  { icon: BadgeCheck, title: "Transparent service", copy: "Care guidance without guesswork." },
   { icon: Clock3, title: "Timely delivery", copy: "Get your clothes back when expected." },
 ];
 
@@ -84,7 +84,7 @@ function Hero() {
             Doorstep textile care, redesigned
           </motion.div>
           <motion.h1 {...heroItem(0.07)} className="font-display text-[clamp(3.8rem,7vw,6.65rem)] leading-[0.84] tracking-[-0.075em] text-[#102B46]">
-            Fresh clothes. <em className="text-[#1D67E8]">Zero hassle.</em>
+            Fresh clothes. <em className="text-[#315D6C]">Zero hassle.</em>
           </motion.h1>
           <motion.p {...heroItem(0.14)} className="mt-7 max-w-xl text-base leading-7 text-[#52677C] sm:text-lg sm:leading-8">
             Professional laundry, dry cleaning and iron press — picked up from your doorstep, carefully handled and delivered fresh.
@@ -100,7 +100,7 @@ function Hero() {
           <motion.ul {...heroItem(0.28)} className="mt-9 flex flex-wrap gap-x-5 gap-y-3 text-xs font-bold text-[#38536C] sm:text-sm">
             {["Doorstep pickup", "Professional care", "Easy booking"].map((item) => (
               <li key={item} className="flex items-center gap-2">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-[#DDF3F6] text-[#1D67E8]">
+                <span className="grid h-5 w-5 place-items-center rounded-full bg-[#DDF3F6] text-[#315D6C]">
                   <Check className="h-3 w-3" strokeWidth={3} />
                 </span>
                 {item}
@@ -165,7 +165,7 @@ function ServicesPreview() {
                 <article className="group h-full overflow-hidden rounded-[1.45rem_1.45rem_3.6rem_1.45rem] border border-[#D9E9EC] bg-white p-3 shadow-[0_12px_30px_rgba(30,79,103,0.045)] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(30,79,103,0.12)]">
                   <div className="relative h-56 overflow-hidden rounded-[1rem_1rem_2.5rem_1rem] bg-[#EAF5F8]">
                     <img src={service.image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                    <div className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/85 text-[#1D67E8] backdrop-blur-sm">
+                    <div className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/85 text-[#315D6C] backdrop-blur-sm">
                       <Icon className="h-4 w-4" />
                     </div>
                   </div>
@@ -173,8 +173,8 @@ function ServicesPreview() {
                     <h3 className="font-display text-2xl tracking-[-0.05em] text-[#102B46]">{service.title}</h3>
                     <p className="mt-2 min-h-14 text-sm leading-5 text-[#60768A]">{service.description}</p>
                     <div className="mt-5 flex items-center justify-between border-t border-[#E1EDF0] pt-4">
-                      <span className="text-xs font-extrabold text-[#1D67E8]">{service.price}</span>
-                      <Link href="/services" className="grid h-8 w-8 place-items-center rounded-lg bg-[#EEF8FA] text-[#1D67E8] transition-colors hover:bg-[#1D67E8] hover:text-white" aria-label={`Explore ${service.title}`}>
+                      <span className="text-xs font-extrabold text-[#38536C]">{service.price}</span>
+                      <Link href="/services" className="grid h-8 w-8 place-items-center rounded-lg bg-[#EEF8FA] text-[#315D6C] transition-colors hover:bg-[#1D67E8] hover:text-white" aria-label={`Explore ${service.title}`}>
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
@@ -205,7 +205,7 @@ function HowItWorks() {
               <AnimatedInView key={step.number} delay={index * 0.07} className="relative">
                 <div className="rounded-[1.2rem_1.2rem_2.5rem_1.2rem] border border-white/75 bg-white/75 p-5 backdrop-blur-sm">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-2xl tracking-[-0.06em] text-[#1D67E8]">{step.number}</span>
+                    <span className="font-display text-2xl tracking-[-0.06em] text-[#315D6C]">{step.number}</span>
                     <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#102B46] text-[#A9DDE8]">
                       <Icon className="h-4 w-4" />
                     </span>
@@ -253,7 +253,7 @@ function WhyDhobyExpert() {
                 <h3 className="mt-4 font-display text-3xl tracking-[-0.055em] text-[#102B46]">Clothes aren&apos;t just another task.</h3>
                 <p className="mt-3 text-sm leading-6 text-[#60768A]">Garment-led service choices make the future experience feel considered, not automated for the sake of it.</p>
               </div>
-              <Shirt className="h-7 w-7 shrink-0 text-[#1D67E8]" />
+              <Shirt className="h-7 w-7 shrink-0 text-[#315D6C]" />
             </div>
           </AnimatedInView>
           <AnimatedInView delay={0.14} className="overflow-hidden rounded-[1.5rem_1.5rem_3.5rem_1.5rem] bg-[#F1F8F5] p-5 sm:p-7">
@@ -263,7 +263,7 @@ function WhyDhobyExpert() {
                 <h3 className="mt-4 font-display text-3xl tracking-[-0.055em] text-[#102B46]">A handoff you can follow.</h3>
                 <p className="mt-3 text-sm leading-6 text-[#60768A]">Clear status language and a connected tracking model take the ambiguity out of traditional laundry service.</p>
               </div>
-              <PackageCheck className="h-7 w-7 shrink-0 text-[#1D67E8]" />
+              <PackageCheck className="h-7 w-7 shrink-0 text-[#315D6C]" />
             </div>
           </AnimatedInView>
         </div>
@@ -337,11 +337,11 @@ function PhoneMockup({ label, variant, className }: { label: string; variant: "h
     <div className={`w-[158px] shrink-0 rounded-[2rem] border-[5px] border-[#102B46] bg-[#FBFEFE] p-2 shadow-[0_24px_45px_rgba(30,79,103,0.2)] sm:w-[178px] ${className ?? ""}`}>
       <div className="mx-auto h-4 w-14 rounded-full bg-[#102B46]" />
       <div className="mt-2 min-h-[306px] overflow-hidden rounded-[1.4rem] bg-[#EAF5F8] p-3">
-        <p className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#1D67E8]">DhobyExpert</p>
+        <p className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#315D6C]">DhobyExpert</p>
         {variant === "home" && (
           <>
             <p className="mt-4 font-display text-xl leading-[0.9] tracking-[-0.05em] text-[#102B46]">Laundry, done right.</p>
-            <div className="mt-5 h-28 rounded-2xl bg-[linear-gradient(145deg,#C1EAF1,#F9FEFF)] p-3"><Shirt className="ml-auto h-11 w-11 text-[#1D67E8]" /></div>
+            <div className="mt-5 h-28 rounded-2xl bg-[linear-gradient(145deg,#C1EAF1,#F9FEFF)] p-3"><Shirt className="ml-auto h-11 w-11 text-[#315D6C]" /></div>
             <div className="mt-4 rounded-xl bg-[#1D67E8] px-3 py-2 text-center text-[9px] font-bold text-white">Book a pickup</div>
           </>
         )}
@@ -368,10 +368,10 @@ function PhoneMockup({ label, variant, className }: { label: string; variant: "h
 
 function PricingAndServiceArea() {
   const prices = [
-    ["Laundry", "₹XX/kg"],
-    ["Iron & Press", "₹XX/piece"],
-    ["Dry Cleaning", "₹XX/piece"],
-    ["Premium Care", "₹XX/piece"],
+    ["Laundry", "Tailored per kg"],
+    ["Iron & Press", "Tailored per garment"],
+    ["Dry Cleaning", "Tailored per garment"],
+    ["Premium Care", "Tailored per fabric"],
   ];
   return (
     <section className="py-20 sm:py-28">
@@ -381,10 +381,10 @@ function PricingAndServiceArea() {
           <h2 className="mt-4 font-display text-4xl leading-[0.95] tracking-[-0.06em] text-[#102B46] sm:text-5xl">Simple, transparent pricing.</h2>
           <div className="mt-8 grid gap-0">
             {prices.map(([label, price]) => (
-              <div key={label} className="flex items-center justify-between border-t border-[#CDE3E7] py-3.5 text-sm"><span className="font-bold text-[#38536C]">{label}</span><span className="font-extrabold text-[#1D67E8]">{price}</span></div>
+              <div key={label} className="flex items-center justify-between border-t border-[#CDE3E7] py-3.5 text-sm"><span className="font-bold text-[#38536C]">{label}</span><span className="font-extrabold text-[#315D6C]">{price}</span></div>
             ))}
           </div>
-          <p className="mt-4 text-xs leading-5 text-[#60768A]">Final pricing may vary by garment, fabric and service requirements.</p>
+          <p className="mt-4 text-xs leading-5 text-[#60768A]">Care pricing is tailored by garment, fabric, and service requirements.</p>
         </AnimatedInView>
         <AnimatedInView delay={0.1} className="relative overflow-hidden rounded-[1.7rem_1.7rem_4.6rem_1.7rem] bg-[#102B46] p-6 text-white sm:p-9">
           <div aria-hidden="true" className="absolute -right-14 -top-10 h-52 w-52 rounded-full border-[24px] border-[#1D67E8]/20" />
@@ -392,7 +392,7 @@ function PricingAndServiceArea() {
           <p className="relative mt-7 text-[10px] font-bold uppercase tracking-[0.15em] text-[#8FC1FF]">Service area</p>
           <h2 className="relative mt-4 font-display text-4xl leading-[0.95] tracking-[-0.06em] sm:text-5xl">Coming to your neighborhood.</h2>
           <p className="relative mt-6 text-base font-bold text-white/85">Currently serving: {businessConfig.serviceArea}</p>
-          <p className="relative mt-2 max-w-sm text-sm leading-6 text-white/60">This placeholder is ready to be updated with launch neighborhoods and city coverage.</p>
+          <p className="relative mt-2 max-w-sm text-sm leading-6 text-white/60">Area coverage will be shared as each neighborhood becomes available.</p>
         </AnimatedInView>
       </div>
     </section>
@@ -429,7 +429,7 @@ function FinalCta() {
         <div aria-hidden="true" className="absolute -right-10 -top-12 h-80 w-80 rounded-full border-[42px] border-white/55" />
         <AnimatedInView className="relative max-w-3xl">
           <p className="eyebrow">A lighter routine awaits</p>
-          <h2 className="mt-5 font-display text-5xl leading-[0.9] tracking-[-0.07em] text-[#102B46] sm:text-6xl lg:text-7xl">Ready to make laundry <em className="text-[#1D67E8]">easier?</em></h2>
+          <h2 className="mt-5 font-display text-5xl leading-[0.9] tracking-[-0.07em] text-[#102B46] sm:text-6xl lg:text-7xl">Ready to make laundry <em className="text-[#315D6C]">easier?</em></h2>
           <p className="mt-6 max-w-xl text-base leading-7 text-[#52677C] sm:text-lg">Let DhobyExpert take care of the clothes while you take care of your day.</p>
           <div className="mt-8 flex flex-wrap gap-3"><Link href="/book" className="button-primary px-5 py-3.5">Book a pickup <ArrowRight className="h-4 w-4" /></Link><Link href="/contact" className="button-secondary bg-white/65 px-5 py-3.5">Contact DhobyExpert</Link></div>
         </AnimatedInView>
