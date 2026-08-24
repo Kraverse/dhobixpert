@@ -11,9 +11,9 @@ export const businessConfig = {
 export const assetUrls = {
   logo: "/manus-storage/dhobyexpert-mark_45c040ff.png",
   hero: "/manus-storage/dhobyexpert-hero-laundry-tech_49d10d7b.jpg",
-  laundry: "/manus-storage/dhobyexpert-laundry-care_b85d361e.jpg",
-  dryCleaning: "/manus-storage/dhobyexpert-drycleaning-care_53280148.jpg",
-  pressing: "/manus-storage/dhobyexpert-pressing-care_4960bd61.jpg",
+  laundry: "/manus-storage/dhobyexpert-laundry-care-replacement_a73b4b2c.jpg",
+  dryCleaning: "/manus-storage/dhobyexpert-drycleaning-care-replacement_053a7d2a.jpg",
+  pressing: "/manus-storage/dhobyexpert-pressing-care-replacement_94928ae1.jpg",
 } as const;
 
 export const mainNavigation = [
