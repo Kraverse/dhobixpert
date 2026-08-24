@@ -17,7 +17,7 @@ export function AnimatedInView({ children, className, delay = 0 }: AnimatedInVie
       initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.48, delay, ease: [0.23, 1, 0.32, 1] }}
+      transition={{ duration: 0.48, delay }}
     >
       {children}
     </motion.div>

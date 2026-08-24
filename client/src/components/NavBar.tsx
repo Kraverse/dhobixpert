@@ -73,7 +73,7 @@ export function NavBar() {
             initial={reduceMotion ? false : { opacity: 0, y: -8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? {} : { opacity: 0, y: -6, scale: 0.99 }}
-            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: 0.2 }}
             className="mx-auto mt-2 max-w-[1360px] rounded-[1.3rem] border border-white/70 bg-white/95 p-3 shadow-[0_18px_48px_rgba(27,66,91,0.14)] backdrop-blur-xl lg:hidden"
             aria-label="Mobile navigation"
           >
