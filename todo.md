@@ -7,7 +7,7 @@
   - [x] Create reproducible migrations for the approved core tables and role foundation.
   - [x] Add customer RLS policies and server-side role checks.
   - [x] Implement and test email/password session, recovery, verification, and protected-route flows.
-  - [x] Verify public registration plus completed password-reset update flow without retaining customer test data; a post-cooldown public-registration smoke-test retry remains separately tracked.
+  - [x] Verify public registration plus completed password-reset update flow without retaining customer test data, including the successful post-cooldown public-registration recheck.
   - [x] Verify unauthenticated and wrong-role redirects for account, admin, and delivery route protection.
 - [x] **Phase 4:** Implement customer profile, address management, and service catalog data access.
   - [x] Add server-authorized profile and address API endpoints with input validation.
@@ -33,8 +33,18 @@
   - [x] Document Razorpay as deferred pending client onboarding, activation, and verified webhook configuration.
   - [x] Verify customer notifications and the admin operational inbox in-browser with real generated events.
   - [x] Verify the customer review submission, admin moderation, and approved public review workflow in-browser with real generated data.
-- [ ] **Phase 7:** Complete testing, hardening, deployment preparation, and handover.
+- [ ] **Phase 7:** Complete production hardening, deployment preparation, testing, and handover.
+  - [ ] Audit deployment state, repository hygiene, production environment contract, and unresolved production risks.
+  - [ ] Verify Supabase schema, migrations, RLS, role enforcement, indexes, business settings, service areas, and absence of temporary data.
+  - [x] Retry the deferred public-registration smoke test after the provider cooldown cleared; the live sign-up and profile-trigger smoke test passed with cleanup.
+  - [x] Verify the Phase C public-registration smoke-test cleanup by confirming no matching temporary user remains in Supabase Auth.
+  - [ ] Complete a security review of authentication, authorization, client/server boundaries, data isolation, validation, redirects, headers, rate controls, and sensitive-data exposure.
+  - [ ] Preserve payment-state separation and document the deferred Razorpay production activation checklist without adding payment simulation.
+  - [ ] Prepare Vercel, GitHub, canonical domain, HTTPS, redirect, DNS, ownership, and deployment instructions for `https://dhobyexpert.in` without assuming any connection exists.
+  - [ ] Implement and verify production SEO, private-route index exclusions, error states, performance safeguards, and reduced-motion/mobile fallbacks without redesigning approved pages.
+  - [ ] Run complete browser and automated regression verification across public, customer, administrator, delivery, booking, tracking, notifications, and reviews flows.
+  - [ ] Commit final production-readiness documentation, create a checkpoint, and identify all remaining client actions and deferred items.
 
-- [ ] **Deferred Phase C verification:** Retry the live public-registration smoke test after the Supabase Auth email provider rate limit resets; retain no test customer data.
+- [x] **Resolved Phase C verification:** The post-cooldown live public-registration smoke test passed on 25 August 2026; no test customer data was retained.
 
 > Work stops after each phase until the user explicitly authorizes the next phase.

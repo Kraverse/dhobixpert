@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "../lib/site";
 
-const publicPaths = ["", "/services", "/how-it-works", "/about", "/contact", "/faq"];
+const publicPaths = ["", "/services", "/how-it-works", "/about", "/contact", "/faq", "/reviews", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dhobyexpert.example";
-
   return publicPaths.map((path) => ({
-    url: `${baseUrl}${path}`,
+    url: `${SITE_URL}${path}`,
     lastModified: new Date(),
   }));
 }

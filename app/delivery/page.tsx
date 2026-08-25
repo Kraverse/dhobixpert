@@ -1,6 +1,12 @@
 import { ClientRouteGuard } from "../_components/ClientRouteGuard";
 import { AccessNotice, PortalShell } from "../_components/PortalShell";
 import { requireRole } from "../../lib/auth/server";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Delivery partner access",
+  robots: { index: false, follow: false },
+};
 
 export default async function DeliveryPage() {
   await requireRole(["delivery_partner", "admin"], "/delivery");

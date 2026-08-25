@@ -2,6 +2,12 @@ import { ClientRouteGuard } from "../_components/ClientRouteGuard";
 import { PortalShell } from "../_components/PortalShell";
 import { AdminOperations } from "../_components/AdminOperations";
 import { requireRole } from "../../lib/auth/server";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Care operations",
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminPage() {
   await requireRole(["admin"], "/admin");

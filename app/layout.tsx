@@ -1,15 +1,28 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, absoluteSiteUrl } from "../lib/site";
 
 export const metadata: Metadata = {
-  title: "DhobyExpert | Laundry, Dry Cleaning & Iron Press",
-  description:
-    "Professional laundry, dry cleaning and iron press with convenient doorstep pickup and delivery.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | Laundry, Dry Cleaning & Iron Press`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
   openGraph: {
-    title: "DhobyExpert | Laundry, Dry Cleaning & Iron Press",
-    description:
-      "Professional laundry, dry cleaning and iron press with convenient doorstep pickup and delivery.",
+    title: `${SITE_NAME} | Laundry, Dry Cleaning & Iron Press`,
+    description: DEFAULT_DESCRIPTION,
     type: "website",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    images: [{ url: absoluteSiteUrl(DEFAULT_OG_IMAGE), width: 512, height: 512, alt: `${SITE_NAME} mark` }],
+  },
+  twitter: {
+    card: "summary",
+    title: `${SITE_NAME} | Laundry, Dry Cleaning & Iron Press`,
+    description: DEFAULT_DESCRIPTION,
+    images: [absoluteSiteUrl(DEFAULT_OG_IMAGE)],
   },
 };
 
