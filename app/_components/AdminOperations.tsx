@@ -34,6 +34,10 @@ function indiaMonth() {
   return new Date(value("year"), value("month") - 1, 1);
 }
 function defaultSlotWindow(day: string, kind: SlotForm["kind"]) { return kind === "pickup" ? { startsAt: `${day}T10:00`, endsAt: `${day}T12:00` } : { startsAt: `${day}T17:00`, endsAt: `${day}T19:00` }; }
+function indiaLocalDateTimeToIso(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) throw new Error("Enter a complete India Standard Time window.");
+  return new Date(`${value}:00+05:30`).toISOString();
+}
 
 export function AdminOperations() {
   const [alerts, setAlerts] = useState<Alert[]>([]);
@@ -127,8 +131,8 @@ export function AdminOperations() {
     setSavingSlot(true);
     setNotice(null);
     try {
-      const startsAt = new Date(slotForm.startsAt).toISOString();
-      const endsAt = new Date(slotForm.endsAt).toISOString();
+      const startsAt = indiaLocalDateTimeToIso(slotForm.startsAt);
+      const endsAt = indiaLocalDateTimeToIso(slotForm.endsAt);
       const response = await fetch("/api/admin/slots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ serviceAreaId: slotForm.serviceAreaId, kind: slotForm.kind, startsAt, endsAt, capacity: slotForm.capacity }) });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "The future slot could not be created.");

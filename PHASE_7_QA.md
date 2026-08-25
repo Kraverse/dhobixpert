@@ -95,6 +95,14 @@ For a pending booking, the owner can select only **Confirmed** or **Cancelled** 
 
 > **Outstanding interaction check:** A client-owned administrator must still open a real booking detail and complete a permitted status change in the browser. No shared administrator or test order will be retained for this purpose.
 
+### Controlled owner-workflow browser demonstration
+
+Following explicit direction to continue, an isolated temporary administrator and a single pending booking were created solely for a browser demonstration. The temporary administrator opened the protected dashboard, selected **View details**, and saw the full operational detail panel: care snapshot and price snapshot, pickup/delivery windows, pending order and payment state, customer instruction, status history, and the pickup contact/address that is necessary for fulfilment. This protected detail view is not present in the recent-bookings overview.
+
+The temporary pending booking advanced successfully from **Pending** to **Confirmed** through the dashboard. The booking row, detail panel, and history updated; payment remained **Pending**. The next selector then exposed only **Pickup Scheduled** and **Cancelled**. An authenticated direct attempt to skip from `confirmed` to `delivered` was rejected with HTTP `400`, proving that the API does not rely on the UI to protect the state machine.
+
+All temporary data was removed immediately after verification: the administrator account, profile, address, order, order items, status history, availability slots, price, service, category, service area, local fixture credential file, and trigger-created customer notification/owner operational alert. A comprehensive post-cleanup verification found zero fixture orders, items, history rows, notifications, alerts, addresses, slots, prices, services, categories, areas, profiles, or `owner-flow-` users.
+
 ## Deferred or client-controlled actions
 
 1. **Razorpay remains inactive** pending client account activation. No provider key, checkout, webhook, payment success, mock confirmation, or state synchronization was added.
@@ -103,3 +111,18 @@ For a pending booking, the owner can select only **Confirmed** or **Cancelled** 
 4. **Supabase Auth dashboard hardening:** enable leaked-password protection when operationally approved and restrict production Auth redirect URLs to the actual canonical host.
 5. **Residual dependency audit:** track the single low-severity upstream Next.js/styled-jsx Babel advisory and update Next.js when its dependency chain includes `@babel/core >=7.29.6`. This is documented, not suppressed.
 6. **Monitoring and recovery:** configure Vercel firewall/rate limiting, runtime alerts, analytics/Search Console, Supabase backup/PITR procedures, and a tested client-owned recovery path before go-live.
+
+## Controlled browser verification and India Standard Time correction
+
+With explicit authorization to continue, isolated temporary administrator and customer accounts were created only for end-to-end browser checks and then deleted. The temporary administrator successfully changed a controlled service rate from ₹100 to ₹125; the dashboard confirmed that only future server-calculated quotes use the new rate. It navigated the scheduling calendar, selected a future day, created a slot, paused and reopened that unreserved slot, and continued to see reserved real slots as `Reserved · locked`.
+
+The temporary customer used a saved pickup address whose line identified Ambernath East and PIN `421501`, while its saved city and state labels were deliberately inconsistent. The booking flow accepted it, displayed **Navre Nagar, Ambernath (E)** as the covered area, and showed pickup and delivery choices instead of the former out-of-area error. No test order was created. Comprehensive cleanup checks confirmed no temporary accounts, profiles, addresses, services, prices, slots, orders, alerts, notifications, or local fixture credentials remained.
+
+The initial controlled calendar check revealed a timezone defect: selecting a `10:00–12:00` India Standard Time window persisted as `15:30–17:30` because the browser’s timezone-free `datetime-local` value was serialized as UTC. The dashboard now explicitly interprets calendar form values as `+05:30` before submitting ISO instants to the protected slot API.
+
+| Timezone correction check | Result |
+|---|---|
+| Calendar prefill | Passed; selecting 27 August populated `10:00`–`12:00` in the owner form. |
+| Persisted display | Passed; the newly created temporary pickup slot displayed as **27 Aug, 10:00 am — 12:00 pm** in the India Standard Time availability table. |
+| Automated validation | Passed: 20 test files, 35 tests; one intentional public-signup suite skip. TypeScript, lint, and the 27-route production build passed. |
+| Fixture cleanup | Passed; the corrective test’s administrator, customer, service area, catalogue entries, slot, profiles, and identities were all absent after cleanup. |

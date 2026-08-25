@@ -29,6 +29,8 @@ describe("owner dashboard asynchronous states", () => {
     expect(adminOperations).toContain("Paused slot");
     expect(adminOperations).toContain("Previous month");
     expect(adminOperations).toContain("Next month");
+    expect(adminOperations).toContain("function indiaLocalDateTimeToIso");
+    expect(adminOperations).toContain("${value}:00+05:30");
   });
 
   it("opens protected booking detail and exposes the allowed status workflow", () => {
