@@ -9,3 +9,6 @@ The Services route appeared blank in two preview captures. The route was then in
 The local production build was opened in a browser and the **Services** page rendered the approved Aqueous Atelier interface, including navigation, service cards, and calls to action. A temporary, confirmed Supabase fixture order was then created for an isolated verified customer and removed immediately after the check.
 
 The signed-in customer’s **Account** page displayed the persisted order reference, immutable item snapshot, pending payment boundary, calculated total, and track-order action. Selecting the action now performs an App Router navigation to `/tracking?ref=…`; the tracking page reads that browser query parameter, pre-fills the reference, and renders the real order’s current pending status, initial status-history event, pickup and delivery slots, address snapshot, immutable item snapshot, and server-derived total. This verification also caught and corrected the original cross-router handoff issue: account history now uses `next/link`, while the preserved Wouter tracking page resolves its reference from `window.location.search`.
+
+
+ 
