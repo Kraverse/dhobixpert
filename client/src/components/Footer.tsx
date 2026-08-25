@@ -26,6 +26,7 @@ const footerLinks = [
     title: "Support",
     links: [
       ["FAQ", "/faq"],
+      ["Customer reviews", "/reviews"],
       ["Privacy Policy", "/privacy"],
       ["Terms & Conditions", "/terms"],
     ],

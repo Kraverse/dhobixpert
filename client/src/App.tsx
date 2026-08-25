@@ -11,6 +11,7 @@ import { Legal } from "@/pages/Legal";
 import NotFound from "@/pages/NotFound";
 import Services from "@/pages/Services";
 import Tracking from "@/pages/Tracking";
+import Reviews from "@/pages/Reviews";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -28,6 +29,7 @@ function Router() {
       <Route path={"/faq"} component={Faq} />
       <Route path={"/book"} component={Book} />
       <Route path={"/tracking"} component={Tracking} />
+      <Route path={"/reviews"} component={Reviews} />
       <Route path={"/privacy"} component={() => <Legal type="privacy" />} />
       <Route path={"/terms"} component={() => <Legal type="terms" />} />
       <Route path={"/404"} component={NotFound} />

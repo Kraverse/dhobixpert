@@ -23,7 +23,16 @@
   - [x] Test valid and invalid bookings, calculated prices, snapshots, service areas, isolation, transitions, history, tracking, and order history.
   - [x] Exercise live customer order-history and tracking API routes and UI with a persisted test order.
   - [x] Correct account order-history links to use App Router navigation and verify the live tracking route mounts.
-- [ ] **Phase 6:** Integrate maps, payments, notifications, and reviews.
+- [x] **Phase 6:** Integrate maps, payment readiness, notifications, and reviews while Razorpay remains deferred.
+  - [x] Define approved non-payment Phase 6 scope, payment-deferral boundaries, and non-negotiable security controls.
+  - [x] Implement an address-aware map experience without exposing private customer data.
+  - [x] Preserve a clearly disabled payment UI state and payment/order status separation without creating payments or confirmations.
+  - [x] Implement secure customer/operational notifications without leaking order information across users.
+  - [x] Implement review eligibility, customer-owned review submission, moderation-ready visibility, and public display without fabricated reviews.
+  - [x] Test payment-status separation, RLS/customer isolation, notifications, reviews, and Phase 5 booking/tracking regression coverage.
+  - [x] Document Razorpay as deferred pending client onboarding, activation, and verified webhook configuration.
+  - [x] Verify customer notifications and the admin operational inbox in-browser with real generated events.
+  - [x] Verify the customer review submission, admin moderation, and approved public review workflow in-browser with real generated data.
 - [ ] **Phase 7:** Complete testing, hardening, deployment preparation, and handover.
 
 - [ ] **Deferred Phase C verification:** Retry the live public-registration smoke test after the Supabase Auth email provider rate limit resets; retain no test customer data.

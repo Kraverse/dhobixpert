@@ -1,0 +1,17 @@
+import { z } from "zod";
+
+export const notificationReadSchema = z.object({ id: z.string().uuid() });
+
+export const reviewSubmissionSchema = z.object({
+  orderId: z.string().uuid(),
+  rating: z.coerce.number().int().min(1).max(5),
+  title: z.string().trim().min(3).max(100),
+  body: z.string().trim().min(10).max(1000),
+});
+
+export const reviewModerationSchema = z.object({
+  status: z.enum(["approved", "rejected"]),
+  moderationNote: z.string().trim().max(600).optional().default(""),
+});
+
+export const resolveOperationalAlertSchema = z.object({ id: z.string().uuid() });
