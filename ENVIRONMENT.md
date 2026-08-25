@@ -18,4 +18,8 @@ The repository’s `.gitignore` excludes all `.env*` files. Configure the values
 
 ## Current Foundation Behavior
 
-The Supabase client, server client, and session-refresh proxy are included but return safe configuration errors until their public Supabase values are supplied. Razorpay remains deliberately inactive: no provider order, checkout, signature, webhook, payment-success state, or mock payment confirmation is present. The approved generated image assets continue to resolve through a temporary server-only compatibility route; this will be replaced with Supabase Storage URLs in a later approved phase.
+The Supabase client, server client, and session-refresh proxy are included but return safe configuration errors until their public Supabase values are supplied. Razorpay remains deliberately inactive: no provider order, checkout, signature, webhook, payment-success state, or mock payment confirmation is present.
+
+## Local VS Code Run
+
+Run `pnpm install` followed by `pnpm dev`, then open `http://localhost:3000`. The approved marketing images do not require `BUILT_IN_FORGE_API_URL` or `BUILT_IN_FORGE_API_KEY` locally: their project storage route redirects to a portable public fallback when those managed-runtime variables are absent. Configure the Supabase values above in an uncommitted `.env.local` only when testing sign-in, booking, or other data-backed flows.

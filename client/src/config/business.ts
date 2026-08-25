@@ -1,3 +1,5 @@
+import { MARKETING_ASSET_PATHS } from "../../../lib/marketing-assets";
+
 export const businessConfig = {
   name: "DhobyExpert",
   tagline: "Fresh Clothes. Zero Hassle.",
@@ -9,11 +11,11 @@ export const businessConfig = {
 } as const;
 
 export const assetUrls = {
-  logo: "/manus-storage/dhobyexpert-mark_45c040ff.png",
-  hero: "/manus-storage/dhobyexpert-textile-care-hero_10c0446e.jpg",
-  laundry: "/manus-storage/dhobyexpert-laundry-care-replacement_a73b4b2c.jpg",
-  dryCleaning: "/manus-storage/dhobyexpert-drycleaning-care-replacement_053a7d2a.jpg",
-  pressing: "/manus-storage/dhobyexpert-pressing-care-replacement_94928ae1.jpg",
+  logo: MARKETING_ASSET_PATHS.logo,
+  hero: MARKETING_ASSET_PATHS.hero,
+  laundry: MARKETING_ASSET_PATHS.laundry,
+  dryCleaning: MARKETING_ASSET_PATHS.dryCleaning,
+  pressing: MARKETING_ASSET_PATHS.pressing,
 } as const;
 
 export const mainNavigation = [

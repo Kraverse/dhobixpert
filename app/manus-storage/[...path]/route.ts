@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getLocalDevelopmentAssetFallback } from "../../../lib/marketing-assets";
 
 const ALLOWED_ASSET_PREFIX = "dhobyexpert-";
 
@@ -14,6 +15,11 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pat
   const forgeKey = process.env.BUILT_IN_FORGE_API_KEY;
 
   if (!forgeBaseUrl || !forgeKey) {
+    const localFallback = getLocalDevelopmentAssetFallback(assetPath);
+    if (localFallback) {
+      return NextResponse.redirect(localFallback, { status: 307 });
+    }
+
     return NextResponse.json({ error: "Asset service is not configured" }, { status: 503 });
   }
 
