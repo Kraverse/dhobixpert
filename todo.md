@@ -62,3 +62,8 @@
 - [x] Correct the visible brand spelling from DhobyExpert to DhobiExpert across customer UI and metadata without renaming existing technical identifiers or domain configuration; final repository search and managed-preview verification passed, with only intentional internal component identifiers retaining the prior spelling.
 - [x] Restore the Book a pickup Sign in action when it appears unresponsive in the managed preview, without bypassing the App Router authentication boundary. Verified by clicking through to `/auth/login?next=/book` and rendering the email/password form.
 - [x] Make the secure owner-administrator access path discoverable while retaining role-based protection for unauthorised users. Added a visible footer Owner access link that routes unauthenticated visitors to `/auth/login?next=/admin` and preserves administrator-only data access.
+- [x] Build a role-protected owner dashboard that lists recent customer bookings and current order statuses using server-authorized data access.
+- [x] Restore care selection in booking by inspecting and activating only genuine catalogue services, pricing, service areas, and slots; do not create placeholder order data.
+- [x] Research price benchmarks for the supplied DhobiExpert services and prepare a clearly provisional owner-review catalogue for the Ambernath location; obtain explicit confirmation before enabling chargeable public bookings.
+- [x] Add truthful loading and network-error states to the role-protected owner dashboard so an empty booking state is never shown while recent bookings are still loading.
+- [x] Re-run and record owner-dashboard validation after the loading/error-state fix.

@@ -28,11 +28,26 @@ The Supabase Phase 7 migrations added foreign-key indexes for future order, aler
 | Booking sign-in navigation | Clicking Book a pickup, then the visible Sign in action, now reaches `/auth/login?next=/book` and renders the email/password login form. The former Wouter client-side 404 was eliminated by using native links for App Router-owned authentication and account paths. |
 | Dependency audit | Reduced from 78 findings (20 high) to one low-severity advisory through Next.js `16.3.2`/`styled-jsx` exact transitive `@babel/core`. No high or moderate production dependency findings remain. |
 
+## Post-phase owner operations and provisional catalogue verification
+
+The owner dashboard is still protected by the server-side `admin` role requirement and its client hydration guard. Its recent-bookings API uses the existing administrator-only session helper, returns at most 50 records, and selects only the order reference, care-item snapshots, pickup window, order status, pending/actual payment status, and total. Customer names, email addresses, phone numbers, pickup-address snapshots, and payment credentials are not requested or rendered. The unauthenticated API check returns `401`; a truthful empty state remains in place until real bookings exist.
+
+On 25 August 2026, the owner approved a provisional Ambernath booking catalogue. A subsequent read-only database check confirmed seven active services and current prices, no active demo service, the active `421501` service area with ₹0 delivery and ₹350 minimum order, and fourteen active slots for each of pickup and delivery at capacity ten. One window of each kind had elapsed at verification, leaving thirteen future customer-bookable pickup and delivery slots. The booking interface displays a visible provisional-tariff notice and the persisted per-unit starting prices; final totals remain server-calculated.
+
+| Additional check | Result |
+|---|---|
+| Active public `/api/catalog` response | Passed; it returned two active categories, the seven approved care services, and active price records. |
+| Owner dashboard privacy regression test | Passed; verifies administrator helper, 50-record limit, and absence of address, email, and phone selections. |
+| Booking-tariff display regression test | Passed; verifies persisted price mapping and the visible provisional-tariff notice. |
+| Full regression suite after activation | Passed: 17 test files, 27 tests; one intentional public-signup suite skip. |
+| TypeScript, lint, production build | Passed; build includes `/api/admin/bookings` and `/api/catalog`. |
+| Owner dashboard loading/recovery state | Passed; each operational panel shows an explicit loading message until all protected requests resolve, and a truthful retry panel after an HTTP or network failure. Empty states render only after a successful load. |
+
 ## Deferred or client-controlled actions
 
 1. **Razorpay remains inactive** pending client account activation. No provider key, checkout, webhook, payment success, mock confirmation, or state synchronization was added.
 2. **Vercel and domain launch** remain client-controlled. The Vercel integration is not connected in this task, and the requested apex/www hosts were not DNS-resolvable during the audit. Follow `PRODUCTION_HANDOVER.md` before release.
-3. **Production service setup** remains client-controlled: create real active catalogue entries, service areas, business settings, availability slots, and a client-owned administrator before accepting bookings.
+3. **Commercial launch review** remains client-controlled: reconfirm or replace every provisional catalogue rate, service-area boundary, capacity, and operating window; maintain a rolling set of future slots; create a client-owned administrator before accepting public bookings.
 4. **Supabase Auth dashboard hardening:** enable leaked-password protection when operationally approved and restrict production Auth redirect URLs to the actual canonical host.
 5. **Residual dependency audit:** track the single low-severity upstream Next.js/styled-jsx Babel advisory and update Next.js when its dependency chain includes `@babel/core >=7.29.6`. This is documented, not suppressed.
 6. **Monitoring and recovery:** configure Vercel firewall/rate limiting, runtime alerts, analytics/Search Console, Supabase backup/PITR procedures, and a tested client-owned recovery path before go-live.
