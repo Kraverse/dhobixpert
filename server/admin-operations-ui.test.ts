@@ -41,4 +41,13 @@ describe("owner dashboard asynchronous states", () => {
     expect(adminOperations).toContain("Advance this booking");
     expect(adminOperations).toContain('fetch(`/api/admin/bookings/${orderId}`)');
   });
+
+  it("filters privacy-minimised recent bookings by operational reference, care snapshot, and status", () => {
+    expect(adminOperations).toContain('aria-label="Search recent bookings"');
+    expect(adminOperations).toContain('aria-label="Filter recent bookings by status"');
+    expect(adminOperations).toContain("booking.order_reference.toLowerCase()");
+    expect(adminOperations).toContain("item.service_name_snapshot.toLowerCase()");
+    expect(adminOperations).toContain("No recent bookings match these filters.");
+    expect(adminOperations).toContain("filteredBookings.map((booking)");
+  });
 });

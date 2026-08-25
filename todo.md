@@ -87,3 +87,6 @@
 - [x] Verify comprehensive cleanup of the final controlled browser-verification fixtures, including alerts and notifications.
 - [x] Correct India Standard Time slot-prefilling and persistence in the owner scheduling calendar so selected 10:00–12:00 windows remain 10:00–12:00 after creation.
 - [x] Validate calendar date prefilling, saved-window display, and customer-visible schedule times after the timezone correction.
+- [x] Add administrator-only recent-booking search by operational order reference or care-item snapshot without querying customer names, emails, phones, or addresses.
+- [x] Add administrator-only status filtering and truthful no-match feedback to the Recent bookings dashboard.
+- [x] Validate search/filter behavior, state updates, role protection, and existing booking-detail workflow regression coverage.

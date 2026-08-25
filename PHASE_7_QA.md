@@ -126,3 +126,14 @@ The initial controlled calendar check revealed a timezone defect: selecting a `1
 | Persisted display | Passed; the newly created temporary pickup slot displayed as **27 Aug, 10:00 am — 12:00 pm** in the India Standard Time availability table. |
 | Automated validation | Passed: 20 test files, 35 tests; one intentional public-signup suite skip. TypeScript, lint, and the 27-route production build passed. |
 | Fixture cleanup | Passed; the corrective test’s administrator, customer, service area, catalogue entries, slot, profiles, and identities were all absent after cleanup. |
+
+## Recent-booking search and status filtering
+
+The administrator Recent bookings section now filters the already-authorized, privacy-minimised latest-50 operational list in the browser. Owners can search by **order reference** or the existing **care-item snapshot**, and can narrow results by order status. The feature does not add a public endpoint, change the administrator route guard, request customer names, emails, phone numbers, or addresses, or alter the protected detail workflow. A live result count, clear-filters action, and a truthful no-match state distinguish empty filtered results from an absence of bookings.
+
+| Booking-discovery check | Result |
+|---|---|
+| Search boundary | Passed; matching is restricted to `order_reference` and `service_name_snapshot` on the role-authorized overview response. |
+| Status filtering | Passed; available filters derive from the displayed booking statuses and preserve the existing status-detail actions. |
+| Regression coverage | Passed; dashboard regression coverage verifies accessible search/filter controls, allowed matching fields, no-match guidance, and filtered rendering. |
+| Full validation | Passed: 20 test files, 36 tests; one intentional public-signup suite skip. Lint and the 27-route production build passed. |
