@@ -67,3 +67,6 @@
 - [x] Research price benchmarks for the supplied DhobiExpert services and prepare a clearly provisional owner-review catalogue for the Ambernath location; obtain explicit confirmation before enabling chargeable public bookings.
 - [x] Add truthful loading and network-error states to the role-protected owner dashboard so an empty booking state is never shown while recent bookings are still loading.
 - [x] Re-run and record owner-dashboard validation after the loading/error-state fix.
+- [x] Add administrator-only commercial-rate management with server-side validation, effective pricing history, and no client-trusted totals.
+- [x] Add administrator-only future booking-slot management with validated capacity, time-window, and service-area controls.
+- [ ] Validate rate/slot management in-browser with the client-owned administrator account, including rate save, future-slot creation, and availability pause/reopen behavior.

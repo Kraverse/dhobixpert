@@ -43,6 +43,22 @@ On 25 August 2026, the owner approved a provisional Ambernath booking catalogue.
 | TypeScript, lint, production build | Passed; build includes `/api/admin/bookings` and `/api/catalog`. |
 | Owner dashboard loading/recovery state | Passed; each operational panel shows an explicit loading message until all protected requests resolve, and a truthful retry panel after an HTTP or network failure. Empty states render only after a successful load. |
 
+## Post-phase commercial controls verification
+
+The administrator dashboard now includes commercial-rate and future-slot controls behind the same server-side administrator requirement as its operational data. A rate update invokes the Supabase `admin_replace_service_price` function rather than accepting a browser total: it locks the active service, retires the current live price, and creates a new effective current price. Existing orders retain their immutable line-item snapshots. The function is executable only by the service role used after the route has verified the administrator session.
+
+Future availability controls can create a pickup or delivery window only for an active service area, at least five minutes in the future, ending after it begins, with capacity from one to one hundred. A future slot with one or more reservations cannot be paused or reopened. The public catalogue still has seven active services and exactly seven current active price records after the migration.
+
+| Commercial-controls check | Result |
+|---|---|
+| Database migration | Passed; `admin_replace_service_price` exists in Supabase and the active-service/current-price counts are both seven. |
+| Route authorization | Passed; unauthenticated `/api/admin/catalogue` and `/api/admin/slots` requests return `401`, while public `/api/catalog` remains `200`. |
+| Automated validation | Passed: 18 test files, 30 tests; one intentional public-signup suite skip. New regressions cover the protected rate RPC, future-slot validation/reservation lock, and visible dashboard controls. |
+| TypeScript, lint, production build | Passed; the production build registers the four new administrator catalogue and slot routes. |
+| Protected-route browser check | Passed; `/admin` redirects unauthenticated visitors to the normal sign-in screen. Authenticated administrator visual testing requires the client-owned admin account; no shared credentials were created. |
+
+> **Outstanding authenticated interaction check:** A client-owned account with the `admin` role must still sign in and exercise rate save, future-slot creation, and pause/reopen of an unreserved slot. This is intentionally not simulated with a shared or retained test administrator.
+
 ## Deferred or client-controlled actions
 
 1. **Razorpay remains inactive** pending client account activation. No provider key, checkout, webhook, payment success, mock confirmation, or state synchronization was added.

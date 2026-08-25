@@ -1,66 +1,67 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { BellRing, CalendarClock, CheckCircle2, ClipboardList, MessageSquareHeart, ShieldCheck, XCircle } from "lucide-react";
+import { FormEvent, type ReactNode, useEffect, useMemo, useState } from "react";
+import { BellRing, CalendarClock, CalendarPlus, CheckCircle2, ClipboardList, IndianRupee, MessageSquareHeart, Pause, Play, RefreshCw, Settings2, ShieldCheck, XCircle } from "lucide-react";
 
 type Alert = { id: string; category: string; title: string; detail: string; resolved_at: string | null; created_at: string };
 type Review = { id: string; orderReference: string; rating: number; title: string; body: string; status: "pending" | "approved" | "rejected"; created_at: string };
-type Booking = {
-  id: string;
-  order_reference: string;
-  status: string;
-  payment_status: string;
-  total_amount: number | string;
-  created_at: string;
-  items: Array<{ service_name_snapshot: string; quantity: number; unit_snapshot: string }>;
-  pickupSlot: { starts_at: string; ends_at: string } | null;
-};
+type Booking = { id: string; order_reference: string; status: string; payment_status: string; total_amount: number | string; created_at: string; items: Array<{ service_name_snapshot: string; quantity: number; unit_snapshot: string }>; pickupSlot: { starts_at: string; ends_at: string } | null };
+type ManagedService = { id: string; name: string; pricing_type: string; currentPrice: { id: string; price: number | string; unit: string; active_from: string } | null };
+type ServiceArea = { id: string; name: string; city: string; postal_codes: string[] };
+type FutureSlot = { id: string; service_area_id: string; kind: "pickup" | "delivery"; starts_at: string; ends_at: string; capacity: number; booked_count: number; active: boolean };
+type Notice = { tone: "success" | "error"; text: string } | null;
+type SlotForm = { serviceAreaId: string; kind: "pickup" | "delivery"; startsAt: string; endsAt: string; capacity: string };
 
 const dateTime = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 
-function statusLabel(value: string) {
-  return value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
-}
-
-function statusTone(status: string) {
-  if (status === "delivered") return "bg-emerald-50 text-emerald-800";
-  if (status === "cancelled") return "bg-red-50 text-red-700";
-  if (status === "out_for_delivery") return "bg-violet-50 text-violet-800";
-  return "bg-[#EAF8FA] text-[#215269]";
-}
+function statusLabel(value: string) { return value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase()); }
+function statusTone(status: string) { if (status === "delivered") return "bg-emerald-50 text-emerald-800"; if (status === "cancelled") return "bg-red-50 text-red-700"; if (status === "out_for_delivery") return "bg-violet-50 text-violet-800"; return "bg-[#EAF8FA] text-[#215269]"; }
 
 export function AdminOperations() {
   const [alerts, setAlerts] = useState<Alert[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [bookings, setBookings] = useState<Booking[]>([]);
-  const [message, setMessage] = useState("");
+  const [services, setServices] = useState<ManagedService[]>([]);
+  const [serviceAreas, setServiceAreas] = useState<ServiceArea[]>([]);
+  const [futureSlots, setFutureSlots] = useState<FutureSlot[]>([]);
+  const [rateDrafts, setRateDrafts] = useState<Record<string, string>>({});
+  const [slotForm, setSlotForm] = useState<SlotForm>({ serviceAreaId: "", kind: "pickup", startsAt: "", endsAt: "", capacity: "10" });
+  const [notice, setNotice] = useState<Notice>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [savingRateId, setSavingRateId] = useState<string | null>(null);
+  const [savingSlot, setSavingSlot] = useState(false);
+  const [changingSlotId, setChangingSlotId] = useState<string | null>(null);
+
+  const serviceAreaById = useMemo(() => new Map(serviceAreas.map((area) => [area.id, area])), [serviceAreas]);
+  const openAlerts = alerts.filter((alert) => !alert.resolved_at);
+  const pendingReviews = reviews.filter((review) => review.status === "pending");
 
   async function load() {
     setIsLoading(true);
     setLoadError("");
     try {
-      const [alertsResponse, reviewsResponse, bookingsResponse] = await Promise.all([
-        fetch("/api/admin/operations"),
-        fetch("/api/admin/reviews"),
-        fetch("/api/admin/bookings"),
+      const [alertsResponse, reviewsResponse, bookingsResponse, catalogueResponse, slotsResponse] = await Promise.all([
+        fetch("/api/admin/operations"), fetch("/api/admin/reviews"), fetch("/api/admin/bookings"), fetch("/api/admin/catalogue"), fetch("/api/admin/slots"),
       ]);
-
-      if (!alertsResponse.ok || !reviewsResponse.ok || !bookingsResponse.ok) {
+      if (![alertsResponse, reviewsResponse, bookingsResponse, catalogueResponse, slotsResponse].every((response) => response.ok)) {
         setLoadError("Operational data could not be loaded. Try again before acting on the dashboard.");
         return;
       }
-
-      const [alertsPayload, reviewsPayload, bookingsPayload] = await Promise.all([
-        alertsResponse.json(),
-        reviewsResponse.json(),
-        bookingsResponse.json(),
+      const [alertsPayload, reviewsPayload, bookingsPayload, cataloguePayload, slotsPayload] = await Promise.all([
+        alertsResponse.json(), reviewsResponse.json(), bookingsResponse.json(), catalogueResponse.json(), slotsResponse.json(),
       ]);
+      const loadedServices = cataloguePayload.services || [];
+      const loadedAreas = cataloguePayload.serviceAreas || [];
       setAlerts(alertsPayload.alerts || []);
       setReviews(reviewsPayload.reviews || []);
       setBookings(bookingsPayload.bookings || []);
+      setServices(loadedServices);
+      setServiceAreas(loadedAreas);
+      setFutureSlots(slotsPayload.slots || []);
+      setRateDrafts(Object.fromEntries(loadedServices.map((service: ManagedService) => [service.id, service.currentPrice ? String(service.currentPrice.price) : ""])));
+      setSlotForm((current) => ({ ...current, serviceAreaId: current.serviceAreaId || loadedAreas[0]?.id || "" }));
     } catch {
       setLoadError("Operational data could not be loaded. Check your connection and try again.");
     } finally {
@@ -68,123 +69,70 @@ export function AdminOperations() {
     }
   }
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      void load();
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
+  useEffect(() => { const timer = window.setTimeout(() => { void load(); }, 0); return () => window.clearTimeout(timer); }, []);
 
-  async function resolveAlert(id: string) {
-    const response = await fetch(`/api/admin/operations/${id}`, { method: "PATCH" });
-    if (response.ok) {
-      setAlerts((current) => current.map((alert) => alert.id === id ? { ...alert, resolved_at: new Date().toISOString() } : alert));
-    }
+  async function updateRate(service: ManagedService) {
+    const price = rateDrafts[service.id]?.trim();
+    if (!price || !service.currentPrice) return;
+    setSavingRateId(service.id);
+    setNotice(null);
+    try {
+      const response = await fetch(`/api/admin/catalogue/${service.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ price, unit: service.currentPrice.unit }) });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "The commercial rate could not be updated.");
+      setServices((current) => current.map((candidate) => candidate.id === service.id ? { ...candidate, currentPrice: payload.price } : candidate));
+      setRateDrafts((current) => ({ ...current, [service.id]: String(payload.price.price) }));
+      setNotice({ tone: "success", text: `${service.name} now uses the new current rate for future server-calculated quotes. Existing orders keep their immutable price snapshots.` });
+    } catch (error) {
+      setNotice({ tone: "error", text: error instanceof Error ? error.message : "The commercial rate could not be updated." });
+    } finally { setSavingRateId(null); }
   }
 
-  async function moderate(id: string, status: "approved" | "rejected") {
-    const response = await fetch(`/api/admin/reviews/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status }),
-    });
-    if (response.ok) {
-      setReviews((current) => current.map((review) => review.id === id ? { ...review, status } : review));
-      setMessage(`Review ${status}.`);
-    }
+  async function createSlot(event: FormEvent) {
+    event.preventDefault();
+    setSavingSlot(true);
+    setNotice(null);
+    try {
+      const startsAt = new Date(slotForm.startsAt).toISOString();
+      const endsAt = new Date(slotForm.endsAt).toISOString();
+      const response = await fetch("/api/admin/slots", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ serviceAreaId: slotForm.serviceAreaId, kind: slotForm.kind, startsAt, endsAt, capacity: slotForm.capacity }) });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "The future slot could not be created.");
+      setFutureSlots((current) => [...current, payload.slot].sort((a, b) => a.starts_at.localeCompare(b.starts_at)));
+      setSlotForm((current) => ({ ...current, startsAt: "", endsAt: "" }));
+      setNotice({ tone: "success", text: "Future booking slot added. It is immediately available to eligible customers in that service area." });
+    } catch (error) {
+      setNotice({ tone: "error", text: error instanceof Error ? error.message : "The future slot could not be created." });
+    } finally { setSavingSlot(false); }
   }
 
-  const openAlerts = alerts.filter((alert) => !alert.resolved_at);
-  const pendingReviews = reviews.filter((review) => review.status === "pending");
+  async function changeSlotAvailability(slot: FutureSlot) {
+    setChangingSlotId(slot.id);
+    setNotice(null);
+    try {
+      const response = await fetch(`/api/admin/slots/${slot.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ active: !slot.active }) });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "The slot could not be updated.");
+      setFutureSlots((current) => current.map((candidate) => candidate.id === slot.id ? { ...candidate, active: payload.slot.active } : candidate));
+      setNotice({ tone: "success", text: `Future ${slot.kind} slot ${payload.slot.active ? "reopened" : "paused"}.` });
+    } catch (error) {
+      setNotice({ tone: "error", text: error instanceof Error ? error.message : "The slot could not be updated." });
+    } finally { setChangingSlotId(null); }
+  }
 
-  return (
-    <div className="space-y-8">
-      <div className="rounded-2xl bg-[#EAF8FA] p-5 text-sm leading-6 text-[#215269]">
-        <div className="flex gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#1667D9]" />
-          <span>This owner dashboard is administrator-only. Recent bookings show operational summaries only; customer contact details, addresses, and payment credentials remain outside this view.</span>
-        </div>
-      </div>
+  async function resolveAlert(id: string) { const response = await fetch(`/api/admin/operations/${id}`, { method: "PATCH" }); if (response.ok) setAlerts((current) => current.map((alert) => alert.id === id ? { ...alert, resolved_at: new Date().toISOString() } : alert)); }
+  async function moderate(id: string, status: "approved" | "rejected") { const response = await fetch(`/api/admin/reviews/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) }); if (response.ok) { setReviews((current) => current.map((review) => review.id === id ? { ...review, status } : review)); setNotice({ tone: "success", text: `Review ${status}.` }); } }
 
-      {message && <p role="status" className="rounded-xl bg-[#F5FAFA] px-4 py-3 text-sm text-[#31596F]">{message}</p>}
-
-      <section className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#102C45] text-[#9CE5F1]"><ClipboardList className="h-5 w-5" /></span>
-            <div>
-              <p className="text-[11px] font-extrabold tracking-[0.18em] text-[#537685]">RECENT BOOKINGS</p>
-              <h2 className="mt-1 font-serif text-3xl tracking-[-0.045em]">Current order status</h2>
-            </div>
-          </div>
-          <p className="text-sm text-[#607786]">{isLoading ? "Loading recent bookings…" : `Latest ${bookings.length} of 50`}</p>
-        </div>
-
-        <div className="mt-6 overflow-x-auto">
-          {isLoading ? (
-            <LoadingPanel label="Loading recent customer bookings…" />
-          ) : loadError ? (
-            <RetryPanel message={loadError} onRetry={() => void load()} />
-          ) : bookings.length ? (
-            <table className="min-w-[760px] w-full text-left text-sm">
-              <thead className="border-y border-[#D7E7E9] text-[11px] font-extrabold tracking-[0.14em] text-[#537685]">
-                <tr>
-                  <th className="py-3 pr-5">REFERENCE</th>
-                  <th className="py-3 pr-5">CARE</th>
-                  <th className="py-3 pr-5">PICKUP</th>
-                  <th className="py-3 pr-5">STATUS</th>
-                  <th className="py-3 pr-5">PAYMENT</th>
-                  <th className="py-3 text-right">TOTAL</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bookings.map((booking) => (
-                  <tr key={booking.id} className="border-b border-[#E4EEF0] align-top">
-                    <td className="py-4 pr-5 font-bold text-[#203B50]">{booking.order_reference}<span className="mt-1 block text-xs font-normal text-[#7B909C]">{dateTime.format(new Date(booking.created_at))}</span></td>
-                    <td className="py-4 pr-5 text-[#607786]">{booking.items.length ? booking.items.map((item) => `${item.service_name_snapshot} × ${item.quantity} ${item.unit_snapshot}`).join(" · ") : "Service details unavailable"}</td>
-                    <td className="py-4 pr-5 text-[#607786]">{booking.pickupSlot ? <span className="inline-flex items-center gap-1.5"><CalendarClock className="h-3.5 w-3.5 text-[#1667D9]" />{dateTime.format(new Date(booking.pickupSlot.starts_at))}</span> : "Pending scheduling"}</td>
-                    <td className="py-4 pr-5"><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${statusTone(booking.status)}`}>{statusLabel(booking.status)}</span></td>
-                    <td className="py-4 pr-5 text-[#607786]">{statusLabel(booking.payment_status)}</td>
-                    <td className="py-4 text-right font-bold text-[#203B50]">{money.format(Number(booking.total_amount))}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : (
-            <p className="rounded-xl border border-dashed border-[#BFD7DB] p-5 text-sm text-[#607786]">No customer bookings have been recorded yet. Real bookings will appear here as soon as customers complete the secure scheduling flow.</p>
-          )}
-        </div>
-      </section>
-
-      <section className="grid gap-7 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6">
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#102C45] text-[#9CE5F1]"><BellRing className="h-5 w-5" /></span>
-            <div><p className="text-[11px] font-extrabold tracking-[0.18em] text-[#537685]">OPERATIONS</p><h2 className="mt-1 font-serif text-3xl tracking-[-0.045em]">Open alerts</h2></div>
-          </div>
-          <div className="mt-6 space-y-3">
-            {isLoading ? <LoadingPanel label="Loading operational alerts…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : openAlerts.length ? openAlerts.map((alert) => <article key={alert.id} className="rounded-xl border border-[#D7E7E9] p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="text-sm font-bold text-[#203B50]">{alert.title}</h3><p className="mt-1 text-sm leading-6 text-[#607786]">{alert.detail}</p><p className="mt-2 text-[11px] font-bold text-[#7B909C]">{dateTime.format(new Date(alert.created_at))}</p></div><button type="button" onClick={() => void resolveAlert(alert.id)} className="shrink-0 rounded-lg p-2 text-[#1667D9] hover:bg-[#EAF8FA]" aria-label={`Resolve ${alert.title}`}><CheckCircle2 className="h-4 w-4" /></button></div></article>) : <p className="rounded-xl border border-dashed border-[#BFD7DB] p-5 text-sm text-[#607786]">No open operational alerts.</p>}
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6">
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#EAF8FA] text-[#1667D9]"><MessageSquareHeart className="h-5 w-5" /></span>
-            <div><p className="text-[11px] font-extrabold tracking-[0.18em] text-[#537685]">PUBLIC FEEDBACK</p><h2 className="mt-1 font-serif text-3xl tracking-[-0.045em]">Review moderation</h2></div>
-          </div>
-          <div className="mt-6 space-y-3">
-            {isLoading ? <LoadingPanel label="Loading reviews awaiting moderation…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : pendingReviews.length ? pendingReviews.map((review) => <article key={review.id} className="rounded-xl border border-[#D7E7E9] p-4"><div className="flex items-start justify-between gap-3"><div><p className="text-xs font-bold text-[#1667D9]">{review.orderReference} · {review.rating}/5</p><h3 className="mt-1 text-sm font-bold text-[#203B50]">{review.title}</h3><p className="mt-1 text-sm leading-6 text-[#607786]">{review.body}</p></div><div className="flex shrink-0 gap-1"><button type="button" onClick={() => void moderate(review.id, "approved")} className="rounded-lg p-2 text-emerald-700 hover:bg-emerald-50" aria-label={`Approve ${review.title}`}><CheckCircle2 className="h-4 w-4" /></button><button type="button" onClick={() => void moderate(review.id, "rejected")} className="rounded-lg p-2 text-[#C14B4B] hover:bg-red-50" aria-label={`Reject ${review.title}`}><XCircle className="h-4 w-4" /></button></div></div></article>) : <p className="rounded-xl border border-dashed border-[#BFD7DB] p-5 text-sm text-[#607786]">No reviews are awaiting moderation.</p>}
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  return <div className="space-y-8">
+    <div className="rounded-2xl bg-[#EAF8FA] p-5 text-sm leading-6 text-[#215269]"><div className="flex gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#1667D9]" /><span>This owner dashboard is administrator-only. Commercial changes apply to future server-calculated quotes; booking totals and existing order snapshots cannot be edited here. Customer contact details, addresses, and payment credentials remain outside this view.</span></div></div>
+    {notice && <p role={notice.tone === "error" ? "alert" : "status"} className={`rounded-xl px-4 py-3 text-sm ${notice.tone === "error" ? "bg-[#FFF3F3] text-[#9E3B3B]" : "bg-[#F5FAFA] text-[#31596F]"}`}>{notice.text}</p>}
+    <section className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6"><SectionHeading icon={<Settings2 className="h-5 w-5" />} eyebrow="COMMERCIAL CATALOGUE" title="Current service rates" action={isLoading ? "Loading rates…" : `${services.length} active services`} /><p className="mt-3 max-w-3xl text-sm leading-6 text-[#607786]">Save a rate to retire the previous live rate and preserve it in pricing history. The new rate becomes the current server-side price for future quotes only.</p><div className="mt-6 grid gap-3 lg:grid-cols-2">{isLoading ? <LoadingPanel label="Loading commercial rates…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : services.map((service) => <article key={service.id} className="rounded-xl border border-[#D7E7E9] bg-[#FBFEFE] p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="text-sm font-bold text-[#203B50]">{service.name}</h3><p className="mt-1 text-xs text-[#607786]">{service.currentPrice ? `Per ${service.currentPrice.unit} · live since ${dateTime.format(new Date(service.currentPrice.active_from))}` : "No current price"}</p></div><IndianRupee className="h-4 w-4 text-[#1667D9]" /></div><div className="mt-4 flex items-end gap-2"><label className="min-w-0 flex-1 text-xs font-bold text-[#537685]">Rate<input aria-label={`${service.name} rate`} type="number" min="0" max="100000" step="0.01" value={rateDrafts[service.id] || ""} onChange={(event) => setRateDrafts((current) => ({ ...current, [service.id]: event.target.value }))} disabled={!service.currentPrice || savingRateId === service.id} className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-3 text-sm font-bold text-[#203B50] outline-none focus:border-[#1667D9] disabled:bg-slate-50" /></label><span className="mb-2 text-xs font-bold text-[#607786]">/{service.currentPrice?.unit || "—"}</span><button type="button" onClick={() => void updateRate(service)} disabled={!service.currentPrice || savingRateId === service.id || !rateDrafts[service.id]?.trim()} className="mb-0 h-10 rounded-lg bg-[#102C45] px-3 text-xs font-extrabold text-white disabled:opacity-50">{savingRateId === service.id ? "Saving…" : "Save rate"}</button></div></article>)}</div></section>
+    <section className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6"><SectionHeading icon={<CalendarPlus className="h-5 w-5" />} eyebrow="FUTURE AVAILABILITY" title="Booking slots" action={isLoading ? "Loading slots…" : `${futureSlots.length} future slots`} /><p className="mt-3 max-w-3xl text-sm leading-6 text-[#607786]">Create a pickup or delivery window for an active service area. A reserved slot cannot be paused or reopened from this dashboard, protecting existing customer schedules.</p><form onSubmit={createSlot} className="mt-6 grid gap-3 rounded-xl bg-[#F7FBFB] p-4 lg:grid-cols-[1.4fr_0.8fr_1fr_1fr_0.6fr_auto]"><label className="text-xs font-bold text-[#537685]">Service area<select value={slotForm.serviceAreaId} onChange={(event) => setSlotForm((current) => ({ ...current, serviceAreaId: event.target.value }))} className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" disabled={isLoading || !!loadError}>{serviceAreas.map((area) => <option key={area.id} value={area.id}>{area.name} · {area.postal_codes.join(", ")}</option>)}</select></label><label className="text-xs font-bold text-[#537685]">Kind<select value={slotForm.kind} onChange={(event) => setSlotForm((current) => ({ ...current, kind: event.target.value as SlotForm["kind"] }))} className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]"><option value="pickup">Pickup</option><option value="delivery">Delivery</option></select></label><label className="text-xs font-bold text-[#537685]">Starts<input type="datetime-local" value={slotForm.startsAt} onChange={(event) => setSlotForm((current) => ({ ...current, startsAt: event.target.value }))} required className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" /></label><label className="text-xs font-bold text-[#537685]">Ends<input type="datetime-local" value={slotForm.endsAt} onChange={(event) => setSlotForm((current) => ({ ...current, endsAt: event.target.value }))} required className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" /></label><label className="text-xs font-bold text-[#537685]">Capacity<input type="number" min="1" max="100" value={slotForm.capacity} onChange={(event) => setSlotForm((current) => ({ ...current, capacity: event.target.value }))} required className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" /></label><button type="submit" disabled={savingSlot || isLoading || !!loadError || !slotForm.serviceAreaId} className="self-end h-10 rounded-lg bg-[#1667D9] px-4 text-xs font-extrabold text-white disabled:opacity-50">{savingSlot ? "Adding…" : "Add slot"}</button></form><div className="mt-5 overflow-x-auto">{isLoading ? <LoadingPanel label="Loading future booking slots…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : futureSlots.length ? <table className="min-w-[800px] w-full text-left text-sm"><thead className="border-y border-[#D7E7E9] text-[11px] font-extrabold tracking-[0.14em] text-[#537685]"><tr><th className="py-3 pr-4">AREA</th><th className="py-3 pr-4">WINDOW</th><th className="py-3 pr-4">CAPACITY</th><th className="py-3 pr-4">AVAILABILITY</th><th className="py-3 text-right">CONTROL</th></tr></thead><tbody>{futureSlots.map((slot) => { const area = serviceAreaById.get(slot.service_area_id); const locked = slot.booked_count > 0; return <tr key={slot.id} className="border-b border-[#E4EEF0]"><td className="py-4 pr-4 font-bold text-[#203B50]">{area?.name || "Managed service area"}<span className="mt-1 block text-xs font-normal text-[#7B909C]">{area?.postal_codes.join(", ") || ""}</span></td><td className="py-4 pr-4 text-[#607786]"><span className="font-bold text-[#203B50]">{statusLabel(slot.kind)}</span><span className="mt-1 block text-xs">{dateTime.format(new Date(slot.starts_at))} — {dateTime.format(new Date(slot.ends_at)).split(", ").at(-1)}</span></td><td className="py-4 pr-4 text-[#607786]">{slot.booked_count} reserved / {slot.capacity}</td><td className="py-4 pr-4"><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${slot.active ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-600"}`}>{slot.active ? "Available" : "Paused"}</span></td><td className="py-4 text-right">{locked ? <span className="text-xs font-bold text-[#7B909C]">Reserved · locked</span> : <button type="button" onClick={() => void changeSlotAvailability(slot)} disabled={changingSlotId === slot.id} className="inline-flex items-center gap-1.5 rounded-lg border border-[#CDE3E7] px-3 py-2 text-xs font-bold text-[#31596F] disabled:opacity-50">{slot.active ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}{changingSlotId === slot.id ? "Saving…" : slot.active ? "Pause" : "Reopen"}</button>}</td></tr>; })}</tbody></table> : <p className="rounded-xl border border-dashed border-[#BFD7DB] p-5 text-sm text-[#607786]">No future booking slots are published. Add the next pickup and delivery windows above.</p>}</div></section>
+    <section className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6"><SectionHeading icon={<ClipboardList className="h-5 w-5" />} eyebrow="RECENT BOOKINGS" title="Current order status" action={isLoading ? "Loading bookings…" : `Latest ${bookings.length} of 50`} /><div className="mt-6 overflow-x-auto">{isLoading ? <LoadingPanel label="Loading recent customer bookings…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : bookings.length ? <table className="min-w-[760px] w-full text-left text-sm"><thead className="border-y border-[#D7E7E9] text-[11px] font-extrabold tracking-[0.14em] text-[#537685]"><tr><th className="py-3 pr-5">REFERENCE</th><th className="py-3 pr-5">CARE</th><th className="py-3 pr-5">PICKUP</th><th className="py-3 pr-5">STATUS</th><th className="py-3 pr-5">PAYMENT</th><th className="py-3 text-right">TOTAL</th></tr></thead><tbody>{bookings.map((booking) => <tr key={booking.id} className="border-b border-[#E4EEF0] align-top"><td className="py-4 pr-5 font-bold text-[#203B50]">{booking.order_reference}<span className="mt-1 block text-xs font-normal text-[#7B909C]">{dateTime.format(new Date(booking.created_at))}</span></td><td className="py-4 pr-5 text-[#607786]">{booking.items.length ? booking.items.map((item) => `${item.service_name_snapshot} × ${item.quantity} ${item.unit_snapshot}`).join(" · ") : "Service details unavailable"}</td><td className="py-4 pr-5 text-[#607786]">{booking.pickupSlot ? <span className="inline-flex items-center gap-1.5"><CalendarClock className="h-3.5 w-3.5 text-[#1667D9]" />{dateTime.format(new Date(booking.pickupSlot.starts_at))}</span> : "Pending scheduling"}</td><td className="py-4 pr-5"><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${statusTone(booking.status)}`}>{statusLabel(booking.status)}</span></td><td className="py-4 pr-5 text-[#607786]">{statusLabel(booking.payment_status)}</td><td className="py-4 text-right font-bold text-[#203B50]">{money.format(Number(booking.total_amount))}</td></tr>)}</tbody></table> : <p className="rounded-xl border border-dashed border-[#BFD7DB] p-5 text-sm text-[#607786]">No customer bookings have been recorded yet. Real bookings will appear here as soon as customers complete the secure scheduling flow.</p>}</div></section>
+    <section className="grid gap-7 lg:grid-cols-2"><div className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6"><SectionHeading icon={<BellRing className="h-5 w-5" />} eyebrow="OPERATIONS" title="Open alerts" /><div className="mt-6 space-y-3">{isLoading ? <LoadingPanel label="Loading operational alerts…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : openAlerts.length ? openAlerts.map((alert) => <article key={alert.id} className="rounded-xl border border-[#D7E7E9] p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="text-sm font-bold text-[#203B50]">{alert.title}</h3><p className="mt-1 text-sm leading-6 text-[#607786]">{alert.detail}</p><p className="mt-2 text-[11px] font-bold text-[#7B909C]">{dateTime.format(new Date(alert.created_at))}</p></div><button type="button" onClick={() => void resolveAlert(alert.id)} className="shrink-0 rounded-lg p-2 text-[#1667D9] hover:bg-[#EAF8FA]" aria-label={`Resolve ${alert.title}`}><CheckCircle2 className="h-4 w-4" /></button></div></article>) : <p className="rounded-xl border border-dashed border-[#BFD7DB] p-5 text-sm text-[#607786]">No open operational alerts.</p>}</div></div><div className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6"><SectionHeading icon={<MessageSquareHeart className="h-5 w-5" />} eyebrow="PUBLIC FEEDBACK" title="Review moderation" /><div className="mt-6 space-y-3">{isLoading ? <LoadingPanel label="Loading reviews awaiting moderation…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : pendingReviews.length ? pendingReviews.map((review) => <article key={review.id} className="rounded-xl border border-[#D7E7E9] p-4"><div className="flex items-start justify-between gap-3"><div><p className="text-xs font-bold text-[#1667D9]">{review.orderReference} · {review.rating}/5</p><h3 className="mt-1 text-sm font-bold text-[#203B50]">{review.title}</h3><p className="mt-1 text-sm leading-6 text-[#607786]">{review.body}</p></div><div className="flex shrink-0 gap-1"><button type="button" onClick={() => void moderate(review.id, "approved")} className="rounded-lg p-2 text-emerald-700 hover:bg-emerald-50" aria-label={`Approve ${review.title}`}><CheckCircle2 className="h-4 w-4" /></button><button type="button" onClick={() => void moderate(review.id, "rejected")} className="rounded-lg p-2 text-[#C14B4B] hover:bg-red-50" aria-label={`Reject ${review.title}`}><XCircle className="h-4 w-4" /></button></div></div></article>) : <p className="rounded-xl border border-dashed border-[#BFD7DB] p-5 text-sm text-[#607786]">No reviews are awaiting moderation.</p>}</div></div></section>
+  </div>;
 }
 
-function LoadingPanel({ label }: { label: string }) {
-  return <p role="status" className="rounded-xl border border-dashed border-[#BFD7DB] bg-[#F7FBFB] p-5 text-sm text-[#607786]">{label}</p>;
-}
-
-function RetryPanel({ message, onRetry }: { message: string; onRetry: () => void }) {
-  return <div role="alert" className="rounded-xl border border-[#F0CDCD] bg-[#FFF8F8] p-5 text-sm text-[#9E3B3B]"><p>{message}</p><button type="button" onClick={onRetry} className="mt-3 font-bold text-[#1667D9] underline underline-offset-4">Retry loading</button></div>;
-}
+function SectionHeading({ icon, eyebrow, title, action }: { icon: ReactNode; eyebrow: string; title: string; action?: string }) { return <div className="flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#102C45] text-[#9CE5F1]">{icon}</span><div><p className="text-[11px] font-extrabold tracking-[0.18em] text-[#537685]">{eyebrow}</p><h2 className="mt-1 font-serif text-3xl tracking-[-0.045em]">{title}</h2></div></div>{action && <p className="text-sm text-[#607786]">{action}</p>}</div>; }
+function LoadingPanel({ label }: { label: string }) { return <p role="status" className="rounded-xl border border-dashed border-[#BFD7DB] bg-[#F7FBFB] p-5 text-sm text-[#607786]">{label}</p>; }
+function RetryPanel({ message, onRetry }: { message: string; onRetry: () => void }) { return <div role="alert" className="rounded-xl border border-[#F0CDCD] bg-[#FFF8F8] p-5 text-sm text-[#9E3B3B]"><p>{message}</p><button type="button" onClick={onRetry} className="mt-3 inline-flex items-center gap-2 font-bold text-[#1667D9] underline underline-offset-4"><RefreshCw className="h-3.5 w-3.5" />Retry loading</button></div>; }
