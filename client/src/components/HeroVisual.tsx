@@ -20,7 +20,7 @@ export function HeroVisual() {
   }, []);
 
   return (
-    <div className="relative mx-auto w-full max-w-[680px]" aria-label="DhobyExpert laundry care visual">
+    <div className="relative mx-auto w-full max-w-[680px]" aria-label="DhobiExpert laundry care visual">
       <motion.div
         aria-hidden="true"
         className="absolute left-[7%] top-[12%] h-44 w-44 rounded-full border border-[#1D67E8]/20 bg-[#BFE7F1]/35 blur-[1px]"
@@ -50,7 +50,7 @@ function HeroImage() {
   return (
     <img
       src={assetUrls.hero}
-      alt="Futuristic DhobyExpert laundry care machine with freshly folded fabric"
+      alt="Futuristic DhobiExpert laundry care machine with freshly folded fabric"
       className="relative h-[430px] w-full rounded-[1.65rem_1.65rem_6.25rem_1.65rem] object-cover object-[70%_center] sm:h-[530px]"
     />
   );

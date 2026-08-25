@@ -32,7 +32,7 @@ export function NavBar() {
             : "bg-white/50 backdrop-blur-md",
         )}
       >
-        <Link href="/" aria-label="DhobyExpert home">
+        <Link href="/" aria-label="DhobiExpert home">
           <BrandMark />
         </Link>
 

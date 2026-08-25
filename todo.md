@@ -59,3 +59,4 @@
 
 - [x] Produce a PDF inventory of completed integrations, remaining production-readiness work, and prioritized booking/order UX improvements; strict compilation, deterministic verification, and visual review passed.
 - [x] Diagnose and restore the managed preview if it is inaccessible to the user after the sandbox restart; added a rotating regional proxy allow-list and verified full homepage hydration.
+- [x] Correct the visible brand spelling from DhobyExpert to DhobiExpert across customer UI and metadata without renaming existing technical identifiers or domain configuration; final repository search and managed-preview verification passed, with only intentional internal component identifiers retaining the prior spelling.
