@@ -24,6 +24,8 @@ The Supabase Phase 7 migrations added foreign-key indexes for future order, aler
 | Browser checks | Home, booking sign-in gate, reviews empty state, and unauthenticated account/admin/delivery protection rendered correctly; browser console had no output |
 | Managed-preview regression | Restored the Next.js 16 development-chunk allow-list for the current Manus preview proxy and loopback bridge. The preview had been stuck on the branded loading fallback because Next blocked those cross-origin development chunks; the restarted preview now hydrates to the full homepage. |
 | Booking and local-image regression | The managed Book a pickup link now reaches `/book`, which deliberately presents the secure sign-in gate before scheduling. The approved marketing images were verified in a production-equivalent local server with no Manus storage credentials; each managed image redirects to its portable public fallback and renders in the homepage. |
+| Dx logo replacement | The user-supplied blue-and-orange Dx laundry logo is now the shared navigation/footer mark and metadata icon source. It was verified rendered in the managed preview. |
+| Booking sign-in navigation | Clicking Book a pickup, then the visible Sign in action, now reaches `/auth/login?next=/book` and renders the email/password login form. The former Wouter client-side 404 was eliminated by using native links for App Router-owned authentication and account paths. |
 | Dependency audit | Reduced from 78 findings (20 high) to one low-severity advisory through Next.js `16.3.2`/`styled-jsx` exact transitive `@babel/core`. No high or moderate production dependency findings remain. |
 
 ## Deferred or client-controlled actions

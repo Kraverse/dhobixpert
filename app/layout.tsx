@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, absoluteSiteUrl } from "../lib/site";
+import { MARKETING_ASSET_PATHS } from "../lib/marketing-assets";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -10,6 +11,10 @@ export const metadata: Metadata = {
   },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
+  icons: {
+    icon: [{ url: MARKETING_ASSET_PATHS.logo, type: "image/png" }],
+    apple: [{ url: MARKETING_ASSET_PATHS.logo, type: "image/png" }],
+  },
   openGraph: {
     title: `${SITE_NAME} | Laundry, Dry Cleaning & Iron Press`,
     description: DEFAULT_DESCRIPTION,
