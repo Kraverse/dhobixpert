@@ -56,3 +56,6 @@
 - [x] Replace the current DhobyExpert mark with the user-supplied Dx laundry logo across visible navigation, footer, and metadata image references.
 - [x] Prepare and deliver an assumption-based estimate of testing, launch, and growth operating costs for Vercel, Supabase, domain/DNS, notifications, maps, and deferred Razorpay payments; see `OPERATING_COST_ESTIMATE.md`.
 - [x] Create a professional PDF consolidating the DhobyExpert operating-cost estimate, assumptions, optional add-ons, and deferred Razorpay fee model; strict compilation, deterministic verification, and visual review passed.
+
+- [x] Produce a PDF inventory of completed integrations, remaining production-readiness work, and prioritized booking/order UX improvements; strict compilation, deterministic verification, and visual review passed.
+- [x] Diagnose and restore the managed preview if it is inaccessible to the user after the sandbox restart; added a rotating regional proxy allow-list and verified full homepage hydration.
