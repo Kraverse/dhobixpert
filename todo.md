@@ -70,3 +70,9 @@
 - [x] Add administrator-only commercial-rate management with server-side validation, effective pricing history, and no client-trusted totals.
 - [x] Add administrator-only future booking-slot management with validated capacity, time-window, and service-area controls.
 - [ ] Validate rate/slot management in-browser with the client-owned administrator account, including rate save, future-slot creation, and availability pause/reopen behavior.
+- [x] Add an administrator-only calendar view to the future booking-slot management section, including date navigation and clear slot availability states.
+- [x] Validate calendar rendering and existing slot-management safeguards after the enhancement.
+- [ ] Validate the protected slot calendar in-browser with the client-owned administrator account, including month navigation, day selection, form prefilling, and open/reserved/paused states.
+- [x] Allow valid Ambernath East PIN 421501 customer addresses to schedule care even when a saved city label is inconsistent, while keeping server-side coverage validation strict.
+- [x] Verify Ambernath East address eligibility, out-of-area rejection, booking safeguards, and customer-facing error guidance.
+- [ ] Verify the Ambernath East booking flow in-browser with a real customer account using a saved PIN 421501 address, and record the visible success/error guidance after scheduling loads.

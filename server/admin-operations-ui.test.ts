@@ -15,8 +15,19 @@ describe("owner dashboard asynchronous states", () => {
     expect(adminOperations).toContain("Current service rates");
     expect(adminOperations).toContain("Save rate");
     expect(adminOperations).toContain("FUTURE AVAILABILITY");
-    expect(adminOperations).toContain("Add slot");
+    expect(adminOperations).toContain("Add selected slot");
     expect(adminOperations).toContain('fetch("/api/admin/catalogue")');
     expect(adminOperations).toContain('fetch("/api/admin/slots")');
+  });
+
+  it("provides calendar scheduling with explicit availability states and safe form prefilling", () => {
+    expect(adminOperations).toContain("SCHEDULING CALENDAR");
+    expect(adminOperations).toContain("All calendar times are shown in India Standard Time.");
+    expect(adminOperations).toContain("defaultSlotWindow(day, current.kind)");
+    expect(adminOperations).toContain("Open slot");
+    expect(adminOperations).toContain("Reserved slot");
+    expect(adminOperations).toContain("Paused slot");
+    expect(adminOperations).toContain("Previous month");
+    expect(adminOperations).toContain("Next month");
   });
 });

@@ -59,6 +59,27 @@ Future availability controls can create a pickup or delivery window only for an 
 
 > **Outstanding authenticated interaction check:** A client-owned account with the `admin` role must still sign in and exercise rate save, future-slot creation, and pause/reopen of an unreserved slot. This is intentionally not simulated with a shared or retained test administrator.
 
+## Post-phase booking-slot calendar verification
+
+The protected future-availability section now includes an administrator-only monthly calendar that groups already-published future slots by day and distinguishes open, reserved, and paused capacity. Month navigation changes only the local calendar view. Selecting a non-past date prefills the existing guarded slot form with the applicable pickup or delivery window; it does not create a slot until the owner submits the same server-authorized form. The existing active-service-area check, future-time requirement, capacity range, and reserved-slot pause/reopen lock remain unchanged.
+
+| Calendar check | Result |
+|---|---|
+| UI regression coverage | Passed; covers calendar labels, state legend, previous/next month navigation, and calendar-to-form window prefilling. |
+| Existing commercial-control regression coverage | Passed; protected API, historical price update, future-slot validation, and reservation lock coverage remain green. |
+| Full validation | Passed: 18 test files, 31 tests; one intentional public-signup suite skip. TypeScript, lint, and the 27-route production build passed. |
+
+## Post-phase Ambernath East service-area correction
+
+The booking service area is now determined by the active owner-approved postal-code list rather than optional customer-entered city and state labels. This keeps the coverage boundary strict while allowing every saved address in the configured **Ambernath East PIN `421501`** to proceed, even if an older address record contains a city label such as `THANE`. The correction applies consistently to schedule discovery, server-authoritative quoting, and the security-definer order-creation function; it does not permit an unconfigured PIN.
+
+| Coverage check | Result |
+|---|---|
+| Screenshot diagnosis | Confirmed a `421501` address line identifying Ambernath East was falsely rejected solely because its saved city label was `THANE`. |
+| Live database function | Passed; the deployed order function contains the PIN predicate, contains no city-label predicate, and exactly one active area covers `421501`. |
+| Live booking lifecycle | Passed; a controlled live test created an order for a covered PIN with deliberately mismatched city/state values and rejected an unconfigured `999999` PIN. Test data was cleaned up. |
+| Full validation | Passed: 19 test files, 32 tests; one intentional public-signup suite skip. TypeScript, lint, and the 27-route production build passed. |
+
 ## Deferred or client-controlled actions
 
 1. **Razorpay remains inactive** pending client account activation. No provider key, checkout, webhook, payment success, mock confirmation, or state synchronization was added.
