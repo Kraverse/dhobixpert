@@ -30,4 +30,13 @@ describe("owner dashboard asynchronous states", () => {
     expect(adminOperations).toContain("Previous month");
     expect(adminOperations).toContain("Next month");
   });
+
+  it("opens protected booking detail and exposes the allowed status workflow", () => {
+    expect(adminOperations).toContain("View details");
+    expect(adminOperations).toContain("OPERATIONAL BOOKING DETAIL");
+    expect(adminOperations).toContain("PICKUP CONTACT");
+    expect(adminOperations).toContain("STATUS CONTROL");
+    expect(adminOperations).toContain("Advance this booking");
+    expect(adminOperations).toContain('fetch(`/api/admin/bookings/${orderId}`)');
+  });
 });

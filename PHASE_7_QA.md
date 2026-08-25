@@ -80,6 +80,21 @@ The booking service area is now determined by the active owner-approved postal-c
 | Live booking lifecycle | Passed; a controlled live test created an order for a covered PIN with deliberately mismatched city/state values and rejected an unconfigured `999999` PIN. Test data was cleaned up. |
 | Full validation | Passed: 19 test files, 32 tests; one intentional public-signup suite skip. TypeScript, lint, and the 27-route production build passed. |
 
+## Post-phase owner order-detail and status workflow
+
+Recent bookings now include a **View details** action available only to administrators. The operational detail panel contains the selected care snapshots and line totals, pickup and delivery windows, current order and payment state, special instructions, history, and the stored pickup contact/address snapshot needed to fulfil the booking. The overview remains PII-minimal; the detailed pickup data is returned only after server-side administrator authorization and is marked `private, no-store`.
+
+For a pending booking, the owner can select only **Confirmed** or **Cancelled** and may append an operational note. Further lifecycle states reveal only their next permitted transition. The route invokes the existing service-role order-state function, records status history, and does not alter payment state.
+
+| Owner order workflow check | Result |
+|---|---|
+| Detail and status route authorization | Passed; unauthenticated GET and PATCH requests to `/api/admin/bookings/[orderId]` return `401`. |
+| Transition integrity | Passed; route uses `transition_order_status` with the authenticated administrator as actor and server-side schema validation. Invalid transitions remain rejected by the database state machine. |
+| Privacy and cache boundary | Passed; pickup contact data appears only in the authorized detail response; the response is `private, no-store`. The recent-bookings list still omits address, email, and phone data. |
+| Full validation | Passed: 20 test files, 35 tests; one intentional public-signup suite skip. TypeScript, lint, and the production build registering `/api/admin/bookings/[orderId]` passed. |
+
+> **Outstanding interaction check:** A client-owned administrator must still open a real booking detail and complete a permitted status change in the browser. No shared administrator or test order will be retained for this purpose.
+
 ## Deferred or client-controlled actions
 
 1. **Razorpay remains inactive** pending client account activation. No provider key, checkout, webhook, payment success, mock confirmation, or state synchronization was added.

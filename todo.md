@@ -76,3 +76,6 @@
 - [x] Allow valid Ambernath East PIN 421501 customer addresses to schedule care even when a saved city label is inconsistent, while keeping server-side coverage validation strict.
 - [x] Verify Ambernath East address eligibility, out-of-area rejection, booking safeguards, and customer-facing error guidance.
 - [ ] Verify the Ambernath East booking flow in-browser with a real customer account using a saved PIN 421501 address, and record the visible success/error guidance after scheduling loads.
+- [x] Add administrator-only booking detail access from the recent-bookings list using an operationally minimal server-authorized order record.
+- [x] Add administrator-only pending-booking status controls that use the validated order-state machine and record status history.
+- [ ] Validate booking-detail and status controls in-browser with the client-owned administrator account, including a permitted status change and an invalid-transition rejection.

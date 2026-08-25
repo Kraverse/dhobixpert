@@ -30,3 +30,8 @@ export const futureSlotSchema = z.object({
 });
 
 export const slotAvailabilitySchema = z.object({ active: z.boolean() });
+
+export const adminOrderStatusSchema = z.object({
+  nextStatus: z.enum(["confirmed", "pickup_scheduled", "picked_up", "processing", "ready_for_delivery", "out_for_delivery", "delivered", "cancelled"]),
+  note: z.string().trim().max(600).optional().default(""),
+});
