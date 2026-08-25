@@ -10,10 +10,12 @@ export default defineConfig({
       "@": path.resolve(templateRoot, "client", "src"),
       "@shared": path.resolve(templateRoot, "shared"),
       "@assets": path.resolve(templateRoot, "attached_assets"),
+      "server-only": path.resolve(templateRoot, "server", "test-server-only.ts"),
     },
   },
   test: {
     environment: "node",
     include: ["server/**/*.test.ts", "server/**/*.spec.ts"],
+    fileParallelism: false,
   },
 });

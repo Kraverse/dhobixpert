@@ -14,7 +14,15 @@
   - [x] Build customer profile and address-management interface using the approved Aqueous Atelier system.
   - [x] Add browser-safe service catalog read access and an admin-ready catalog foundation.
   - [x] Test customer address isolation, profile updates, and catalog access behavior.
-- [ ] **Phase 5:** Connect booking, pricing, orders, and live tracking.
+- [x] **Phase 5:** Implement secure Supabase booking, pricing, order lifecycle, and live tracking.
+  - [x] Design order, order-item, time-slot, status-history, and payment-boundary data migrations with RLS.
+  - [x] Add server-authorized booking validation, service-area validation, and server-side price calculation.
+  - [x] Persist immutable order-item price snapshots, orders, and initial status-history records atomically.
+  - [x] Implement a validated order-status transition state machine and customer-only tracking/order-history reads.
+  - [x] Replace booking and tracking mock behavior with the live, premium Supabase-backed experience.
+  - [x] Test valid and invalid bookings, calculated prices, snapshots, service areas, isolation, transitions, history, tracking, and order history.
+  - [x] Exercise live customer order-history and tracking API routes and UI with a persisted test order.
+  - [x] Correct account order-history links to use App Router navigation and verify the live tracking route mounts.
 - [ ] **Phase 6:** Integrate maps, payments, notifications, and reviews.
 - [ ] **Phase 7:** Complete testing, hardening, deployment preparation, and handover.
 
