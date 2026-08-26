@@ -36,7 +36,7 @@ The optional `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` is not required for the current p
 
 **Configuration-session status (26 August 2026):** An authenticated Vercel project-management session was confirmed for this project. The project’s environment-variable list was empty when inspected. All four required **Production** values are now persisted: the `NEXT_PUBLIC_*` variables as browser-visible configuration values, and `SUPABASE_SERVICE_ROLE_KEY` separately as a Vercel Secret. The equivalent Preview-scope values are still pending. No secret values are recorded in this document.
 
-**Redeployment status (26 August 2026):** The **Production** redeployment from the linked `main` source at commit `28f9c5e` completed successfully. Vercel assigned deployment ID `AtKoeCec6JgBW8zcrwM656SR4DrE`, reported **Ready** after 47 seconds, and associated it with the stable client-demo alias `https://dhobyexpert.vercel.app`. The legacy Git-main and deployment-specific aliases remain available; production smoke tests are still required before final handover.
+**Redeployment status (26 August 2026):** The final **Production** redeployment from the linked `main` source at commit `28f9c5e` completed successfully. Vercel assigned deployment ID `3jEjnee2K1t3eE2yYK18eGLzVSMH`, reported **Ready** after 49 seconds, and associated it with the stable client-demo alias `https://dhobyexpert.vercel.app`.
 
 ## Production smoke tests
 
@@ -52,9 +52,9 @@ Protocol-level checks confirmed HTTP 200 responses for all of those public pages
 | Deployed source | Ready | Git branch `main`, commit `28f9c5e` (`test: cover rendered navigation states`). |
 | Vercel plan | Free tier | Vercel Hobby project; no Pro features were enabled. |
 | Production variables | Ready | Production Supabase and site URL configuration is present; the service-role value is stored as a Vercel Secret. |
-| Preview variables | Pending | Preview-scope equivalents were not configured during this production-only deployment session. Configure them before relying on Preview deployments for QA. |
+| Preview variables | Deferred by scope | This handover is Production-only. Configure Preview-scope equivalents before relying on Preview deployments for QA. |
 | Supabase authentication redirects | Client follow-up | Add `https://dhobyexpert.vercel.app` to the Supabase Auth Site URL and Redirect URLs while retaining localhost development URLs. |
-| Credential hygiene | Client follow-up | Rotate the previously shared Supabase service-role credential, then replace its Vercel Production Secret. Do not transmit the new value in chat or commit it. |
+| Credential hygiene | Completed | Production now uses modern Supabase publishable and secret keys; legacy JWT-based anon and service-role keys were disabled after the successful Production migration. |
 | Payments and paid services | Deferred | Razorpay, SMS, WhatsApp, transaction email, paid Maps, premium monitoring, a custom domain, and Stage 2 work remain out of scope. |
 
 > **Stage 1 scope statement:** The deployed URL is a public client demo with the approved application security model intact. It is not a payment-enabled commercial launch, and no payment status was changed or simulated during deployment.
@@ -75,9 +75,8 @@ Protocol-level checks confirmed HTTP 200 responses for all of those public pages
 
 The existing DhobyExpert Supabase project (`rkmeetagifpbqhbjtaft`, ap-south-1) is active and healthy. After Vercel provides the stable deployment URL, add the Stage 1 URL to the Supabase Auth site/redirect configuration while retaining localhost development URLs. Do not weaken RLS, server-side role checks, or customer isolation.
 
-## Next deployment steps
+## Remaining client-owned setup
 
-1. Sign in to Vercel and enter the four required values through encrypted project environment settings.
-2. Redeploy the `main` branch so Vercel rebuilds commit `28f9c5ee77bc430bf59c7e75ce4ea919a1a7832a` with the required Supabase configuration.
-3. Add the stable Vercel URL to Supabase Auth redirects and repeat the authentication, booking, tracking, and administrator smoke tests on that URL.
-4. Record the deployment ID, final commit SHA, and demo URL in the Stage 1 handover after the successful smoke test.
+Add `https://dhobyexpert.vercel.app` to the Supabase Auth Site URL and Redirect URLs while retaining localhost development URLs. This is required before relying on registration, password recovery, or other email-driven redirects from the public demo. Preview environments remain intentionally out of scope for this Production-only handover.
+
+**Credential remediation evidence:** The modern-key inventory was reviewed after legacy retirement. The active final server secret is present by name only and remains write-only; the earlier unused transfer-attempt key is absent. No secret value is retained in source control or this audit. The final Production deployment `3jEjnee2K1t3eE2yYK18eGLzVSMH` and post-retirement public `/`, `/auth/login`, and protected `/admin` redirect checks returned the expected results.

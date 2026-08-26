@@ -104,9 +104,11 @@
 - [x] Add mobile-menu interaction coverage for customer/admin/delivery entries and the secure sign-out form.
 - [x] Exercise administrator and delivery mobile-menu entries in rendered interaction tests and confirm customer-only options remain absent.
 - [x] Audit Kraverse/dhobyexpert on main for Stage 1 Vercel free-tier deployment compatibility, including build, environment usage, assets, security headers, metadata, and server routes.
-- [ ] Prepare the Vercel free-tier project configuration and encrypted environment-variable requirements without exposing secrets or enabling paid integrations.
+- [x] Prepare the Vercel free-tier project configuration and encrypted environment-variable requirements without exposing secrets or enabling paid integrations.
 - [x] Verify the deployed public URL for public routes, authentication boundaries, account access, booking/tracking, and protected administrator entry.
 - [x] Document the Stage 1 Vercel deployment evidence, public demo URL, commit SHA, deferred services, free-tier limitations, and remaining client inputs.
-- [ ] Rotate the Supabase service-role credential that was previously supplied in conversation, then update the encrypted Vercel Production secret without recording the new value in chat, code, or documentation.
+- [x] Rotate the Supabase service-role credential that was previously supplied in conversation, then update the encrypted Vercel Production secret without recording the new value in chat, code, or documentation.
 - [x] Verify the deployed `/admin` route redirects unauthenticated visitors and document the Production authorization boundary.
-- [ ] Configure the equivalent Preview-scope Vercel environment variables if Preview deployments are required for the Stage 1 handover.
+- [x] Configure the equivalent Preview-scope Vercel environment variables if Preview deployments are required for the Stage 1 handover. Not required for the authorized Production-only Stage 1 client-demo handover.
+- [x] Revoke the unused modern Supabase secret created during the unsuccessful automated transfer attempt, then confirm the active Vercel Production secret is a separately created, undisclosed value.
+- [x] Update the Stage 1 audit with secret-safe evidence of the remediation and final Production smoke test.
