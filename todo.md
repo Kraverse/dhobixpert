@@ -90,3 +90,5 @@
 - [x] Add administrator-only recent-booking search by operational order reference or care-item snapshot without querying customer names, emails, phones, or addresses.
 - [x] Add administrator-only status filtering and truthful no-match feedback to the Recent bookings dashboard.
 - [x] Validate search/filter behavior, state updates, role protection, and existing booking-detail workflow regression coverage.
+- [ ] Assign the registered katkekartik07@gmail.com account the administrator role and confirm its protected owner-dashboard access. The role is assigned; browser access must be confirmed after the account refreshes its session.
+- [x] Fix sign-out so an ended session reliably returns to the public homepage instead of leaving the website unavailable.
