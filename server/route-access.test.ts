@@ -10,7 +10,6 @@ describe("server route authorization rules", () => {
 
   it("denies wrong-role access while allowing customer account and assigned operational roles", () => {
     expect(getProtectedArea("/account/preferences")).toBe("account");
-    expect(getProtectedArea("/admin/login")).toBeNull();
     expect(getProtectedArea("/admin/catalog")).toBe("admin");
     expect(getProtectedArea("/delivery/today")).toBe("delivery");
     expect(hasRouteRoleAccess("account", "customer")).toBe(true);

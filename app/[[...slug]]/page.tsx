@@ -14,46 +14,46 @@ const publicRouteMetadata: Record<string, { title: string; description: string }
   },
   services: {
     title: "Laundry, dry cleaning & iron press",
-    description: "Explore considered laundry, dry cleaning and iron press services from DhobiExpert.",
+    description: "Explore considered laundry, dry cleaning and iron press services from DhobyExpert.",
   },
   "how-it-works": {
     title: "How doorstep care works",
-    description: "See how DhobiExpert coordinates pickup, care and delivery around your schedule.",
+    description: "See how DhobyExpert coordinates pickup, care and delivery around your schedule.",
   },
   about: {
-    title: "About DhobiExpert",
-    description: "Learn about DhobiExpert’s considered approach to doorstep textile care.",
+    title: "About DhobyExpert",
+    description: "Learn about DhobyExpert’s considered approach to doorstep textile care.",
   },
   contact: {
-    title: "Contact DhobiExpert",
-    description: "Contact DhobiExpert for help with doorstep laundry, dry cleaning and press care.",
+    title: "Contact DhobyExpert",
+    description: "Contact DhobyExpert for help with doorstep laundry, dry cleaning and press care.",
   },
   faq: {
     title: "Frequently asked questions",
-    description: "Find practical answers about DhobiExpert pickup, care and delivery.",
+    description: "Find practical answers about DhobyExpert pickup, care and delivery.",
   },
   reviews: {
     title: "Customer reviews",
-    description: "Read customer-submitted, administrator-approved reviews of DhobiExpert care.",
+    description: "Read customer-submitted, administrator-approved reviews of DhobyExpert care.",
   },
   privacy: {
     title: "Privacy policy",
-    description: "Read the DhobiExpert privacy policy.",
+    description: "Read the DhobyExpert privacy policy.",
   },
   terms: {
     title: "Terms and conditions",
-    description: "Read the DhobiExpert terms and conditions.",
+    description: "Read the DhobyExpert terms and conditions.",
   },
 };
 
 const privatePublicShellRoutes: Record<string, { title: string; description: string }> = {
   book: {
     title: "Book a pickup",
-    description: "Sign in to request a DhobiExpert pickup using your saved address and live service availability.",
+    description: "Sign in to request a DhobyExpert pickup using your saved address and live service availability.",
   },
   tracking: {
     title: "Order tracking",
-    description: "Sign in to view the current status of your DhobiExpert order.",
+    description: "Sign in to view the current status of your DhobyExpert order.",
   },
 };
 

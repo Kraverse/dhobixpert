@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Secure account access | DhobiExpert",
+  title: "Secure account access | DhobyExpert",
   robots: {
     index: false,
     follow: false,

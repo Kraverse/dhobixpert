@@ -148,7 +148,7 @@ function ServicesPreview() {
           <SectionHeading
             eyebrow="The care library"
             title="Everything your clothes need."
-            description="From everyday laundry to delicate dry cleaning, DhobiExpert takes care of your clothes from pickup to delivery."
+            description="From everyday laundry to delicate dry cleaning, DhobyExpert takes care of your clothes from pickup to delivery."
           />
           <div className="lg:justify-self-end">
             <Link href="/services" className="button-secondary">
@@ -230,7 +230,7 @@ function WhyDhobyExpert() {
           <div aria-hidden="true" className="absolute -right-20 -top-24 h-80 w-80 rounded-full border-[30px] border-[#1D67E8]/20" />
           <div aria-hidden="true" className="absolute bottom-0 left-0 h-52 w-52 rounded-tr-[5rem] bg-[#BDEAF2]/12" />
           <div className="relative z-10 max-w-md">
-            <p className="eyebrow text-[#8FC1FF]">The DhobiExpert difference</p>
+            <p className="eyebrow text-[#8FC1FF]">The DhobyExpert difference</p>
             <h2 className="mt-5 font-display text-5xl leading-[0.9] tracking-[-0.07em] text-white sm:text-6xl">
               More than laundry. <em className="text-[#8FC1FF]">It&apos;s care.</em>
             </h2>
@@ -319,7 +319,7 @@ function AppPreview() {
     <section className="overflow-hidden bg-[#F2F8F9] py-20 sm:py-28">
       <div className="container grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
         <AnimatedInView className="lg:order-2">
-          <SectionHeading eyebrow="Future mobile experience" title="Your laundry, one tap away." description="A dedicated DhobiExpert mobile experience is coming soon. Until then, the website keeps the first version of that service story simple and clear." />
+          <SectionHeading eyebrow="Future mobile experience" title="Your laundry, one tap away." description="A dedicated DhobyExpert mobile experience is coming soon. Until then, the website keeps the first version of that service story simple and clear." />
           <span className="mt-8 inline-flex rounded-full border border-[#B8DCE4] bg-white px-4 py-2 text-sm font-bold text-[#38536C]">Coming soon</span>
         </AnimatedInView>
         <AnimatedInView delay={0.12} className="relative mx-auto flex min-h-[470px] w-full max-w-lg items-end justify-center gap-[-1rem] lg:order-1">
@@ -337,7 +337,7 @@ function PhoneMockup({ label, variant, className }: { label: string; variant: "h
     <div className={`w-[158px] shrink-0 rounded-[2rem] border-[5px] border-[#102B46] bg-[#FBFEFE] p-2 shadow-[0_24px_45px_rgba(30,79,103,0.2)] sm:w-[178px] ${className ?? ""}`}>
       <div className="mx-auto h-4 w-14 rounded-full bg-[#102B46]" />
       <div className="mt-2 min-h-[306px] overflow-hidden rounded-[1.4rem] bg-[#EAF5F8] p-3">
-        <p className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#315D6C]">DhobiExpert</p>
+        <p className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#315D6C]">DhobyExpert</p>
         {variant === "home" && (
           <>
             <p className="mt-4 font-display text-xl leading-[0.9] tracking-[-0.05em] text-[#102B46]">Laundry, done right.</p>
@@ -404,7 +404,7 @@ function FaqPreview() {
     <section className="border-y border-[#DDEBEE] bg-white py-20 sm:py-28">
       <div className="container grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
         <AnimatedInView>
-          <SectionHeading eyebrow="Questions, answered" title="Care should feel clear." description="A few practical answers about the DhobiExpert experience before you book." />
+          <SectionHeading eyebrow="Questions, answered" title="Care should feel clear." description="A few practical answers about the DhobyExpert experience before you book." />
           <Link href="/faq" className="button-secondary mt-8">Explore all FAQs <ArrowRight className="h-4 w-4" /></Link>
         </AnimatedInView>
         <AnimatedInView delay={0.1}>
@@ -430,8 +430,8 @@ function FinalCta() {
         <AnimatedInView className="relative max-w-3xl">
           <p className="eyebrow">A lighter routine awaits</p>
           <h2 className="mt-5 font-display text-5xl leading-[0.9] tracking-[-0.07em] text-[#102B46] sm:text-6xl lg:text-7xl">Ready to make laundry <em className="text-[#315D6C]">easier?</em></h2>
-          <p className="mt-6 max-w-xl text-base leading-7 text-[#52677C] sm:text-lg">Let DhobiExpert take care of the clothes while you take care of your day.</p>
-          <div className="mt-8 flex flex-wrap gap-3"><Link href="/book" className="button-primary px-5 py-3.5">Book a pickup <ArrowRight className="h-4 w-4" /></Link><Link href="/contact" className="button-secondary bg-white/65 px-5 py-3.5">Contact DhobiExpert</Link></div>
+          <p className="mt-6 max-w-xl text-base leading-7 text-[#52677C] sm:text-lg">Let DhobyExpert take care of the clothes while you take care of your day.</p>
+          <div className="mt-8 flex flex-wrap gap-3"><Link href="/book" className="button-primary px-5 py-3.5">Book a pickup <ArrowRight className="h-4 w-4" /></Link><Link href="/contact" className="button-secondary bg-white/65 px-5 py-3.5">Contact DhobyExpert</Link></div>
         </AnimatedInView>
       </div>
     </section>

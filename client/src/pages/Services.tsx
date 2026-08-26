@@ -17,7 +17,7 @@ const serviceDetails = [
 export default function Services() {
   return (
     <PageShell>
-      <PageHeading eyebrow="DhobiExpert care library" title="A service for every fabric story." description="Laundry, dry cleaning, iron & press, and premium care in one considered care system." />
+      <PageHeading eyebrow="DhobyExpert care library" title="A service for every fabric story." description="Laundry, dry cleaning, iron & press, and premium care in one considered care system." />
       <section className="py-16 sm:py-24">
         <div className="container grid gap-6">
           {services.map((service, index) => {

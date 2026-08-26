@@ -4,7 +4,6 @@ export type ProtectedArea = "account" | "admin" | "delivery";
 
 export function getProtectedArea(path: string): ProtectedArea | null {
   if (path.startsWith("/account")) return "account";
-  if (path === "/admin/login") return null;
   if (path.startsWith("/admin")) return "admin";
   if (path.startsWith("/delivery")) return "delivery";
   return null;

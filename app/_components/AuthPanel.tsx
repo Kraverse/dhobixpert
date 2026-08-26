@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
 import { ArrowLeft, CheckCircle2, KeyRound, LoaderCircle, Mail, ShieldCheck } from "lucide-react";
 import { createClient } from "../../lib/supabase/client";
 
 type AuthMode = "login" | "signup" | "recover" | "reset";
-type AuthAudience = "customer" | "admin";
 
 const copy: Record<AuthMode, { eyebrow: string; title: string; description: string; action: string }> = {
   login: { eyebrow: "CUSTOMER ACCESS", title: "Welcome back.", description: "Sign in to review your care details and saved pickup preferences.", action: "Sign in" },
@@ -20,7 +20,8 @@ function safeNextPath() {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/account";
 }
 
-export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; audience?: AuthAudience }) {
+export function AuthPanel({ mode }: { mode: AuthMode }) {
+  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,7 +29,7 @@ export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; aud
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const content = useMemo(() => audience === "admin" && mode === "login" ? { eyebrow: "ADMIN ACCESS", title: "DhobiExpert Admin.", description: "Secure operations access for authorised DhobiExpert team members.", action: "Sign in" } : copy[mode], [audience, mode]);
+  const content = useMemo(() => copy[mode], [mode]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,7 +44,7 @@ export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; aud
       if (mode === "login") {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
         if (signInError) throw signInError;
-        window.location.replace(safeNextPath());
+        router.replace(safeNextPath());
         return;
       }
 
@@ -55,7 +56,7 @@ export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; aud
         });
         if (signUpError) throw signUpError;
         setStatus(data.session ? "Your account is ready. Redirecting to your account…" : "Check your email to verify your account, then return here to sign in.");
-        if (data.session) window.setTimeout(() => window.location.replace("/account"), 700);
+        if (data.session) window.setTimeout(() => router.replace("/account"), 700);
         return;
       }
 
@@ -83,7 +84,7 @@ export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; aud
       <section className="relative hidden overflow-hidden rounded-[2.5rem] bg-[#102C45] p-12 text-white lg:flex lg:min-h-[calc(100vh-5rem)] lg:flex-col lg:justify-between">
         <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full border border-white/20" />
         <div className="absolute bottom-20 left-0 h-64 w-64 rounded-full bg-[#7DD3E8]/20 blur-3xl" />
-        <Link href="/" className="relative z-10 font-serif text-2xl tracking-[-0.06em]">DhobiExpert</Link>
+        <Link href="/" className="relative z-10 font-serif text-2xl tracking-[-0.06em]">DhobyExpert</Link>
         <div className="relative z-10 max-w-md">
           <p className="mb-5 text-xs font-bold tracking-[0.2em] text-[#9CE5F1]">DOORSTEP TEXTILE CARE</p>
           <h1 className="font-serif text-6xl leading-[0.95] tracking-[-0.055em]">Fresh clothes.<br /><em className="text-[#9CE5F1]">Zero hassle.</em></h1>
@@ -94,7 +95,7 @@ export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; aud
 
       <section className="mx-auto flex w-full max-w-lg items-center py-8 lg:py-0">
         <div className="w-full rounded-[2rem] border border-[#D7E7E9] bg-white p-7 shadow-[0_24px_70px_rgba(16,44,69,0.09)] sm:p-10">
-          <Link href="/" className="mb-12 inline-flex items-center gap-2 text-sm font-semibold text-[#31596F] transition hover:text-[#1667D9] lg:hidden"><ArrowLeft className="h-4 w-4" /> Back to DhobiExpert</Link>
+          <Link href="/" className="mb-12 inline-flex items-center gap-2 text-sm font-semibold text-[#31596F] transition hover:text-[#1667D9] lg:hidden"><ArrowLeft className="h-4 w-4" /> Back to DhobyExpert</Link>
           <p className="text-[11px] font-extrabold tracking-[0.19em] text-[#537685]">{content.eyebrow}</p>
           <h2 className="mt-3 font-serif text-5xl tracking-[-0.055em] text-[#102C45]">{content.title}</h2>
           <p className="mt-4 max-w-md text-base leading-7 text-[#5C7180]">{content.description}</p>
@@ -108,12 +109,12 @@ export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; aud
             {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700">{error}</p>}
             {status && <p role="status" className="flex gap-3 rounded-xl border border-cyan-100 bg-cyan-50 px-4 py-3 text-sm leading-6 text-[#215269]"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1667D9]" />{status}</p>}
 
-            <button suppressHydrationWarning disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1667D9] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_12px_24px_rgba(22,103,217,0.18)] transition hover:bg-[#0E57B9] disabled:cursor-wait disabled:opacity-70">
+            <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1667D9] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_12px_24px_rgba(22,103,217,0.18)] transition hover:bg-[#0E57B9] disabled:cursor-wait disabled:opacity-70">
               {busy ? <LoaderCircle className="h-4 w-4 animate-spin" /> : mode === "recover" ? <Mail className="h-4 w-4" /> : <KeyRound className="h-4 w-4" />}{content.action}
             </button>
           </form>
 
-          <AuthLinks mode={mode} audience={audience} />
+          <AuthLinks mode={mode} />
         </div>
       </section>
     </main>
@@ -121,11 +122,10 @@ export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; aud
 }
 
 function Field({ label, value, onChange, type = "text", autoComplete, inputMode, required, minLength }: { label: string; value: string; onChange: (value: string) => void; type?: string; autoComplete?: string; inputMode?: "email"; required?: boolean; minLength?: number }) {
-  return <label className="block text-sm font-bold text-[#203B50]"><span className="mb-2 block">{label}</span><input suppressHydrationWarning value={value} onChange={(event) => onChange(event.target.value)} type={type} autoComplete={autoComplete} inputMode={inputMode} required={required} minLength={minLength} className="h-12 w-full rounded-xl border border-[#C9DCE1] bg-[#FBFDFD] px-4 text-[#102C45] outline-none transition placeholder:text-slate-400 focus:border-[#1667D9] focus:ring-4 focus:ring-blue-100" /></label>;
+  return <label className="block text-sm font-bold text-[#203B50]"><span className="mb-2 block">{label}</span><input value={value} onChange={(event) => onChange(event.target.value)} type={type} autoComplete={autoComplete} inputMode={inputMode} required={required} minLength={minLength} className="h-12 w-full rounded-xl border border-[#C9DCE1] bg-[#FBFDFD] px-4 text-[#102C45] outline-none transition placeholder:text-slate-400 focus:border-[#1667D9] focus:ring-4 focus:ring-blue-100" /></label>;
 }
 
-function AuthLinks({ mode, audience }: { mode: AuthMode; audience: AuthAudience }) {
-  if (mode === "login" && audience === "admin") return <div className="mt-7 flex flex-wrap items-center justify-between gap-3 text-sm"><Link className="font-semibold text-[#1667D9] hover:underline" href="/auth/forgot-password">Forgot password?</Link><span className="text-[#607786]">Customer account? <Link className="font-bold text-[#1667D9] hover:underline" href="/auth/login">Customer login</Link></span></div>;
+function AuthLinks({ mode }: { mode: AuthMode }) {
   if (mode === "login") return <div className="mt-7 flex flex-wrap items-center justify-between gap-3 text-sm"><Link className="font-semibold text-[#1667D9] hover:underline" href="/auth/forgot-password">Forgot password?</Link><span className="text-[#607786]">New here? <Link className="font-bold text-[#1667D9] hover:underline" href="/auth/sign-up">Create an account</Link></span></div>;
   if (mode === "signup") return <p className="mt-7 text-sm text-[#607786]">Already have an account? <Link className="font-bold text-[#1667D9] hover:underline" href="/auth/login">Sign in</Link></p>;
   if (mode === "recover") return <p className="mt-7 text-sm text-[#607786]">Remembered it? <Link className="font-bold text-[#1667D9] hover:underline" href="/auth/login">Return to sign in</Link></p>;

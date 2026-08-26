@@ -1,6 +1,5 @@
 /** Aqueous Atelier: a calm, structured footer that keeps placeholder business information explicit. */
 import { ArrowUpRight } from "lucide-react";
-import NextLink from "next/link";
 import { Link } from "wouter";
 import { BrandMark } from "@/components/BrandMark";
 import { businessConfig } from "@/config/business";
@@ -73,9 +72,6 @@ export function Footer() {
             <a href={`mailto:${businessConfig.email}`} className="transition-colors hover:text-white">
               {businessConfig.email}
             </a>
-            <NextLink href="/admin/login" className="transition-colors hover:text-white">
-              Admin Login
-            </NextLink>
           </div>
           <div className="flex gap-4 text-sm text-white/70">
             {["Instagram", "Facebook", "WhatsApp"].map((social) => (

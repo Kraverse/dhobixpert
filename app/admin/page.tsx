@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 
 export default async function AdminPage() {
   await requireRole(["admin"], "/admin");
-  return <ClientRouteGuard nextPath="/admin" allowedRoles={["admin"]}><PortalShell eyebrow="ADMIN ACCESS" title="Care operations." description="Review recent customer booking statuses, operational events, and customer feedback within the existing administrator boundary."><AdminOperations /></PortalShell></ClientRouteGuard>;
+  return <ClientRouteGuard nextPath="/admin" allowedRoles={["admin"]}><PortalShell eyebrow="ADMIN ACCESS" title="Care operations." description="Review operational events and moderate customer feedback within the existing administrator boundary."><AdminOperations /></PortalShell></ClientRouteGuard>;
 }

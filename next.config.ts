@@ -2,11 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  // Managed preview hostnames rotate after sandbox restarts. This
-  // development-only allow-list lets Next client chunks hydrate through the
-  // managed proxy and local loopback bridge; production traffic does not use
-  // these origins.
-  allowedDevOrigins: ["*.sg1.manus.computer", "*.manus.computer", "localhost", "127.0.0.1"],
+  // The managed preview is served through this temporary proxy host and a
+  // loopback bridge. This development-only allow-list lets Next client chunks
+  // hydrate there; production traffic does not use these origins.
+  allowedDevOrigins: ["3000-ihbtqezr4d0x57rh5fqjc-5c0b030f.sg1.manus.computer", "127.0.0.1"],
   async headers() {
     const productionContentSecurityPolicy = [
       "default-src 'self'",

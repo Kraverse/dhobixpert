@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { LogOut, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
-import { SignOutButton } from "./SignOutButton";
 
 export function PortalShell({ eyebrow, title, description, children }: { eyebrow: string; title: string; description: string; children: ReactNode }) {
-  return <main className="min-h-screen bg-[#F7FBFB] px-5 py-6 text-[#102C45] sm:px-8 lg:px-12"><header className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/80 bg-white/85 px-5 py-4 shadow-[0_8px_28px_rgba(16,44,69,0.05)] backdrop-blur"><Link href="/" className="font-serif text-xl tracking-[-0.06em]">DhobiExpert</Link><SignOutButton /></header><section className="mx-auto max-w-6xl py-14"><p className="text-[11px] font-extrabold tracking-[0.19em] text-[#537685]">{eyebrow}</p><h1 className="mt-3 max-w-2xl font-serif text-5xl tracking-[-0.055em]">{title}</h1><p className="mt-4 max-w-2xl text-base leading-7 text-[#5C7180]">{description}</p><div className="mt-9 rounded-[1.75rem] border border-[#D7E7E9] bg-white p-6 shadow-[0_16px_45px_rgba(16,44,69,0.06)] sm:p-8">{children}</div></section></main>;
+  return <main className="min-h-screen bg-[#F7FBFB] px-5 py-6 text-[#102C45] sm:px-8 lg:px-12"><header className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-white/80 bg-white/85 px-5 py-4 shadow-[0_8px_28px_rgba(16,44,69,0.05)] backdrop-blur"><Link href="/" className="font-serif text-xl tracking-[-0.06em]">DhobyExpert</Link><form action="/auth/signout" method="post"><button className="inline-flex items-center gap-2 text-sm font-bold text-[#31596F] hover:text-[#1667D9]"><LogOut className="h-4 w-4" /> Sign out</button></form></header><section className="mx-auto max-w-6xl py-14"><p className="text-[11px] font-extrabold tracking-[0.19em] text-[#537685]">{eyebrow}</p><h1 className="mt-3 max-w-2xl font-serif text-5xl tracking-[-0.055em]">{title}</h1><p className="mt-4 max-w-2xl text-base leading-7 text-[#5C7180]">{description}</p><div className="mt-9 rounded-[1.75rem] border border-[#D7E7E9] bg-white p-6 shadow-[0_16px_45px_rgba(16,44,69,0.06)] sm:p-8">{children}</div></section></main>;
 }
 
 export function AccessNotice({ title, detail }: { title: string; detail: string }) {

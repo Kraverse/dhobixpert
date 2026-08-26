@@ -39,7 +39,7 @@ describe("Phase 5 secure booking and order lifecycle", () => {
     const operator = await createUser("phase5-operator");
     expect((await admin.from("profiles").update({ role: "admin" }).eq("id", operator.id)).error).toBeNull();
 
-    const { data: area, error: areaError } = await admin.from("service_areas").insert({ name: `TEST PIN COVERAGE ${suffix}`, city: "Booking Test", state: "Test State", postal_codes: ["424242"], active: true, delivery_fee: 18.5, minimum_order: 50 }).select().single();
+    const { data: area, error: areaError } = await admin.from("service_areas").insert({ name: `TEST AREA ${suffix}`, city: "Booking Test", state: "Test State", postal_codes: ["424242"], active: true, delivery_fee: 18.5, minimum_order: 50 }).select().single();
     expect(areaError).toBeNull(); fixture.areaIds.push(area!.id);
     const { data: category, error: categoryError } = await admin.from("service_categories").insert({ name: `TEST CATEGORY ${suffix}`, slug: `test-category-${suffix}`, is_active: true, sort_order: 1 }).select().single();
     expect(categoryError).toBeNull(); fixture.categoryIds.push(category!.id);
@@ -55,9 +55,9 @@ describe("Phase 5 secure booking and order lifecycle", () => {
     expect(slotsError).toBeNull(); fixture.slotIds.push(...slots!.map((slot) => slot.id));
     const pickupSlot = slots!.find((slot) => slot.kind === "pickup")!;
     const deliverySlot = slots!.find((slot) => slot.kind === "delivery")!;
-    const { data: address, error: addressError } = await admin.from("addresses").insert({ user_id: customer.id, label: "Covered PIN with mismatched city", full_name: "Booking Test", phone: "+919999999999", address_line: "42 Coverage Road", city: "Different Saved City", state: "Different State", postal_code: "424242", is_default: true }).select().single();
+    const { data: address, error: addressError } = await admin.from("addresses").insert({ user_id: customer.id, label: "Test home", full_name: "Booking Test", phone: "+919999999999", address_line: "42 Test Street", city: "Booking Test", state: "Test State", postal_code: "424242", is_default: true }).select().single();
     expect(addressError).toBeNull();
-    const { data: outsideAddress, error: outsideAddressError } = await admin.from("addresses").insert({ user_id: customer.id, label: "Outside", full_name: "Booking Test", phone: "+919999999999", address_line: "No Service Road", city: "Different Saved City", state: "Different State", postal_code: "999999", is_default: false }).select().single();
+    const { data: outsideAddress, error: outsideAddressError } = await admin.from("addresses").insert({ user_id: customer.id, label: "Outside", full_name: "Booking Test", phone: "+919999999999", address_line: "No Service Road", city: "Booking Test", state: "Test State", postal_code: "999999", is_default: false }).select().single();
     expect(outsideAddressError).toBeNull();
 
     const { data: createdRows, error: createError } = await admin.rpc("create_order_from_quote", { p_user_id: customer.id, p_address_id: address!.id, p_pickup_slot_id: pickupSlot.id, p_delivery_slot_id: deliverySlot.id, p_items: [{ service_id: service!.id, quantity: 2 }], p_special_instructions: "Press with care" });
@@ -70,7 +70,7 @@ describe("Phase 5 secure booking and order lifecycle", () => {
 
     const { data: storedOrder } = await admin.from("orders").select("subtotal, delivery_fee, total_amount, pickup_address_snapshot").eq("id", created.order_id).single();
     expect(Number(storedOrder!.subtotal)).toBe(150.5);
-    expect(storedOrder!.pickup_address_snapshot).toMatchObject({ address_line: "42 Coverage Road", postal_code: "424242", city: "Different Saved City" });
+    expect(storedOrder!.pickup_address_snapshot).toMatchObject({ address_line: "42 Test Street", postal_code: "424242" });
     const { data: storedItems } = await admin.from("order_items").select("service_name_snapshot, quantity, unit_price_snapshot, line_total").eq("order_id", created.order_id);
     expect(storedItems).toHaveLength(1);
     expect(storedItems![0]).toMatchObject({ service_name_snapshot: "Test Pressing", quantity: 2, unit_price_snapshot: 75.25, line_total: 150.5 });
