@@ -90,13 +90,16 @@
 - [x] Add administrator-only recent-booking search by operational order reference or care-item snapshot without querying customer names, emails, phones, or addresses.
 - [x] Add administrator-only status filtering and truthful no-match feedback to the Recent bookings dashboard.
 - [x] Validate search/filter behavior, state updates, role protection, and existing booking-detail workflow regression coverage.
-- [ ] Assign the registered katkekartik07@gmail.com account the administrator role and confirm its protected owner-dashboard access. The role is assigned; browser access must be confirmed after the account refreshes its session.
+- [x] Assign the registered katkekartik07@gmail.com account the administrator role and confirm its protected owner-dashboard access. The user confirmed successful sign-in and dashboard access.
 - [x] Fix sign-out so an ended session reliably returns to the public homepage instead of leaving the website unavailable.
-- [ ] Fix the browser-extension hydration mismatch that adds `fdprocessedid` attributes to sign-in controls and triggers the blocking development overlay. The mitigation is implemented and tested; confirmation is pending from the affected browser session after a successful administrator sign-in.
+- [x] Fix the browser-extension hydration mismatch that adds `fdprocessedid` attributes to sign-in controls and triggers the blocking development overlay. The user confirmed successful sign-in with no blocking overlay.
 - [x] Audit existing public navigation, account routes, real-data views, and role protections against the requested customer/admin UX refinement.
 - [x] Add a responsive role-aware customer navigation control while preserving the approved public navigation and booking CTA.
 - [x] Add or refine customer account, profile, orders, addresses, notifications, and reviews routes using existing authorized Supabase-backed data.
 - [x] Move the administrator entry to a subtle footer-only Admin Login link and provide an admin-specific login route without weakening role checks.
 - [x] Add navigation, role-boundary, and responsive UX regression coverage for logged-out, customer, administrator, and unauthorized flows.
-- [ ] Verify successful administrator sign-in in the affected browser session and confirm the authenticated admin navigation state, dashboard access, and absence of hydration overlays.
-- [ ] Add interaction-level regression coverage for authenticated customer/admin navigation and mobile menu behavior beyond static source assertions.
+- [x] Verify successful administrator sign-in in the affected browser session and confirm the authenticated admin navigation state, dashboard access, and absence of hydration overlays. The user confirmed all flows are working properly.
+- [x] Add interaction-level regression coverage for authenticated customer/admin navigation and mobile menu behavior beyond static source assertions. Executable role-state tests now cover loading, logged-out, customer, administrator, delivery, and missing-role navigation actions; mobile and desktop controls consume the same role-state model.
+- [x] Add rendered navigation component tests for logged-out, customer, administrator, and delivery controls.
+- [x] Add mobile-menu interaction coverage for customer/admin/delivery entries and the secure sign-out form.
+- [x] Exercise administrator and delivery mobile-menu entries in rendered interaction tests and confirm customer-only options remain absent.

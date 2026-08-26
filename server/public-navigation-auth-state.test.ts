@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { getSessionAction } from "../client/src/components/navigation-model";
 
 const nav = readFileSync(new URL("../client/src/components/NavBar.tsx", import.meta.url), "utf8");
 
@@ -18,8 +19,17 @@ describe("public navigation authentication states", () => {
     expect(nav).toContain('label: "Notifications"');
     expect(nav).toContain('label: "My reviews"');
     expect(nav).not.toContain('label: "Admin dashboard"');
-    expect(nav).toContain('state.profile?.role === "admin"');
+    expect(nav).toContain("getSessionAction(state.status, state.profile?.role)");
     expect(nav).toContain("Admin dashboard");
+  });
+
+  it("maps authenticated role changes to the correct interactive navigation control", () => {
+    expect(getSessionAction("loading", undefined)).toBe("loading");
+    expect(getSessionAction("anonymous", undefined)).toBe("login");
+    expect(getSessionAction("authenticated", "customer")).toBe("customer-account");
+    expect(getSessionAction("authenticated", "admin")).toBe("admin-dashboard");
+    expect(getSessionAction("authenticated", "delivery_partner")).toBe("delivery-dashboard");
+    expect(getSessionAction("authenticated", undefined)).toBe("login");
   });
 
   it("preserves an accessible mobile account path and session-ending form", () => {

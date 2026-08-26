@@ -27,8 +27,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { mainNavigation } from "@/config/business";
 import { cn } from "@/lib/utils";
+import { getSessionAction, type NavigationRole } from "@/components/navigation-model";
 
-type NavigationProfile = { full_name: string | null; role: "customer" | "admin" | "delivery_partner" };
+type NavigationProfile = { full_name: string | null; role: NavigationRole };
 type NavigationState = { status: "loading" | "anonymous" | "authenticated"; profile: NavigationProfile | null };
 
 const customerLinks = [
@@ -96,18 +97,20 @@ function AccountMenu({ profile }: { profile: NavigationProfile }) {
 }
 
 function DesktopSessionControl({ state }: { state: NavigationState }) {
-  if (state.status === "loading") return <span aria-label="Checking account status" className="hidden h-9 w-20 animate-pulse rounded-xl bg-[#EAF5F8] sm:block" />;
-  if (state.status === "anonymous") return <NextLink href="/auth/login?next=%2Faccount" className="hidden rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex">Login</NextLink>;
-  if (state.profile?.role === "admin") return <NextLink href="/admin" className="hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex"><ShieldCheck className="h-4 w-4" />Admin dashboard</NextLink>;
-  if (state.profile?.role === "delivery_partner") return <NextLink href="/delivery" className="hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex"><PackageSearch className="h-4 w-4" />Delivery</NextLink>;
+  const action = getSessionAction(state.status, state.profile?.role);
+  if (action === "loading") return <span aria-label="Checking account status" className="hidden h-9 w-20 animate-pulse rounded-xl bg-[#EAF5F8] sm:block" />;
+  if (action === "login") return <NextLink href="/auth/login?next=%2Faccount" className="hidden rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex">Login</NextLink>;
+  if (action === "admin-dashboard") return <NextLink href="/admin" className="hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex"><ShieldCheck className="h-4 w-4" />Admin dashboard</NextLink>;
+  if (action === "delivery-dashboard") return <NextLink href="/delivery" className="hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex"><PackageSearch className="h-4 w-4" />Delivery</NextLink>;
   return state.profile ? <AccountMenu profile={state.profile} /> : null;
 }
 
 function MobileSessionLinks({ state }: { state: NavigationState }) {
-  if (state.status === "loading") return <div className="h-12 animate-pulse rounded-xl bg-[#F2F8F9]" />;
-  if (state.status === "anonymous") return <NextLink href="/auth/login?next=%2Faccount" className="rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]">Login</NextLink>;
-  if (state.profile?.role === "admin") return <NextLink href="/admin" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><ShieldCheck className="h-4 w-4" />Admin dashboard</NextLink>;
-  if (state.profile?.role === "delivery_partner") return <NextLink href="/delivery" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><PackageSearch className="h-4 w-4" />Delivery</NextLink>;
+  const action = getSessionAction(state.status, state.profile?.role);
+  if (action === "loading") return <div className="h-12 animate-pulse rounded-xl bg-[#F2F8F9]" />;
+  if (action === "login") return <NextLink href="/auth/login?next=%2Faccount" className="rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]">Login</NextLink>;
+  if (action === "admin-dashboard") return <NextLink href="/admin" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><ShieldCheck className="h-4 w-4" />Admin dashboard</NextLink>;
+  if (action === "delivery-dashboard") return <NextLink href="/delivery" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><PackageSearch className="h-4 w-4" />Delivery</NextLink>;
   return <><NextLink href="/account" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><UserRound className="h-4 w-4" />My account</NextLink><NextLink href="/account/orders" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><ClipboardList className="h-4 w-4" />My orders</NextLink><form action="/auth/signout" method="post"><button type="submit" className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-left text-base font-semibold text-[#B54747] transition-colors hover:bg-red-50"><LogOut className="h-4 w-4" />Log out</button></form></>;
 }
 
