@@ -20,6 +20,12 @@ describe("administrator login entry", () => {
     expect(authPanel).toContain("supabase.auth.signInWithPassword");
   });
 
+  it("keeps only the sign-in entry public while the administrator dashboard remains role-protected", () => {
+    const routeAccess = readFileSync(new URL("../lib/auth/route-access.ts", import.meta.url), "utf8");
+    expect(routeAccess).toContain('if (path === "/admin/login") return null;');
+    expect(routeAccess).toContain('if (path.startsWith("/admin")) return "admin";');
+  });
+
   it("retains server-side administrator role enforcement on the dashboard", () => {
     expect(adminPage).toContain('requireRole(["admin"], "/admin")');
     expect(adminPage).toContain('allowedRoles={["admin"]}');
