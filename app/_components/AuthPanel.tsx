@@ -20,6 +20,13 @@ function safeNextPath() {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/account";
 }
 
+function friendlyError(mode: AuthMode, caught: unknown) {
+  if (mode === "login") return "We couldn’t sign you in with those details. Check your email and password, then try again.";
+  if (caught instanceof Error && ["Use at least 10 characters for your new password.", "Your password confirmation does not match."].includes(caught.message)) return caught.message;
+  if (mode === "recover") return "We couldn’t send a reset link right now. Please try again shortly.";
+  return "We couldn’t complete that request. Please try again.";
+}
+
 export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; audience?: AuthAudience }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -72,7 +79,7 @@ export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; aud
       if (updateError) throw updateError;
       setStatus("Your password has been updated. You can now continue to your account.");
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "We could not complete that request. Please try again.");
+      setError(friendlyError(mode, caught));
     } finally {
       setBusy(false);
     }
@@ -100,16 +107,17 @@ export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; aud
           <p className="mt-4 max-w-md text-base leading-7 text-[#5C7180]">{content.description}</p>
 
           <form className="mt-9 space-y-5" onSubmit={onSubmit}>
-            {mode === "signup" && <Field label="Full name" value={fullName} onChange={setFullName} autoComplete="name" required />}
-            {mode !== "reset" && <Field label="Email address" value={email} onChange={setEmail} autoComplete="email" inputMode="email" type="email" required />}
-            {mode !== "recover" && <Field label={mode === "reset" ? "New password" : "Password"} value={password} onChange={setPassword} autoComplete={mode === "signup" ? "new-password" : "current-password"} type="password" minLength={mode === "reset" ? 10 : 8} required />}
-            {mode === "reset" && <Field label="Confirm new password" value={confirmation} onChange={setConfirmation} autoComplete="new-password" type="password" minLength={10} required />}
+            {mode === "signup" && <Field label="Full name" value={fullName} onChange={setFullName} autoComplete="name" required disabled={busy} />}
+            {mode !== "reset" && <Field label="Email address" value={email} onChange={setEmail} autoComplete="email" inputMode="email" type="email" required disabled={busy} />}
+            {mode !== "recover" && <Field label={mode === "reset" ? "New password" : "Password"} value={password} onChange={setPassword} autoComplete={mode === "signup" ? "new-password" : "current-password"} type="password" minLength={mode === "reset" ? 10 : 8} required disabled={busy} />}
+            {mode === "reset" && <Field label="Confirm new password" value={confirmation} onChange={setConfirmation} autoComplete="new-password" type="password" minLength={10} required disabled={busy} />}
 
             {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700">{error}</p>}
             {status && <p role="status" className="flex gap-3 rounded-xl border border-cyan-100 bg-cyan-50 px-4 py-3 text-sm leading-6 text-[#215269]"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1667D9]" />{status}</p>}
+            {busy && <p role="status" aria-live="polite" className="flex items-center gap-2 text-sm font-semibold text-[#31596F]"><LoaderCircle className="h-4 w-4 animate-spin" />{mode === "login" ? "Signing you in securely…" : "Working securely…"}</p>}
 
-            <button suppressHydrationWarning disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1667D9] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_12px_24px_rgba(22,103,217,0.18)] transition hover:bg-[#0E57B9] disabled:cursor-wait disabled:opacity-70">
-              {busy ? <LoaderCircle className="h-4 w-4 animate-spin" /> : mode === "recover" ? <Mail className="h-4 w-4" /> : <KeyRound className="h-4 w-4" />}{content.action}
+            <button suppressHydrationWarning disabled={busy} aria-busy={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1667D9] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_12px_24px_rgba(22,103,217,0.18)] transition hover:bg-[#0E57B9] disabled:cursor-wait disabled:opacity-70">
+              {busy ? <LoaderCircle className="h-4 w-4 animate-spin" /> : mode === "recover" ? <Mail className="h-4 w-4" /> : <KeyRound className="h-4 w-4" />}{busy ? (mode === "login" ? "Signing in…" : "Please wait…") : content.action}
             </button>
           </form>
 
@@ -120,8 +128,8 @@ export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; aud
   );
 }
 
-function Field({ label, value, onChange, type = "text", autoComplete, inputMode, required, minLength }: { label: string; value: string; onChange: (value: string) => void; type?: string; autoComplete?: string; inputMode?: "email"; required?: boolean; minLength?: number }) {
-  return <label className="block text-sm font-bold text-[#203B50]"><span className="mb-2 block">{label}</span><input suppressHydrationWarning value={value} onChange={(event) => onChange(event.target.value)} type={type} autoComplete={autoComplete} inputMode={inputMode} required={required} minLength={minLength} className="h-12 w-full rounded-xl border border-[#C9DCE1] bg-[#FBFDFD] px-4 text-[#102C45] outline-none transition placeholder:text-slate-400 focus:border-[#1667D9] focus:ring-4 focus:ring-blue-100" /></label>;
+function Field({ label, value, onChange, type = "text", autoComplete, inputMode, required, minLength, disabled }: { label: string; value: string; onChange: (value: string) => void; type?: string; autoComplete?: string; inputMode?: "email"; required?: boolean; minLength?: number; disabled?: boolean }) {
+  return <label className="block text-sm font-bold text-[#203B50]"><span className="mb-2 block">{label}</span><input suppressHydrationWarning value={value} onChange={(event) => onChange(event.target.value)} type={type} autoComplete={autoComplete} inputMode={inputMode} required={required} minLength={minLength} disabled={disabled} className="h-12 w-full rounded-xl border border-[#C9DCE1] bg-[#FBFDFD] px-4 text-[#102C45] outline-none transition placeholder:text-slate-400 focus:border-[#1667D9] focus:ring-4 focus:ring-blue-100 disabled:cursor-wait disabled:bg-slate-100" /></label>;
 }
 
 function AuthLinks({ mode, audience }: { mode: AuthMode; audience: AuthAudience }) {
