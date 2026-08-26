@@ -137,3 +137,7 @@ The administrator Recent bookings section now filters the already-authorized, pr
 | Status filtering | Passed; available filters derive from the displayed booking statuses and preserve the existing status-detail actions. |
 | Regression coverage | Passed; dashboard regression coverage verifies accessible search/filter controls, allowed matching fields, no-match guidance, and filtered rendering. |
 | Full validation | Passed: 20 test files, 36 tests; one intentional public-signup suite skip. Lint and the 27-route production build passed. |
+
+## Verification-workspace recovery and fixture cleanup
+
+On 26 August 2026, a sandbox restart initially checked out an older managed-project snapshot that lacked the owner booking controls. The source was restored from the connected GitHub repository at commit `18c137c`, which matches the already documented controlled browser verification above. A newly active isolated administrator/customer fixture was then removed without reusing it: the order, status history, items, slots, price, service, category, service area, address, profiles, Auth users, notification, and operational alert were deleted. The post-cleanup verification returned zero remaining rows for every fixture identifier and no matching temporary Auth users. No credentials or local fixture file were retained.
