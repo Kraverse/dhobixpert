@@ -60,4 +60,8 @@
 - [x] Add the live Vercel Production URL to Supabase Auth Site URL and Redirect URLs while retaining localhost development redirects.
 - [x] Add accessible sign-in progress feedback, disabled controls, and generic non-enumerating failed-login messaging for customer and administrator access.
 - [x] Add regression coverage and visually verify customer and administrator sign-in form rendering.
-- [ ] Complete live local secret-backed authentication validation once the protected project runtime is synchronized with the active modern Supabase keys.
+- [x] Complete live authentication validation. The Vercel Production deployment for commit `8e494b6` rendered the enhanced sign-in page and returned the intended generic invalid-credential message for a non-customer test submission; local secret-backed integration validation remains a separate runtime-environment follow-up.
+- [ ] Complete local secret-backed authentication validation after the protected project runtime is synchronized with the active modern Supabase publishable and server keys.
+- [x] Verify deployment `8e494b6` reaches the active stable production alias and that `https://dhobyexpert.vercel.app` serves the enhanced sign-in page.
+- [x] Re-run the generic failed-login check on the stable Vercel Production alias. A non-customer test submission displayed the intended generic error without disclosing account existence.
+- [x] Open the Vercel deployment for commit `8e494b6`, confirm its terminal Ready state, and record that it is assigned to the stable production alias.
