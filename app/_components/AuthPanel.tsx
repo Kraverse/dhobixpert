@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
 import { ArrowLeft, CheckCircle2, KeyRound, LoaderCircle, Mail, ShieldCheck } from "lucide-react";
 import { createClient } from "../../lib/supabase/client";
@@ -21,7 +20,6 @@ function safeNextPath() {
 }
 
 export function AuthPanel({ mode }: { mode: AuthMode }) {
-  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -44,7 +42,7 @@ export function AuthPanel({ mode }: { mode: AuthMode }) {
       if (mode === "login") {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
         if (signInError) throw signInError;
-        router.replace(safeNextPath());
+        window.location.replace(safeNextPath());
         return;
       }
 
@@ -56,7 +54,7 @@ export function AuthPanel({ mode }: { mode: AuthMode }) {
         });
         if (signUpError) throw signUpError;
         setStatus(data.session ? "Your account is ready. Redirecting to your account…" : "Check your email to verify your account, then return here to sign in.");
-        if (data.session) window.setTimeout(() => router.replace("/account"), 700);
+        if (data.session) window.setTimeout(() => window.location.replace("/account"), 700);
         return;
       }
 

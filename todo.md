@@ -92,3 +92,4 @@
 - [x] Validate search/filter behavior, state updates, role protection, and existing booking-detail workflow regression coverage.
 - [ ] Assign the registered katkekartik07@gmail.com account the administrator role and confirm its protected owner-dashboard access. The role is assigned; browser access must be confirmed after the account refreshes its session.
 - [x] Fix sign-out so an ended session reliably returns to the public homepage instead of leaving the website unavailable.
+- [x] Fix the `useInsertionEffect must not schedule updates` client runtime error that blocks the sign-in screen. The App Router client redirect was replaced with a browser-level post-authentication redirect; controlled browser verification confirmed the button now executes and presents authentication feedback without the overlay.
