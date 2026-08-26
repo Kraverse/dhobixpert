@@ -107,7 +107,7 @@ export function AuthPanel({ mode }: { mode: AuthMode }) {
             {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700">{error}</p>}
             {status && <p role="status" className="flex gap-3 rounded-xl border border-cyan-100 bg-cyan-50 px-4 py-3 text-sm leading-6 text-[#215269]"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1667D9]" />{status}</p>}
 
-            <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1667D9] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_12px_24px_rgba(22,103,217,0.18)] transition hover:bg-[#0E57B9] disabled:cursor-wait disabled:opacity-70">
+            <button suppressHydrationWarning disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1667D9] px-5 py-3.5 text-sm font-extrabold text-white shadow-[0_12px_24px_rgba(22,103,217,0.18)] transition hover:bg-[#0E57B9] disabled:cursor-wait disabled:opacity-70">
               {busy ? <LoaderCircle className="h-4 w-4 animate-spin" /> : mode === "recover" ? <Mail className="h-4 w-4" /> : <KeyRound className="h-4 w-4" />}{content.action}
             </button>
           </form>
@@ -120,7 +120,7 @@ export function AuthPanel({ mode }: { mode: AuthMode }) {
 }
 
 function Field({ label, value, onChange, type = "text", autoComplete, inputMode, required, minLength }: { label: string; value: string; onChange: (value: string) => void; type?: string; autoComplete?: string; inputMode?: "email"; required?: boolean; minLength?: number }) {
-  return <label className="block text-sm font-bold text-[#203B50]"><span className="mb-2 block">{label}</span><input value={value} onChange={(event) => onChange(event.target.value)} type={type} autoComplete={autoComplete} inputMode={inputMode} required={required} minLength={minLength} className="h-12 w-full rounded-xl border border-[#C9DCE1] bg-[#FBFDFD] px-4 text-[#102C45] outline-none transition placeholder:text-slate-400 focus:border-[#1667D9] focus:ring-4 focus:ring-blue-100" /></label>;
+  return <label className="block text-sm font-bold text-[#203B50]"><span className="mb-2 block">{label}</span><input suppressHydrationWarning value={value} onChange={(event) => onChange(event.target.value)} type={type} autoComplete={autoComplete} inputMode={inputMode} required={required} minLength={minLength} className="h-12 w-full rounded-xl border border-[#C9DCE1] bg-[#FBFDFD] px-4 text-[#102C45] outline-none transition placeholder:text-slate-400 focus:border-[#1667D9] focus:ring-4 focus:ring-blue-100" /></label>;
 }
 
 function AuthLinks({ mode }: { mode: AuthMode }) {

@@ -15,4 +15,9 @@ describe("authentication navigation", () => {
     expect(authPanel).not.toContain('import { useRouter } from "next/navigation"');
     expect(authPanel).not.toContain("router.replace(");
   });
+
+  it("tolerates password-manager attributes added before hydration without hiding the sign-in form", () => {
+    expect(authPanel).toContain("<input suppressHydrationWarning");
+    expect(authPanel).toContain("<button suppressHydrationWarning");
+  });
 });
