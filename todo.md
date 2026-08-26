@@ -93,3 +93,8 @@
 - [ ] Assign the registered katkekartik07@gmail.com account the administrator role and confirm its protected owner-dashboard access. The role is assigned; browser access must be confirmed after the account refreshes its session.
 - [x] Fix sign-out so an ended session reliably returns to the public homepage instead of leaving the website unavailable.
 - [ ] Fix the browser-extension hydration mismatch that adds `fdprocessedid` attributes to sign-in controls and triggers the blocking development overlay. The mitigation is implemented and tested; confirmation is pending from the affected browser session after a successful administrator sign-in.
+- [ ] Audit existing public navigation, account routes, real-data views, and role protections against the requested customer/admin UX refinement.
+- [ ] Add a responsive role-aware customer navigation control while preserving the approved public navigation and booking CTA.
+- [ ] Add or refine customer account, profile, orders, addresses, notifications, and reviews routes using existing authorized Supabase-backed data.
+- [ ] Move the administrator entry to a subtle footer-only Admin Login link and provide an admin-specific login route without weakening role checks.
+- [ ] Add navigation, role-boundary, and responsive UX regression coverage for logged-out, customer, administrator, and unauthorized flows.

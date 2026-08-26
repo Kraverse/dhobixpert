@@ -6,6 +6,7 @@ import { ArrowLeft, CheckCircle2, KeyRound, LoaderCircle, Mail, ShieldCheck } fr
 import { createClient } from "../../lib/supabase/client";
 
 type AuthMode = "login" | "signup" | "recover" | "reset";
+type AuthAudience = "customer" | "admin";
 
 const copy: Record<AuthMode, { eyebrow: string; title: string; description: string; action: string }> = {
   login: { eyebrow: "CUSTOMER ACCESS", title: "Welcome back.", description: "Sign in to review your care details and saved pickup preferences.", action: "Sign in" },
@@ -19,7 +20,7 @@ function safeNextPath() {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/account";
 }
 
-export function AuthPanel({ mode }: { mode: AuthMode }) {
+export function AuthPanel({ mode, audience = "customer" }: { mode: AuthMode; audience?: AuthAudience }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,7 +28,7 @@ export function AuthPanel({ mode }: { mode: AuthMode }) {
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const content = useMemo(() => copy[mode], [mode]);
+  const content = useMemo(() => audience === "admin" && mode === "login" ? { eyebrow: "ADMIN ACCESS", title: "DhobiExpert Admin.", description: "Secure operations access for authorised DhobiExpert team members.", action: "Sign in" } : copy[mode], [audience, mode]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -112,7 +113,7 @@ export function AuthPanel({ mode }: { mode: AuthMode }) {
             </button>
           </form>
 
-          <AuthLinks mode={mode} />
+          <AuthLinks mode={mode} audience={audience} />
         </div>
       </section>
     </main>
@@ -123,7 +124,8 @@ function Field({ label, value, onChange, type = "text", autoComplete, inputMode,
   return <label className="block text-sm font-bold text-[#203B50]"><span className="mb-2 block">{label}</span><input suppressHydrationWarning value={value} onChange={(event) => onChange(event.target.value)} type={type} autoComplete={autoComplete} inputMode={inputMode} required={required} minLength={minLength} className="h-12 w-full rounded-xl border border-[#C9DCE1] bg-[#FBFDFD] px-4 text-[#102C45] outline-none transition placeholder:text-slate-400 focus:border-[#1667D9] focus:ring-4 focus:ring-blue-100" /></label>;
 }
 
-function AuthLinks({ mode }: { mode: AuthMode }) {
+function AuthLinks({ mode, audience }: { mode: AuthMode; audience: AuthAudience }) {
+  if (mode === "login" && audience === "admin") return <div className="mt-7 flex flex-wrap items-center justify-between gap-3 text-sm"><Link className="font-semibold text-[#1667D9] hover:underline" href="/auth/forgot-password">Forgot password?</Link><span className="text-[#607786]">Customer account? <Link className="font-bold text-[#1667D9] hover:underline" href="/auth/login">Customer login</Link></span></div>;
   if (mode === "login") return <div className="mt-7 flex flex-wrap items-center justify-between gap-3 text-sm"><Link className="font-semibold text-[#1667D9] hover:underline" href="/auth/forgot-password">Forgot password?</Link><span className="text-[#607786]">New here? <Link className="font-bold text-[#1667D9] hover:underline" href="/auth/sign-up">Create an account</Link></span></div>;
   if (mode === "signup") return <p className="mt-7 text-sm text-[#607786]">Already have an account? <Link className="font-bold text-[#1667D9] hover:underline" href="/auth/login">Sign in</Link></p>;
   if (mode === "recover") return <p className="mt-7 text-sm text-[#607786]">Remembered it? <Link className="font-bold text-[#1667D9] hover:underline" href="/auth/login">Return to sign in</Link></p>;

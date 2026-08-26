@@ -1,0 +1,27 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+const footer = readFileSync(new URL("../client/src/components/Footer.tsx", import.meta.url), "utf8");
+const adminLoginPage = readFileSync(new URL("../app/admin/login/page.tsx", import.meta.url), "utf8");
+const authPanel = readFileSync(new URL("../app/_components/AuthPanel.tsx", import.meta.url), "utf8");
+const adminPage = readFileSync(new URL("../app/admin/page.tsx", import.meta.url), "utf8");
+
+describe("administrator login entry", () => {
+  it("keeps the administrator entry subtle and footer-only", () => {
+    expect(footer).toContain('href="/admin/login"');
+    expect(footer).toContain("Admin Login");
+    expect(footer).not.toContain("Owner access");
+  });
+
+  it("uses the existing authentication panel with an administrator presentation rather than a second credential system", () => {
+    expect(adminLoginPage).toContain('<AuthPanel mode="login" audience="admin" />');
+    expect(authPanel).toContain('type AuthAudience = "customer" | "admin"');
+    expect(authPanel).toContain("DhobiExpert Admin.");
+    expect(authPanel).toContain("supabase.auth.signInWithPassword");
+  });
+
+  it("retains server-side administrator role enforcement on the dashboard", () => {
+    expect(adminPage).toContain('requireRole(["admin"], "/admin")');
+    expect(adminPage).toContain('allowedRoles={["admin"]}');
+  });
+});

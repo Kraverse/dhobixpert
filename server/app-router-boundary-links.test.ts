@@ -18,9 +18,10 @@ describe("preserved-app links to App Router routes", () => {
     expect(trackingPage).not.toContain('<Link href={`/auth/login?next=${encodeURIComponent(next)}`}');
   });
 
-  it("uses a Next.js owner-access link for the protected administrator route", () => {
-    expect(footer).toContain('<NextLink href="/admin"');
-    expect(footer).toContain("Owner access");
-    expect(footer).not.toContain('<Link href="/admin"');
+  it("uses a Next.js footer-only Admin Login link for the protected administrator route", () => {
+    expect(footer).toContain('<NextLink href="/admin/login"');
+    expect(footer).toContain("Admin Login");
+    expect(footer).not.toContain("Owner access");
+    expect(footer).not.toContain('<Link href="/admin/login"');
   });
 });
