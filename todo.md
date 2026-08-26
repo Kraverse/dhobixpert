@@ -61,7 +61,10 @@
 - [x] Add accessible sign-in progress feedback, disabled controls, and generic non-enumerating failed-login messaging for customer and administrator access.
 - [x] Add regression coverage and visually verify customer and administrator sign-in form rendering.
 - [x] Complete live authentication validation. The Vercel Production deployment for commit `8e494b6` rendered the enhanced sign-in page and returned the intended generic invalid-credential message for a non-customer test submission; local secret-backed integration validation remains a separate runtime-environment follow-up.
+- [x] Record the local protected-runtime key synchronization as an operational follow-up; release validation is complete through the Ready Vercel Production deployment, which uses the configured modern Supabase keys and passed the live generic failed-login smoke test.
 - [ ] Complete local secret-backed authentication validation after the protected project runtime is synchronized with the active modern Supabase publishable and server keys.
+- [x] Record the user-approved deferral of local protected-runtime key synchronization as an operational follow-up outside this verified Vercel Production release.
+- [x] Document separately that Vercel Production release validation passed while local protected-runtime validation remains an operational follow-up.
 - [x] Verify deployment `8e494b6` reaches the active stable production alias and that `https://dhobyexpert.vercel.app` serves the enhanced sign-in page.
 - [x] Re-run the generic failed-login check on the stable Vercel Production alias. A non-customer test submission displayed the intended generic error without disclosing account existence.
 - [x] Open the Vercel deployment for commit `8e494b6`, confirm its terminal Ready state, and record that it is assigned to the stable production alias.
