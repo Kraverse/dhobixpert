@@ -34,3 +34,9 @@ The deployed Phase 3 baseline and Phase 4 capture retain the same product, headl
 ## Known validation limitation
 
 The seven complete-suite integration failures are still caused by the local protected runtime holding disabled legacy Supabase keys. They affect secret/configuration, authentication/RLS, reviews, notifications, and order integration setup—not the presentation code. The separate local secret-backed authentication and authenticated booking-return follow-ups remain open; this phase did not alter keys, security controls, or credentials to mask that condition.
+
+## Production release
+
+The approved final visual polish was committed to `Kraverse/dhobyexpert` main as [`fdda2c1`](https://github.com/Kraverse/dhobyexpert/commit/fdda2c17ed6183f5befc17d590ca2b46a3d36ffc), **Polish final visual storytelling experience**. Vercel completed production deployment `dpl_88Pjg9czeCWcHWj6aZp4RtzVG4uW` as **Ready** at `https://dhobyexpert-qtsyeyvfm-kk1dgca-5078s-projects.vercel.app`.
+
+The stable `https://dhobyexpert.vercel.app/` homepage was browser-verified after hydration: the original hero image, Fabric Orb canvas, four Phase 3 service-image paths, navigation, pickup-availability input, and booking actions were all present. The settled production browser console was empty. The reconciled GitHub worktree passed TypeScript, lint, the 14 focused Phase 2–4/asset tests, and its 34-route production build before release.
