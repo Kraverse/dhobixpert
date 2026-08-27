@@ -73,7 +73,7 @@ export function Footer() {
             <a href={`mailto:${businessConfig.email}`} className="transition-colors hover:text-white">
               {businessConfig.email}
             </a>
-            <NextLink href="/admin/login" className="transition-colors hover:text-white">
+            <NextLink href="/auth/login?next=%2Fadmin" className="transition-colors hover:text-white">
               Admin Login
             </NextLink>
           </div>
