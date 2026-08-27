@@ -38,3 +38,9 @@ Each image uses the shared `ServiceVisual` component, which supplies asynchronou
 The complete `pnpm test` suite was run after the Phase 3 implementation. It produced **10 passing test files, 1 skipped file, and 7 failing integration-test files** (27 passing tests, 1 skipped test, and 7 failures). All failures are the previously documented local protected-runtime issue where legacy Supabase keys are disabled, affecting credential/configuration, authentication/RLS, review, notification, and order integration tests. The new Phase 3 presentation test passed; Phase 3 does not call Supabase, modify protected code, or add any new integration failure.
 
 The outstanding authenticated-session booking-return and local secret-backed validation follow-ups remain deliberately open. They are independent from this visual release and are not represented as successful verification here.
+
+## Production release
+
+The approved Phase 3 visual-only code was committed to `Kraverse/dhobyexpert` main as [`0fdaef5`](https://github.com/Kraverse/dhobyexpert/commit/0fdaef50dadcf571935b2463dad673cc45cbf528), **Upgrade service imagery presentation**. Vercel completed production deployment `dpl_7zMrnpXzkVUDimRBf5eYybRf6aHY` as **Ready** at `https://dhobyexpert-9amyb556f-kk1dgca-5078s-projects.vercel.app`.
+
+The stable `https://dhobyexpert.vercel.app/services` route was then browser-verified after hydration: all four WebP service visual paths, the established service copy, and all four booking actions were present. The settled production browser console had no output. The reconciled GitHub worktree also passed TypeScript, lint, all 10 focused Phase 2/3 and asset-fallback tests, and a 34-route production build.
