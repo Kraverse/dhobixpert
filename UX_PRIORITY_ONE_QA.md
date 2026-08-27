@@ -37,3 +37,11 @@ The stable login route at `/auth/login?next=/book` was verified without submitti
 After the preview-loading report, the managed development server was checked directly: it returned the public homepage successfully and showed no build, TypeScript, or language-server error. The managed service was restarted to clear any stale preview state. A subsequent direct desktop preview capture rendered the full homepage, including the new pickup-availability module and approved imagery. This recovery did not alter the deployed Vercel release or any application source.
 
 The restarted managed preview was also rechecked at a 375px mobile viewport. It rendered the home heading, primary booking action, mobile navigation control, and pickup-availability card cleanly without a loading fallback. The only remaining session-dependent check is the authenticated return from this preserved login handoff to `/book`; it is intentionally separate from the completed preview recovery.
+
+## Persistent Preview-panel fallback correction
+
+The user-reproduced loading fallback was traced to an outdated, exact managed-preview hostname in the development-only `allowedDevOrigins` configuration. Managed preview hostnames rotate after service restarts, so the current host could receive the document but not finish loading the client application. The configuration now uses the narrow managed preview wildcard pattern along with loopback development origins, matching the existing GitHub production baseline and affecting development only.
+
+After restarting the development service, the exact managed Preview URL hydrated into the interactive homepage rather than remaining on the branded fallback. TypeScript and linting both passed. The production header and runtime configuration were not changed; production does not apply this development-only allow-list.
+
+The corrected Preview was rechecked directly at the exact managed host and at a 375px mobile viewport. Both rendered the interactive home experience, including navigation, booking controls, and the pickup-availability module. No client-console error was reported during the direct managed-preview check.

@@ -85,3 +85,5 @@
 - [x] Verify the restored managed preview at desktop and mobile widths and document the remaining session-only booking-return verification separately.
 - [x] Recheck the restored managed preview at a mobile viewport after the server restart and record the result alongside the existing session-only booking-return follow-up.
 - [x] Reconfirm the QA record explicitly captures the successful post-restart mobile preview and the still-pending authenticated booking-return session check.
+- [x] Diagnose the user-reproduced persistent “Thoughtful care, loading” Preview-panel fallback, including client bootstrap and preview-origin behavior.
+- [x] Apply and verify the smallest safe correction that allows the managed Preview panel to hydrate without changing live production behavior.
