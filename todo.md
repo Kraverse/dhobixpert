@@ -121,3 +121,11 @@
 - [x] Add focused Phase 3 presentation regression coverage and complete TypeScript, lint, full-suite, production-build, desktop/mobile, reduced-motion, console, and public-boundary checks.
 - [x] Record Phase 3 asset provenance, validation results, known local-runtime limitations, and preserved product boundaries in dedicated documentation.
 - [x] Reconcile the approved Phase 3 presentation changes with GitHub and verify the resulting Vercel production release.
+- [x] Audit the deployed Phase 3 baseline and define a final visual-only polish contract for remaining storytelling, navigation, profile-shell, and tracking surfaces.
+- [x] Extend the Home storytelling surfaces with efficient Motion-value/CSS depth, reduced-motion safeguards, and no data or action changes.
+- [x] Upgrade the How It Works journey, Why DhobiExpert panel, real tracking presentation, and final CTA without changing copy, routing, lookup, or privacy behavior.
+- [x] Refine presentation-only navigation, account-shell, spacing, hierarchy, and microinteractions while retaining all authentication, role, and session behavior.
+- [x] Preserve and re-verify the existing Fabric Orb and Phase 3 editorial service visuals as the sole established visual language.
+- [x] Add focused Phase 4 regression coverage and complete TypeScript, lint, full-suite, production-build, desktop/mobile, reduced-motion, console, visual-regression, and anonymous protected-boundary checks.
+- [x] Record the Phase 4 visual contract, exact validation evidence, legacy-key limitation, and preserved product/security boundaries in dedicated QA documentation.
+- [ ] Reconcile the approved Phase 4 presentation changes with GitHub and verify the resulting Vercel production release.

@@ -7,7 +7,7 @@ export function PageShell({ children }: PropsWithChildren) {
   return (
     <div className="min-h-screen overflow-x-clip bg-[#FAFCFC] text-[#102B46]">
       <NavBar />
-      <main>{children}</main>
+      <main className="page-frame">{children}</main>
       <Footer />
     </div>
   );
