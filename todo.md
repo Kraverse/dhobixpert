@@ -98,4 +98,10 @@
 - [x] Exercise the mobile public navigation menu and record that the secure account and owner access controls remain discoverable and usable at the mobile breakpoint.
 - [x] Complete the Visual Evolution Phase 1 audit of the existing public visual system, reusable motion components, asset strategy, and performance safeguards without changing application behavior.
 - [x] Produce a safe Phase 2 scroll-linked 3D and motion architecture proposal with desktop, mobile, reduced-motion, asset, performance, and regression boundaries.
-- [ ] Wait for explicit user authorization before implementing Visual Evolution Phase 2 or generating replacement visual assets.
+- [x] Wait for explicit user authorization before implementing Visual Evolution Phase 2 or generating replacement visual assets.
+- [x] Add the isolated desktop-only Fabric Orb scene host, scroll progress driver, and scene fallback without touching product logic or protected routes.
+- [x] Integrate the scene behind the existing hero visual with pointer-safe layering, mobile static fallback, reduced-motion disablement, and graceful WebGL/load failure handling.
+- [x] Add focused regression coverage for Visual Evolution Phase 2 presentation boundaries and run TypeScript, lint, full tests, production build, desktop/mobile/reduced-motion visual checks, and console checks.
+- [x] Add explicit Canvas/WebGL context-loss detection and verify that it restores the static hero fallback without blocking the page.
+- [x] Perform a browser-level reduced-motion verification that confirms the Fabric Orb is not mounted and the static hero remains usable.
+- [ ] Re-run the complete suite after local Supabase key synchronization; keep its environment-dependent integration failures separate from Phase 2 presentation validation.
