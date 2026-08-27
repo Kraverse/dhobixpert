@@ -96,3 +96,6 @@
 - [x] Correct the public Admin Login entry so it preserves the intended `/admin` destination rather than returning to the public `/admin/login` route after authentication.
 - [x] Exercise the corrected public Admin Login footer link through a rendered browser interaction and confirm it opens `/auth/login?next=%2Fadmin` without exposing admin data.
 - [x] Exercise the mobile public navigation menu and record that the secure account and owner access controls remain discoverable and usable at the mobile breakpoint.
+- [x] Complete the Visual Evolution Phase 1 audit of the existing public visual system, reusable motion components, asset strategy, and performance safeguards without changing application behavior.
+- [x] Produce a safe Phase 2 scroll-linked 3D and motion architecture proposal with desktop, mobile, reduced-motion, asset, performance, and regression boundaries.
+- [ ] Wait for explicit user authorization before implementing Visual Evolution Phase 2 or generating replacement visual assets.
