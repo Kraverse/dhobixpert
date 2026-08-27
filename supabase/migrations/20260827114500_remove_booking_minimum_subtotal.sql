@@ -36,7 +36,7 @@ begin
   end if;
   select * into v_address from public.addresses where id = p_address_id and user_id = p_user_id;
   if not found then raise exception 'Selected address is unavailable'; end if;
-  select * into v_area from public.service_areas where active and city ilike v_address.city and state ilike v_address.state and v_address.postal_code = any(postal_codes) limit 1;
+  select * into v_area from public.service_areas where active and v_address.postal_code = any(postal_codes) order by created_at asc limit 1;
   if not found then raise exception 'This address is outside the current service area'; end if;
   select * into v_pickup from public.time_slots where id = p_pickup_slot_id and service_area_id = v_area.id and kind = 'pickup' and active and starts_at > timezone('utc', now()) for update;
   if not found or v_pickup.booked_count >= v_pickup.capacity then raise exception 'Pickup slot is no longer available'; end if;
