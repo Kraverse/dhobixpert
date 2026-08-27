@@ -2,7 +2,7 @@
 
 ## Scope
 
-The booking minimum-subtotal restriction has been removed. An otherwise valid booking can now proceed at any positive server-calculated subtotal. The change leaves server-authoritative item pricing, delivery-fee calculation, address ownership, active service-area validation, future slot/capacity checks, item validation, authentication, RLS, order snapshots, pending payment state, and status-history creation unchanged.
+The booking minimum-subtotal restriction has been removed. An otherwise valid booking can now proceed regardless of its server-calculated subtotal; no subtotal threshold remains. The change leaves server-authoritative item pricing, delivery-fee calculation, address ownership, active service-area validation, future slot/capacity checks, item validation, authentication, RLS, order snapshots, pending payment state, and status-history creation unchanged.
 
 | Layer | Change | Preserved behavior |
 |---|---|---|
@@ -31,3 +31,5 @@ The existing local protected-runtime key synchronization remains the sole blocke
 The approved removal was released through [`0ab6452`](https://github.com/Kraverse/dhobyexpert/commit/0ab645284bf5427e3560059b7d5da8d089b507d5), **Remove booking minimum subtotal restriction**. Vercel deployment `dpl_HYW4zJbmjMu9xmZe6vYS657cKmxU` completed as **Ready** at `https://dhobyexpert-b8nt4f0ko-kk1dgca-5078s-projects.vercel.app`.
 
 The stable `https://dhobyexpert.vercel.app/book` route was browser-verified after release. It preserved the existing sign-in boundary, booking summary, and active-catalogue pricing messaging; it contained no minimum-subtotal restriction message. The deployed database function had already been read-only verified with no subtotal guard, the preserved PIN-only coverage predicate, and retained server/slot guards.
+
+The accompanying QA/checklist record was committed as [`7e8d751`](https://github.com/Kraverse/dhobyexpert/commit/7e8d7510fa6212fbf0fb197f004dd68408e71310), then clarified to state the exact no-threshold policy in [`1abef24`](https://github.com/Kraverse/dhobyexpert/commit/1abef24ffaf102209df3638e094fe8a7d36ec7cc). Both documentation-only revisions reached Vercel **Ready**; the latest deployment is `dpl_Cbzy7z7agLoRAUCXo7bC4jvaWXrB`.
