@@ -87,3 +87,12 @@
 - [x] Reconfirm the QA record explicitly captures the successful post-restart mobile preview and the still-pending authenticated booking-return session check.
 - [x] Diagnose the user-reproduced persistent “Thoughtful care, loading” Preview-panel fallback, including client bootstrap and preview-origin behavior.
 - [x] Apply and verify the smallest safe correction that allows the managed Preview panel to hydrate without changing live production behavior.
+- [x] Diagnose why the server-backed availability check returns an error for approved postal code 421501 in the managed preview.
+- [x] Correct the 421501 availability response using the established active service-area data and preserve booking-time server validation.
+- [x] Verify the available and unavailable postal-code states plus TypeScript, linting, and existing service-area regression coverage.
+- [x] Add a clear customer sign-in entry to public navigation while preserving secure `/auth/login` routing.
+- [x] Make the secure owner/admin entry discoverable in the public experience without exposing administrative data or weakening role checks.
+- [x] Verify desktop and mobile public navigation, the customer login route, and the protected admin-login handoff after the entry-point updates.
+- [x] Correct the public Admin Login entry so it preserves the intended `/admin` destination rather than returning to the public `/admin/login` route after authentication.
+- [x] Exercise the corrected public Admin Login footer link through a rendered browser interaction and confirm it opens `/auth/login?next=%2Fadmin` without exposing admin data.
+- [x] Exercise the mobile public navigation menu and record that the secure account and owner access controls remain discoverable and usable at the mobile breakpoint.

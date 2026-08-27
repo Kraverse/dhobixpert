@@ -45,3 +45,15 @@ The user-reproduced loading fallback was traced to an outdated, exact managed-pr
 After restarting the development service, the exact managed Preview URL hydrated into the interactive homepage rather than remaining on the branded fallback. TypeScript and linting both passed. The production header and runtime configuration were not changed; production does not apply this development-only allow-list.
 
 The corrected Preview was rechecked directly at the exact managed host and at a 375px mobile viewport. Both rendered the interactive home experience, including navigation, booking controls, and the pickup-availability module. No client-console error was reported during the direct managed-preview check.
+
+## Preview availability and access-entry correction
+
+The live production availability endpoint returned `{ "available": true }` for postal code `421501`. The managed preview returned a generic error because its documented local legacy Supabase-key mismatch prevented the server-only service-area lookup from reading the same record. The preview endpoint now uses the existing server-side lookup first and, only in development if that lookup fails, delegates its read-only response to the stable production availability endpoint. The client receives no copied postal-code rule, no customer data, and no booking capability from this fallback.
+
+The managed preview then returned `{ "available": true }` for `421501`, and its hydrated availability card displayed the available-state guidance. The reconciled public navigation also restored the existing secure **Login** control in the desktop header and the **Admin Login** footer entry. Login leads to `/auth/login?next=/account`; the owner entry now leads directly to `/auth/login?next=/admin`, rather than redirecting through a non-public `/admin/login` route. Neither link exposes account or administrator data before authentication.
+
+The Vercel production deployment for GitHub commit `d480ced` reached `READY`. The stable homepage showed the header Login control and the footer Admin Login target, and the visible availability card returned the available state for `421501`. The preview was also reviewed at 375px after restoring its role-aware navigation source; it retained the mobile menu control and a readable booking and availability layout without overflow.
+
+The rendered stable-footer **Admin Login** control was clicked directly and opened `/auth/login?next=%2Fadmin`, showing only the authentication form and no operational data. Focused regression coverage also confirms that the responsive menu contains the secure account-login entry. This preserves the same route access controls for customer, administrator, and delivery roles.
+
+The rendered navigation suite was extended and passed with five interaction cases, including the logged-out mobile menu. It opens the menu and verifies that its visible **Login** control preserves `/auth/login?next=/account`; administrator and delivery role controls remain isolated to their permitted destinations. The administrator entry remains intentionally visible in the public footer and forwards only to the authentication boundary.

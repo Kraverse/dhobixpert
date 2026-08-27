@@ -5,6 +5,8 @@ const bookPage = readFileSync(new URL("../client/src/pages/Book.tsx", import.met
 const servicesPage = readFileSync(new URL("../client/src/pages/Services.tsx", import.meta.url), "utf8");
 const businessConfig = readFileSync(new URL("../client/src/config/business.ts", import.meta.url), "utf8");
 const homePage = readFileSync(new URL("../client/src/pages/Home.tsx", import.meta.url), "utf8");
+const navBar = readFileSync(new URL("../client/src/components/NavBar.tsx", import.meta.url), "utf8");
+const footer = readFileSync(new URL("../client/src/components/Footer.tsx", import.meta.url), "utf8");
 const schedulingRoute = readFileSync(new URL("../app/api/scheduling/route.ts", import.meta.url), "utf8");
 const serviceabilityRoute = readFileSync(new URL("../app/api/serviceability/route.ts", import.meta.url), "utf8");
 const orderServer = readFileSync(new URL("../lib/orders/server.ts", import.meta.url), "utf8");
@@ -21,6 +23,9 @@ describe("approved Priority 1 booking UX", () => {
     expect(homePage).toContain("Pickup availability");
     expect(homePage).toContain("/api/serviceability?postalCode=");
     expect(serviceabilityRoute).toContain("findActiveServiceArea");
+    expect(serviceabilityRoute).toContain('process.env.NODE_ENV === "development"');
+    expect(serviceabilityRoute).toContain("https://dhobyexpert.vercel.app/api/serviceability");
+    expect(serviceabilityRoute).toContain("lookupDevelopmentAvailability");
     expect(schedulingRoute).toContain("findActiveServiceArea");
     expect(orderServer).toContain("export async function findActiveServiceArea");
     expect(schedulingRoute).toContain("This saved address is outside the current service area.");
@@ -31,5 +36,13 @@ describe("approved Priority 1 booking UX", () => {
     expect(businessConfig).not.toContain("Pricing at booking");
     expect(businessConfig).toContain("Final amount confirmed at review");
     expect(bookPage).toContain("/api/orders/quote");
+  });
+
+  it("keeps public account and owner entry points discoverable while preserving their secure destinations", () => {
+    expect(navBar).toContain('href="/auth/login?next=%2Faccount"');
+    expect(navBar).toContain("function MobileSessionLinks");
+    expect(navBar).toContain('href="/auth/login?next=%2Faccount" className="rounded-xl');
+    expect(footer).toContain('href="/auth/login?next=%2Fadmin"');
+    expect(footer).toContain("Admin Login");
   });
 });
