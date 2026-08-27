@@ -68,3 +68,16 @@
 - [x] Verify deployment `8e494b6` reaches the active stable production alias and that `https://dhobyexpert.vercel.app` serves the enhanced sign-in page.
 - [x] Re-run the generic failed-login check on the stable Vercel Production alias. A non-customer test submission displayed the intended generic error without disclosing account existence.
 - [x] Open the Vercel deployment for commit `8e494b6`, confirm its terminal Ready state, and record that it is assigned to the stable production alias.
+- [x] Add a clear, accessible Home navigation control to the authenticated account header while retaining Sign out and protected account features.
+- [ ] Verify the Home control returns authenticated users to the public landing page and deploy the navigation fix to Vercel Production.
+- [x] Review live public, sign-in, booking, account, and mobile journeys for UI/UX opportunities without changing approved functionality.
+- [x] Deliver a prioritized, security-preserving UI/UX improvement recommendation set with clear implementation scope.
+- [x] Review the protected account journey through the account implementation and authenticated screen evidence without accessing customer records.
+- [x] Save the UI/UX review findings with customer value, implementation scope, and security safeguards.
+- [x] Add the approved signed-out booking explainer while preserving the secure sign-in gate and return path.
+- [x] Remove duplicated service-card pricing copy and replace it with neutral pricing guidance without changing pricing logic.
+- [x] Add a lightweight serviceability UX structure that delegates availability to existing server-side validation without claiming an unapproved area.
+- [x] Run TypeScript, lint, production build, existing tests, route checks, secure booking sign-in return-path verification, and mobile visual QA for the approved UX changes.
+- [x] Implement an actual lightweight public serviceability check that uses the existing server-side service-area lookup and keeps approved-area wording replaceable.
+- [x] Re-run release checks after the serviceability UI is complete and keep the legacy-key integration-test environment issue separately documented.
+- [ ] Verify the authenticated booking return journey in an already authorized customer session without accessing or changing operational data.

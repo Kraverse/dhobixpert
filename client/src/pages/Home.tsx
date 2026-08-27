@@ -1,5 +1,6 @@
 /** Aqueous Atelier home: a fluid editorial journey from convenient pickup to transparent care and tracking. */
 import { motion, useReducedMotion } from "framer-motion";
+import { FormEvent, useState } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -97,6 +98,9 @@ function Hero() {
               Explore services <ChevronRight className="h-4 w-4" />
             </Link>
           </motion.div>
+          <motion.div {...heroItem(0.25)} className="mt-5 max-w-xl">
+            <ServiceabilityCheck />
+          </motion.div>
           <motion.ul {...heroItem(0.28)} className="mt-9 flex flex-wrap gap-x-5 gap-y-3 text-xs font-bold text-[#38536C] sm:text-sm">
             {["Doorstep pickup", "Professional care", "Easy booking"].map((item) => (
               <li key={item} className="flex items-center gap-2">
@@ -114,6 +118,51 @@ function Hero() {
       </div>
     </section>
   );
+}
+
+function ServiceabilityCheck() {
+  const [postalCode, setPostalCode] = useState("");
+  const [status, setStatus] = useState<"idle" | "checking" | "available" | "unavailable" | "error">("idle");
+
+  async function checkAvailability(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const normalizedPostalCode = postalCode.trim();
+    if (!normalizedPostalCode) return;
+    setStatus("checking");
+    try {
+      const response = await fetch(`/api/serviceability?postalCode=${encodeURIComponent(normalizedPostalCode)}`);
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "We could not check pickup availability.");
+      setStatus(payload.available ? "available" : "unavailable");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const message = status === "available"
+    ? "Pickup availability is currently open for this postal code. Continue to book when you are ready."
+    : status === "unavailable"
+      ? "Pickup availability has not been opened for this postal code. Coverage details are being finalized."
+      : status === "error"
+        ? "We could not check pickup availability right now. Please try again shortly."
+        : null;
+
+  return <section aria-label="Pickup availability" className="rounded-[1rem_1rem_1.85rem_1rem] border border-[#C7E2E8] bg-white/78 p-4 shadow-[0_10px_24px_rgba(30,79,103,0.045)] backdrop-blur-sm sm:p-4.5">
+    <div className="flex items-start gap-3">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E4F5F7] text-[#1D67E8]"><MapPin className="h-4 w-4" /></span>
+      <div className="min-w-0">
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#537685]">Pickup availability</p>
+        <p className="mt-1 text-sm font-bold leading-5 text-[#315D6C]">Enter a postal code to check if pickup is currently open.</p>
+      </div>
+    </div>
+    <form onSubmit={(event) => void checkAvailability(event)} className="mt-3 flex flex-col gap-2 sm:flex-row">
+      <label className="sr-only" htmlFor="pickup-postal-code">Pickup postal code</label>
+      <input id="pickup-postal-code" value={postalCode} onChange={(event) => setPostalCode(event.target.value)} inputMode="numeric" autoComplete="postal-code" maxLength={10} placeholder="Pickup postal code" className="h-11 min-w-0 flex-1 rounded-xl border border-[#C7E2E8] bg-white px-3.5 text-sm font-semibold text-[#102B46] outline-none placeholder:text-[#78909A] focus:border-[#1D67E8] focus:ring-4 focus:ring-[#DCEEFF]" />
+      <button type="submit" disabled={!postalCode.trim() || status === "checking"} className="button-secondary h-11 shrink-0 px-4 disabled:cursor-not-allowed disabled:opacity-60">{status === "checking" ? "Checking…" : "Check pickup"}</button>
+    </form>
+    <p className="mt-2 text-xs leading-5 text-[#60768A]">Coverage wording is being finalized. Your saved address is checked again against live service rules before a pickup window can be reserved.</p>
+    <p aria-live="polite" className={`min-h-5 pt-2 text-xs font-bold leading-5 ${status === "available" ? "text-[#26755A]" : status === "unavailable" || status === "error" ? "text-[#8A5B2E]" : "text-transparent"}`}>{message || "Availability status will appear here."}</p>
+  </section>;
 }
 
 function TrustStrip() {
