@@ -23,6 +23,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { AnimatedInView } from "@/components/AnimatedInView";
 import { HeroVisual } from "@/components/HeroVisual";
 import { PageShell } from "@/components/PageShell";
+import { ScrollDrift } from "@/components/ScrollDrift";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceVisual } from "@/components/ServiceVisual";
 import { assetUrls, businessConfig, faqs, services } from "@/config/business";
@@ -76,7 +77,7 @@ function Hero() {
   });
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#F5FBFB] pb-14 pt-32 sm:pb-20 sm:pt-40 lg:min-h-[760px] lg:pb-16">
+    <section className="home-hero relative isolate overflow-hidden bg-[#F5FBFB] pb-14 pt-32 sm:pb-20 sm:pt-40 lg:min-h-[760px] lg:pb-16">
       <div aria-hidden="true" className="absolute left-[-18rem] top-[-12rem] h-[38rem] w-[38rem] rounded-full bg-[#C9EEF4]/55 blur-3xl" />
       <div aria-hidden="true" className="absolute right-[28%] top-[16%] h-20 w-20 rounded-full border border-[#1D67E8]/15" />
       <div className="container relative grid items-center gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:gap-12">
@@ -168,7 +169,7 @@ function ServiceabilityCheck() {
 
 function TrustStrip() {
   return (
-    <section className="relative z-10 -mt-2 bg-[#102B46] py-8 text-white">
+    <section className="trust-strip relative z-10 -mt-2 bg-[#102B46] py-8 text-white">
       <div className="container grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {benefits.map((benefit, index) => {
           const Icon = benefit.icon;
@@ -192,7 +193,7 @@ function TrustStrip() {
 function ServicesPreview() {
   const serviceIcons = [Shirt, Sparkles, WandSparkles, Feather];
   return (
-    <section className="py-20 sm:py-28">
+    <section className="services-story story-section py-20 sm:py-28">
       <div className="container">
         <AnimatedInView className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-end">
           <SectionHeading
@@ -240,8 +241,9 @@ function ServicesPreview() {
 
 function HowItWorks() {
   return (
-    <section className="overflow-hidden bg-[#EAF5F8] py-20 sm:py-28">
+    <section className="story-steps story-section overflow-hidden bg-[#EAF5F8] py-20 sm:py-28">
       <div className="container">
+        <div aria-hidden="true" className="story-steps__halo" />
         <AnimatedInView className="grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-end">
           <SectionHeading eyebrow="A simple ritual" title="Laundry day, simplified." description="A clear four-step flow that keeps care easy to understand from the first tap to the final delivery." />
           <p className="text-sm leading-6 text-[#60768A] lg:pb-2">Built around clarity. Designed to become a connected experience when production operations are ready.</p>
@@ -251,8 +253,8 @@ function HowItWorks() {
           {steps.map((step, index) => {
             const Icon = step.icon;
             return (
-              <AnimatedInView key={step.number} delay={index * 0.07} className="relative">
-                <div className="rounded-[1.2rem_1.2rem_2.5rem_1.2rem] border border-white/75 bg-white/75 p-5 backdrop-blur-sm">
+              <AnimatedInView key={step.number} delay={index * 0.07} className="journey-step relative">
+                <div className="journey-step__card rounded-[1.2rem_1.2rem_2.5rem_1.2rem] border border-white/75 bg-white/75 p-5 backdrop-blur-sm">
                   <div className="flex items-center justify-between">
                     <span className="font-display text-2xl tracking-[-0.06em] text-[#315D6C]">{step.number}</span>
                     <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#102B46] text-[#A9DDE8]">
@@ -273,9 +275,11 @@ function HowItWorks() {
 
 function WhyDhobyExpert() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="why-section story-section py-20 sm:py-28">
       <div className="container grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-        <AnimatedInView className="relative min-h-[460px] overflow-hidden rounded-[2rem_2rem_7rem_2rem] bg-[#102B46] p-7 sm:p-10">
+        <ScrollDrift className="why-panel-drift" distance={-22}>
+        <AnimatedInView className="why-panel relative min-h-[460px] overflow-hidden rounded-[2rem_2rem_7rem_2rem] bg-[#102B46] p-7 sm:p-10">
+          <div aria-hidden="true" className="why-panel__thread" />
           <div aria-hidden="true" className="absolute -right-20 -top-24 h-80 w-80 rounded-full border-[30px] border-[#1D67E8]/20" />
           <div aria-hidden="true" className="absolute bottom-0 left-0 h-52 w-52 rounded-tr-[5rem] bg-[#BDEAF2]/12" />
           <div className="relative z-10 max-w-md">
@@ -293,9 +297,10 @@ function WhyDhobyExpert() {
             ))}
           </div>
         </AnimatedInView>
+        </ScrollDrift>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          <AnimatedInView delay={0.07} className="overflow-hidden rounded-[1.5rem_1.5rem_3.5rem_1.5rem] bg-[#EAF5F8] p-5 sm:p-7">
+          <AnimatedInView delay={0.07} className="why-benefit overflow-hidden rounded-[1.5rem_1.5rem_3.5rem_1.5rem] bg-[#EAF5F8] p-5 sm:p-7">
             <div className="flex items-start justify-between gap-6">
               <div>
                 <p className="eyebrow">01 / Fabric-first</p>
@@ -305,7 +310,7 @@ function WhyDhobyExpert() {
               <Shirt className="h-7 w-7 shrink-0 text-[#315D6C]" />
             </div>
           </AnimatedInView>
-          <AnimatedInView delay={0.14} className="overflow-hidden rounded-[1.5rem_1.5rem_3.5rem_1.5rem] bg-[#F1F8F5] p-5 sm:p-7">
+          <AnimatedInView delay={0.14} className="why-benefit overflow-hidden rounded-[1.5rem_1.5rem_3.5rem_1.5rem] bg-[#F1F8F5] p-5 sm:p-7">
             <div className="flex items-start justify-between gap-6">
               <div>
                 <p className="eyebrow">02 / Visible service</p>
@@ -323,7 +328,7 @@ function WhyDhobyExpert() {
 
 function TrackingPreview() {
   return (
-    <section className="bg-[#102B46] py-20 text-white sm:py-28">
+    <section className="tracking-preview story-section bg-[#102B46] py-20 text-white sm:py-28">
       <div className="container grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
         <AnimatedInView>
           <SectionHeading eyebrow="Order visibility" title="Know exactly where care stands." description="A product-like order view designed to make every transition understandable." inverted />
@@ -335,7 +340,7 @@ function TrackingPreview() {
           </div>
         </AnimatedInView>
         <AnimatedInView delay={0.12}>
-          <div className="relative mx-auto max-w-xl overflow-hidden rounded-[1.7rem_1.7rem_4rem_1.7rem] border border-white/15 bg-[#173957] p-5 shadow-[0_35px_70px_rgba(0,0,0,0.24)] sm:p-8">
+          <div className="tracking-preview-card relative mx-auto max-w-xl overflow-hidden rounded-[1.7rem_1.7rem_4rem_1.7rem] border border-white/15 bg-[#173957] p-5 shadow-[0_35px_70px_rgba(0,0,0,0.24)] sm:p-8">
             <div aria-hidden="true" className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#1D67E8]/20 blur-3xl" />
             <div className="relative flex items-start justify-between border-b border-white/10 pb-5">
               <div>
@@ -352,7 +357,7 @@ function TrackingPreview() {
                     {state === "complete" && <Check className="h-3 w-3" strokeWidth={3} />}
                   </span>
                   <span className={`text-sm ${state === "upcoming" ? "text-white/42" : "font-bold text-white"}`}>{label}</span>
-                  {state === "current" && <span className="ml-auto text-[10px] font-bold uppercase tracking-[0.13em] text-[#8FC1FF]">Now</span>}
+                  {state === "current" && <span className="tracking-now ml-auto text-[10px] font-bold uppercase tracking-[0.13em] text-[#8FC1FF]">Now</span>}
                 </li>
               ))}
             </ol>
@@ -365,13 +370,13 @@ function TrackingPreview() {
 
 function AppPreview() {
   return (
-    <section className="overflow-hidden bg-[#F2F8F9] py-20 sm:py-28">
+    <section className="app-preview story-section overflow-hidden bg-[#F2F8F9] py-20 sm:py-28">
       <div className="container grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
         <AnimatedInView className="lg:order-2">
           <SectionHeading eyebrow="Future mobile experience" title="Your laundry, one tap away." description="A dedicated DhobyExpert mobile experience is coming soon. Until then, the website keeps the first version of that service story simple and clear." />
           <span className="mt-8 inline-flex rounded-full border border-[#B8DCE4] bg-white px-4 py-2 text-sm font-bold text-[#38536C]">Coming soon</span>
         </AnimatedInView>
-        <AnimatedInView delay={0.12} className="relative mx-auto flex min-h-[470px] w-full max-w-lg items-end justify-center gap-[-1rem] lg:order-1">
+        <AnimatedInView delay={0.12} className="device-stage relative mx-auto flex min-h-[470px] w-full max-w-lg items-end justify-center gap-[-1rem] lg:order-1">
           <PhoneMockup label="Home" variant="home" className="-mr-6 mb-3 rotate-[-10deg]" />
           <PhoneMockup label="Pickup" variant="book" className="relative z-10 -mb-1" />
           <PhoneMockup label="Tracking" variant="track" className="-ml-6 mb-3 rotate-[10deg]" />
@@ -423,7 +428,7 @@ function PricingAndServiceArea() {
     ["Premium Care", "Tailored per fabric"],
   ];
   return (
-    <section className="py-20 sm:py-28">
+    <section className="utility-story story-section py-20 sm:py-28">
       <div className="container grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
         <AnimatedInView className="rounded-[1.7rem_1.7rem_4.6rem_1.7rem] bg-[#EAF5F8] p-6 sm:p-9">
           <p className="eyebrow">Pricing preview</p>
@@ -473,10 +478,11 @@ function FaqPreview() {
 
 function FinalCta() {
   return (
-    <section className="overflow-hidden bg-[#DDF3F6] py-20 sm:py-28">
-      <div className="container relative">
+    <section className="final-cta story-section overflow-hidden bg-[#DDF3F6] py-20 sm:py-28">
+      <div className="final-cta__stage container relative">
         <div aria-hidden="true" className="absolute -right-10 -top-12 h-80 w-80 rounded-full border-[42px] border-white/55" />
-        <AnimatedInView className="relative max-w-3xl">
+        <div aria-hidden="true" className="final-cta__ripple" />
+        <AnimatedInView className="final-cta__content relative max-w-3xl">
           <p className="eyebrow">A lighter routine awaits</p>
           <h2 className="mt-5 font-display text-5xl leading-[0.9] tracking-[-0.07em] text-[#102B46] sm:text-6xl lg:text-7xl">Ready to make laundry <em className="text-[#315D6C]">easier?</em></h2>
           <p className="mt-6 max-w-xl text-base leading-7 text-[#52677C] sm:text-lg">Let DhobyExpert take care of the clothes while you take care of your day.</p>

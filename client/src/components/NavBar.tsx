@@ -13,7 +13,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import NextLink from "next/link";
 import { Link, useLocation } from "wouter";
 import { BrandMark } from "@/components/BrandMark";
@@ -75,7 +75,7 @@ function AccountMenu({ profile }: { profile: NavigationProfile }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button type="button" className="hidden items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex" aria-label="Open account menu">
+        <button type="button" className="account-menu-trigger hidden items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex" aria-label="Open account menu">
           <span className="grid h-8 w-8 place-items-center rounded-full bg-[#102B46] text-xs font-extrabold text-[#9CE5F1]">{initial}</span>
           <span className="max-w-24 truncate">{name}</span>
           <ChevronDown className="h-4 w-4" />
@@ -99,9 +99,9 @@ function AccountMenu({ profile }: { profile: NavigationProfile }) {
 function DesktopSessionControl({ state }: { state: NavigationState }) {
   const action = getSessionAction(state.status, state.profile?.role);
   if (action === "loading") return <span aria-label="Checking account status" className="hidden h-9 w-20 animate-pulse rounded-xl bg-[#EAF5F8] sm:block" />;
-  if (action === "login") return <NextLink href="/auth/login?next=%2Faccount" className="hidden rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex">Login</NextLink>;
-  if (action === "admin-dashboard") return <NextLink href="/admin" className="hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex"><ShieldCheck className="h-4 w-4" />Admin dashboard</NextLink>;
-  if (action === "delivery-dashboard") return <NextLink href="/delivery" className="hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex"><PackageSearch className="h-4 w-4" />Delivery</NextLink>;
+  if (action === "login") return <NextLink href="/auth/login?next=%2Faccount" className="nav-session-action hidden rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex">Login</NextLink>;
+  if (action === "admin-dashboard") return <NextLink href="/admin" className="nav-session-action hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex"><ShieldCheck className="h-4 w-4" />Admin dashboard</NextLink>;
+  if (action === "delivery-dashboard") return <NextLink href="/delivery" className="nav-session-action hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex"><PackageSearch className="h-4 w-4" />Delivery</NextLink>;
   return state.profile ? <AccountMenu profile={state.profile} /> : null;
 }
 
@@ -118,24 +118,35 @@ export function NavBar() {
   const [location] = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const scrollFrame = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
   const session = useNavigationProfile();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
+    const update = () => {
+      scrollFrame.current = null;
+      const next = window.scrollY > 16;
+      setScrolled((current) => current === next ? current : next);
+    };
+    const onScroll = () => {
+      if (scrollFrame.current === null) scrollFrame.current = window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (scrollFrame.current !== null) window.cancelAnimationFrame(scrollFrame.current);
+    };
   }, []);
 
   useEffect(() => setOpen(false), [location]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className={cn("mx-auto flex max-w-[1360px] items-center justify-between rounded-[1.3rem] px-4 py-3 transition-[background-color,box-shadow,backdrop-filter] duration-300 sm:px-5", scrolled || open ? "border border-white/70 bg-white/88 shadow-[0_14px_40px_rgba(27,66,91,0.12)] backdrop-blur-xl" : "bg-white/50 backdrop-blur-md")}>
+      <div className={cn("nav-surface mx-auto flex max-w-[1360px] items-center justify-between rounded-[1.3rem] px-4 py-3 transition-[background-color,box-shadow,backdrop-filter] duration-300 sm:px-5", scrolled || open ? "border border-white/70 bg-white/88 shadow-[0_14px_40px_rgba(27,66,91,0.12)] backdrop-blur-xl" : "bg-white/50 backdrop-blur-md")}>
         <Link href="/" aria-label="DhobiExpert home"><BrandMark /></Link>
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("text-sm font-semibold transition-colors hover:text-[#1D67E8]", location === item.href ? "text-[#1D67E8]" : "text-[#38536C]")}>{item.label}</Link>)}</nav>
-        <div className="flex items-center gap-2"><DesktopSessionControl state={session} /><Link href="/book" className="button-primary hidden sm:inline-flex">Book a pickup</Link><button type="button" className="grid h-10 w-10 place-items-center rounded-xl text-[#102B46] transition-colors hover:bg-[#EAF5F8] lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button></div>
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("nav-link text-sm font-semibold transition-colors hover:text-[#1D67E8]", location === item.href ? "text-[#1D67E8]" : "text-[#38536C]")}>{item.label}</Link>)}</nav>
+        <div className="flex items-center gap-2"><DesktopSessionControl state={session} /><Link href="/book" className="nav-booking button-primary hidden sm:inline-flex">Book a pickup</Link><button type="button" className="grid h-10 w-10 place-items-center rounded-xl text-[#102B46] transition-colors hover:bg-[#EAF5F8] lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button></div>
       </div>
       <AnimatePresence>{open && <motion.nav initial={reduceMotion ? false : { opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduceMotion ? {} : { opacity: 0, y: -6, scale: 0.99 }} transition={{ duration: 0.2 }} className="mx-auto mt-2 max-w-[1360px] rounded-[1.3rem] border border-white/70 bg-white/95 p-3 shadow-[0_18px_48px_rgba(27,66,91,0.14)] backdrop-blur-xl lg:hidden" aria-label="Mobile navigation"><div className="grid gap-1">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("rounded-xl px-4 py-3 text-base font-semibold transition-colors", location === item.href ? "bg-[#EAF5F8] text-[#1D67E8]" : "text-[#38536C] hover:bg-[#F2F8F9]")}>{item.label}</Link>)}<MobileSessionLinks state={session} /><Link href="/book" className="button-primary mt-2 justify-center">Book a pickup</Link></div></motion.nav>}</AnimatePresence>
     </header>

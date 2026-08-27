@@ -114,3 +114,11 @@
 - [x] Record Phase 3 asset provenance, validation results, known environment limitations, and preserved product boundaries in dedicated QA documentation.
 - [x] Reconcile only the approved Phase 3 presentation files with GitHub and verify the resulting Vercel production release.
 - [x] Verify the new service-asset keys retain the established ordinary no-credential local-development image fallback behavior, then re-evaluate the completed Phase 3 sourcing and card-upgrade checklist items.
+- [x] Audit the current deployed baseline for the remaining major storytelling sections, navigation/profile chrome, and visual polish opportunities without changing product behavior.
+- [x] Extend premium scroll storytelling with light, reduced-motion-safe depth treatment across the remaining major Home sections using efficient Motion values, observers, and CSS transforms only.
+- [x] Upgrade the existing How It Works journey, Why DhobiExpert section, Order Tracking presentation, and final CTA composition without changing their copy, route behavior, or data interactions.
+- [x] Refine presentation-only navbar, profile-shell, spacing, hierarchy, page-transition, and microinteraction treatment while retaining all role, authentication, and navigation behavior.
+- [x] Preserve and re-verify the Phase 2 Fabric Orb and Phase 3 editorial image system as one cohesive visual language without introducing another unrelated 3D style.
+- [x] Add focused Phase 4 presentation regression coverage and run TypeScript, lint, full suite, production build, desktop/mobile, reduced-motion, console, visual-regression, and protected-flow checks.
+- [x] Record the final Phase 4 visual contract, validation evidence, known local legacy-key limitations, and preserved product/security boundaries in dedicated QA documentation.
+- [ ] Reconcile only the approved Phase 4 presentation files with GitHub and verify the resulting Vercel production release.
