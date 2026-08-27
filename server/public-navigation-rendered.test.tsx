@@ -32,6 +32,15 @@ describe("rendered public navigation", () => {
     expect(screen.getAllByRole("link", { name: "Book a pickup" }).length).toBeGreaterThan(0);
   });
 
+  it("opens the logged-out mobile menu with the secure customer Login entry", async () => {
+    profileFetch(null);
+    render(<NavBar />);
+
+    await screen.findByRole("link", { name: "Login" });
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    await waitFor(() => expect(screen.getAllByRole("link", { name: "Login" }).at(-1)?.getAttribute("href")).toBe("/auth/login?next=%2Faccount"));
+  });
+
   it("renders administrator and delivery controls without exposing customer menu labels", async () => {
     profileFetch({ full_name: "Kartik", role: "admin" });
     const { unmount } = render(<NavBar />);

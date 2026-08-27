@@ -40,6 +40,8 @@ describe("approved Priority 1 booking UX", () => {
 
   it("keeps public account and owner entry points discoverable while preserving their secure destinations", () => {
     expect(navBar).toContain('href="/auth/login?next=%2Faccount"');
+    expect(navBar).toContain("function MobileSessionLinks");
+    expect(navBar).toContain('href="/auth/login?next=%2Faccount" className="rounded-xl');
     expect(footer).toContain('href="/auth/login?next=%2Fadmin"');
     expect(footer).toContain("Admin Login");
   });
