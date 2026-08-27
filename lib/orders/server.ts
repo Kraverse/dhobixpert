@@ -14,7 +14,7 @@ export async function requireOrderUser() {
 
 export async function findActiveServiceArea(input: { postalCode: string }) {
   const admin = createAdminClient();
-  let query = admin.from("service_areas").select("id, name, delivery_fee, minimum_order, postal_codes").eq("active", true);
+  let query = admin.from("service_areas").select("id, name, delivery_fee, postal_codes").eq("active", true);
   const { data: areas, error } = await query;
   if (error) throw new Error("We could not check current service availability.");
   return areas?.find((candidate) => candidate.postal_codes.includes(input.postalCode)) || null;
@@ -46,7 +46,6 @@ export async function calculateOrderQuote(userId: string, input: Pick<BookingInp
     return { serviceId: service.id, serviceName: service.name, quantity, unit: price.unit, unitPrice, lineTotal: Math.round(quantity * unitPrice * 100) / 100 };
   });
   const subtotal = Math.round(quoteItems.reduce((sum, item) => sum + item.lineTotal, 0) * 100) / 100;
-  if (subtotal < Number(area.minimum_order)) throw new Error(`This area requires a minimum service subtotal of ₹${Number(area.minimum_order).toFixed(2)}.`);
   const deliveryFee = Number(area.delivery_fee);
   return { subtotal, deliveryFee, totalAmount: subtotal + deliveryFee, areaName: area.name, items: quoteItems };
 }
