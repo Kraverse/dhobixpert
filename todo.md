@@ -129,3 +129,6 @@
 - [x] Add focused Phase 4 regression coverage and complete TypeScript, lint, full-suite, production-build, desktop/mobile, reduced-motion, console, visual-regression, and anonymous protected-boundary checks.
 - [x] Record the Phase 4 visual contract, exact validation evidence, legacy-key limitation, and preserved product/security boundaries in dedicated QA documentation.
 - [x] Reconcile the approved Phase 4 presentation changes with GitHub and verify the resulting Vercel production release.
+- [x] Remove the booking minimum-subtotal rule from the server quote path and Supabase order function while retaining pricing, service-area, scheduling, authentication, RLS, and order-state safeguards.
+- [x] Apply and verify the production database migration, including the preserved PIN-based coverage predicate, and add a low-subtotal booking regression fixture.
+- [x] Validate the booking-policy release with TypeScript, lint, focused coverage, full-suite reporting, production builds, stable booking-entry verification, and an explicit record of the legacy-key integration limitation.
