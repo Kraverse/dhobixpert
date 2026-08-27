@@ -61,11 +61,19 @@ button, input, select, textarea { font: inherit; }
   .button-secondary:active { transform: scale(0.97); }
   .page-hero { background: radial-gradient(circle at 86% 12%, rgba(181, 229, 239, 0.72), transparent 26rem), linear-gradient(135deg, #f8fcfc 0%, #eff8fa 100%); padding-block: 10.5rem 5.5rem; position: relative; overflow: hidden; }
   .page-hero::after { border: 1px solid rgba(29, 103, 232, 0.13); border-radius: 999px; content: ""; height: 24rem; position: absolute; right: -9rem; top: -12rem; transform: rotate(-20deg); width: 24rem; }
+  .service-visual { isolation: isolate; overflow: hidden; position: relative; }
+  .service-visual__image { height: 100%; left: 0; object-fit: cover; position: absolute; top: 0; transform: scale(1.012) translate3d(0, 0, 0); transition: transform 620ms cubic-bezier(0.23, 1, 0.32, 1); width: 100%; }
+  .service-visual__wash { background: linear-gradient(126deg, rgba(246, 253, 253, 0.42) 0%, rgba(216, 242, 246, 0.08) 42%, rgba(16, 43, 70, 0.23) 100%); inset: 0; pointer-events: none; position: absolute; z-index: 1; }
 }
 
 @media (min-width: 640px) { .container { padding-inline: 1.75rem; } }
 @media (min-width: 1024px) { .container { max-width: 1280px; padding-inline: 2.25rem; } }
 
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .service-visual__image, .group:focus-within .service-visual__image { transform: scale(1.055) translate3d(0, -1.5%, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+  .service-visual__image { transform: scale(1.012) translate3d(0, 0, 0); }
 }

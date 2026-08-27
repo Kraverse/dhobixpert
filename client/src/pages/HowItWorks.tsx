@@ -4,6 +4,8 @@ import { Link } from "wouter";
 import { AnimatedInView } from "@/components/AnimatedInView";
 import { PageHeading } from "@/components/PageHeading";
 import { PageShell } from "@/components/PageShell";
+import { ServiceVisual } from "@/components/ServiceVisual";
+import { assetUrls } from "@/config/business";
 
 const journey = [
   { step: "01", title: "Discover", copy: "Explore services and select the care your wardrobe needs.", icon: SearchCheck },
@@ -14,10 +16,17 @@ const journey = [
   { step: "06", title: "Delivery", copy: "Fresh clothes return to your doorstep when expected.", icon: Truck },
 ];
 
+const journeyVisuals = {
+  "01": { image: assetUrls.laundry, alt: "Folded garments prepared for the laundry service" },
+  "03": { image: assetUrls.dryCleaning, alt: "Carefully prepared garments ready for pickup" },
+  "04": { image: assetUrls.premiumCare, alt: "Delicate fabrics prepared for specialized care" },
+  "05": { image: assetUrls.pressing, alt: "A pressed garment receiving its final care check" },
+} as const;
+
 export default function HowItWorks() {
   return (
     <PageShell>
-      <PageHeading eyebrow="The DhobiExpert method" title="A better rhythm for laundry day." description="From discovery through delivery, the future service is designed to replace laundry friction with a clear, simple routine." />
+      <PageHeading eyebrow="The DhobyExpert method" title="A better rhythm for laundry day." description="From discovery through delivery, the future service is designed to replace laundry friction with a clear, simple routine." />
       <section className="py-16 sm:py-24">
         <div className="container">
           <div className="relative mx-auto max-w-5xl">
@@ -25,14 +34,18 @@ export default function HowItWorks() {
             <div className="grid gap-5">
               {journey.map((item, index) => {
                 const Icon = item.icon;
+                const visual = journeyVisuals[item.step as keyof typeof journeyVisuals];
                 return (
                   <AnimatedInView key={item.step} delay={index * 0.05} className="relative md:grid md:grid-cols-[6.8rem_1fr] md:gap-8">
                     <div className="mb-3 flex items-center gap-3 md:mb-0 md:flex-col md:items-center">
                       <span className="relative z-10 grid h-16 w-16 place-items-center rounded-[1.2rem] border border-[#CDE3E7] bg-white font-display text-2xl tracking-[-0.06em] text-[#1D67E8] shadow-[0_8px_20px_rgba(30,79,103,0.06)]">{item.step}</span>
                       <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#7D97A7] md:hidden">Step</span>
                     </div>
-                    <div className={`rounded-[1.5rem_1.5rem_3.5rem_1.5rem] p-6 sm:p-8 ${index % 2 === 0 ? "bg-[#EAF5F8]" : "bg-[#F5F8F9]"}`}>
-                      <div className="flex items-start justify-between gap-6"><div><p className="eyebrow">Step {item.step}</p><h2 className="mt-3 font-display text-3xl tracking-[-0.055em] text-[#102B46] sm:text-4xl">{item.title}</h2><p className="mt-3 max-w-lg text-sm leading-6 text-[#52677C]">{item.copy}</p></div><Icon className="h-7 w-7 shrink-0 text-[#1D67E8]" /></div>
+                    <div className={`group overflow-hidden rounded-[1.5rem_1.5rem_3.5rem_1.5rem] ${index % 2 === 0 ? "bg-[#EAF5F8]" : "bg-[#F5F8F9]"}`}>
+                      <div className={visual ? "grid lg:grid-cols-[minmax(0,1fr)_13.5rem]" : ""}>
+                        <div className="p-6 sm:p-8"><div className="flex items-start justify-between gap-6"><div><p className="eyebrow">Step {item.step}</p><h2 className="mt-3 font-display text-3xl tracking-[-0.055em] text-[#102B46] sm:text-4xl">{item.title}</h2><p className="mt-3 max-w-lg text-sm leading-6 text-[#52677C]">{item.copy}</p></div><Icon className="h-7 w-7 shrink-0 text-[#1D67E8]" /></div></div>
+                        {visual && <ServiceVisual src={visual.image} alt={visual.alt} sizes="(min-width: 1024px) 216px, 100vw" tone={index === 2 ? "pearl" : index === 3 ? "ink" : index === 4 ? "sage" : "aqua"} className="h-40 min-h-full lg:h-auto" />}
+                      </div>
                     </div>
                   </AnimatedInView>
                 );

@@ -1,7 +1,7 @@
 import { MARKETING_ASSET_PATHS } from "../../../lib/marketing-assets";
 
 export const businessConfig = {
-  name: "DhobiExpert",
+  name: "DhobyExpert",
   tagline: "Fresh Clothes. Zero Hassle.",
   description:
     "Professional laundry, dry cleaning and iron press with convenient doorstep pickup and delivery.",
@@ -16,6 +16,7 @@ export const assetUrls = {
   laundry: MARKETING_ASSET_PATHS.laundry,
   dryCleaning: MARKETING_ASSET_PATHS.dryCleaning,
   pressing: MARKETING_ASSET_PATHS.pressing,
+  premiumCare: MARKETING_ASSET_PATHS.premiumCare,
 } as const;
 
 export const mainNavigation = [
@@ -53,7 +54,7 @@ export const services = [
     title: "Premium Care",
     description: "Specialized handling for fabrics that deserve added attention.",
     price: "Final amount confirmed at review",
-    image: assetUrls.hero,
+    image: assetUrls.premiumCare,
   },
 ] as const;
 
@@ -61,7 +62,7 @@ export const faqs = [
   {
     question: "How does doorstep pickup work?",
     answer:
-      "Choose a service and preferred pickup window in the booking demo. DhobiExpert will connect this flow to its production scheduling system before launch.",
+      "Choose a service and preferred pickup window in the booking demo. DhobyExpert will connect this flow to its production scheduling system before launch.",
   },
   {
     question: "How long does laundry take?",
@@ -81,6 +82,6 @@ export const faqs = [
   {
     question: "How will I track my order?",
     answer:
-      "The Track Order page demonstrates a clear status timeline. Live tracking will be connected when DhobiExpert’s operations system is ready.",
+      "The Track Order page demonstrates a clear status timeline. Live tracking will be connected when DhobyExpert’s operations system is ready.",
   },
 ] as const;

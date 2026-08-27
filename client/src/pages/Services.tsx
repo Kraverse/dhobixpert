@@ -5,6 +5,7 @@ import { AnimatedInView } from "@/components/AnimatedInView";
 import { PageHeading } from "@/components/PageHeading";
 import { PageShell } from "@/components/PageShell";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ServiceVisual } from "@/components/ServiceVisual";
 import { services } from "@/config/business";
 
 const serviceDetails = [
@@ -17,7 +18,7 @@ const serviceDetails = [
 export default function Services() {
   return (
     <PageShell>
-      <PageHeading eyebrow="DhobiExpert care library" title="A service for every fabric story." description="Laundry, dry cleaning, iron & press, and premium care in one considered care system." />
+      <PageHeading eyebrow="DhobyExpert care library" title="A service for every fabric story." description="Laundry, dry cleaning, iron & press, and premium care in one considered care system." />
       <section className="py-16 sm:py-24">
         <div className="container grid gap-6">
           {services.map((service, index) => {
@@ -25,12 +26,10 @@ export default function Services() {
             const Icon = detail.icon;
             return (
               <AnimatedInView key={service.key} delay={index * 0.05}>
-                <article className={`grid overflow-hidden rounded-[1.8rem_1.8rem_5rem_1.8rem] ${detail.tone} lg:grid-cols-[0.92fr_1.08fr]`}>
-                  <div className="relative min-h-[320px] overflow-hidden p-5 sm:p-7">
-                    <img src={service.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#102B46]/35 to-transparent" />
-                    <div className="relative grid h-11 w-11 place-items-center rounded-xl bg-white/88 text-[#315D6C] shadow-sm backdrop-blur-sm"><Icon className="h-5 w-5" /></div>
-                  </div>
+                <article className={`group grid overflow-hidden rounded-[1.8rem_1.8rem_5rem_1.8rem] ${detail.tone} lg:grid-cols-[0.92fr_1.08fr]`}>
+                  <ServiceVisual src={service.image} alt={`${service.title} service illustration`} sizes="(min-width: 1024px) 42vw, 100vw" priority={index === 0} tone={index === 1 ? "pearl" : index === 2 ? "ink" : index === 3 ? "sage" : "aqua"} className="min-h-[320px] p-5 sm:p-7">
+                    <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/88 text-[#315D6C] shadow-[0_7px_16px_rgba(30,79,103,0.08)] backdrop-blur-sm"><Icon className="h-5 w-5" /></div>
+                  </ServiceVisual>
                   <div className="p-7 sm:p-10 lg:p-12">
                     <p className="eyebrow">0{index + 1} / {detail.note}</p>
                     <h2 className="mt-4 font-display text-4xl tracking-[-0.06em] text-[#102B46] sm:text-5xl">{service.title}</h2>
