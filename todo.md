@@ -109,3 +109,7 @@
 - [x] Validate the Priority 1 UX release with TypeScript, linting, a production build, focused route and service-area tests, stable public route smoke checks, and desktop/mobile visual review.
 - [ ] Verify the authenticated booking return journey in an already authorized customer session without accessing or changing operational data.
 - [x] Restart the managed preview after the reported loading failure and confirm the approved home journey renders at desktop and mobile widths without altering the live release.
+- [x] Add the isolated desktop-only Fabric Orb scene host, scroll progress driver, and static fallback without touching product logic or protected routes.
+- [x] Integrate the Fabric Orb behind the existing hero visual with pointer-safe layering, mobile static fallback, reduced-motion disablement, and graceful WebGL/load failure handling.
+- [x] Add focused Phase 2 regression coverage and complete TypeScript, lint, production build, desktop/mobile, browser-level reduced-motion, controlled Canvas context-loss, and console/network checks.
+- [ ] Re-run the complete suite after local Supabase key synchronization; keep its environment-dependent integration failures separate from Phase 2 presentation validation.

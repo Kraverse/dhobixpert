@@ -1,18 +1,17 @@
-/** Aqueous Atelier: a static textile-machine composition with a lazy, replaceable Spline layer. */
+/** Aqueous Atelier: the approved hero image remains primary while an eligible desktop receives an optional Fabric Orb layer. */
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Sparkles } from "lucide-react";
+import { ScrollSceneHost } from "@/components/3d/ScrollSceneHost";
+import { FABRIC_SCENE } from "@/components/3d/scene-tokens";
 import { assetUrls } from "@/config/business";
-
-// Set this to the supplied .splinecode URL when the production scene is ready.
-const SPLINE_SCENE_URL: string | undefined = undefined;
 
 export function HeroVisual() {
   const reduceMotion = useReducedMotion();
   const [canUse3d, setCanUse3d] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    const media = window.matchMedia(FABRIC_SCENE.desktopQuery);
     const update = () => setCanUse3d(media.matches);
     update();
     media.addEventListener("change", update);
@@ -20,7 +19,7 @@ export function HeroVisual() {
   }, []);
 
   return (
-    <div className="relative mx-auto w-full max-w-[680px]" aria-label="DhobiExpert laundry care visual">
+    <div className="relative mx-auto w-full max-w-[680px]" aria-label="DhobyExpert laundry care visual">
       <motion.div
         aria-hidden="true"
         className="absolute left-[7%] top-[12%] h-44 w-44 rounded-full border border-[#1D67E8]/20 bg-[#BFE7F1]/35 blur-[1px]"
@@ -35,9 +34,9 @@ export function HeroVisual() {
       />
       <div className="relative overflow-hidden rounded-[2.2rem_2.2rem_7rem_2.2rem] border border-white/85 bg-[#D7EDF3] p-3 shadow-[0_40px_80px_rgba(19,61,91,0.16)] sm:p-5">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(255,255,255,0.9),transparent_34%),linear-gradient(150deg,rgba(255,255,255,0.18),transparent_55%)]" />
-        {/* The approved static fallback remains active until a production-compatible Spline scene URL is supplied. */}
-        {SPLINE_SCENE_URL && canUse3d ? <HeroImage /> : <HeroImage />}
-        <div className="absolute bottom-7 left-7 flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3.5 py-2 text-[11px] font-semibold tracking-[0.1em] text-[#102B46] backdrop-blur-sm sm:bottom-9 sm:left-9">
+        <HeroImage />
+        {canUse3d ? <ScrollSceneHost /> : null}
+        <div className="absolute bottom-7 left-7 z-20 flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3.5 py-2 text-[11px] font-semibold tracking-[0.1em] text-[#102B46] backdrop-blur-sm sm:bottom-9 sm:left-9">
           <Sparkles className="h-3.5 w-3.5 text-[#315D6C]" />
           CARE, IN MOTION
         </div>
@@ -50,7 +49,7 @@ function HeroImage() {
   return (
     <img
       src={assetUrls.hero}
-      alt="Futuristic DhobiExpert laundry care machine with freshly folded fabric"
+      alt="Futuristic DhobyExpert laundry care machine with freshly folded fabric"
       className="relative h-[430px] w-full rounded-[1.65rem_1.65rem_6.25rem_1.65rem] object-cover object-[70%_center] sm:h-[530px]"
     />
   );
