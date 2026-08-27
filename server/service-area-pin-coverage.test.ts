@@ -9,8 +9,8 @@ describe("service-area PIN coverage", () => {
   it("uses active approved postal codes rather than mutable city labels at every booking stage", () => {
     expect(schedulingRoute).not.toContain('.ilike("city", address.city)');
     expect(quoteServer).not.toContain('.ilike("city", address.city)');
-    expect(schedulingRoute).toContain("candidate.postal_codes.includes(address.postal_code)");
-    expect(quoteServer).toContain("candidate.postal_codes.includes(address.postal_code)");
+    expect(schedulingRoute).toContain("findActiveServiceArea({ postalCode: address.postal_code })");
+    expect(quoteServer).toContain("candidate.postal_codes.includes(input.postalCode)");
     expect(pinMigration).toContain("v_address.postal_code = any(postal_codes)");
     expect(pinMigration).not.toContain("city ilike v_address.city");
   });

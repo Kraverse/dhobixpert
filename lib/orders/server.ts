@@ -12,13 +12,20 @@ export async function requireOrderUser() {
   return { user, supabase };
 }
 
+export async function findActiveServiceArea(input: { postalCode: string }) {
+  const admin = createAdminClient();
+  let query = admin.from("service_areas").select("id, name, delivery_fee, minimum_order, postal_codes").eq("active", true);
+  const { data: areas, error } = await query;
+  if (error) throw new Error("We could not check current service availability.");
+  return areas?.find((candidate) => candidate.postal_codes.includes(input.postalCode)) || null;
+}
+
 export async function calculateOrderQuote(userId: string, input: Pick<BookingInput, "addressId" | "pickupSlotId" | "deliverySlotId" | "items">): Promise<OrderQuote> {
   const admin = createAdminClient();
   const { data: address, error: addressError } = await admin.from("addresses").select("id, city, state, postal_code").eq("id", input.addressId).eq("user_id", userId).maybeSingle();
   if (addressError || !address) throw new Error("Choose one of your saved pickup addresses.");
-  const { data: areas, error: areaError } = await admin.from("service_areas").select("id, name, delivery_fee, minimum_order, postal_codes").eq("active", true);
-  const area = areas?.find((candidate) => candidate.postal_codes.includes(address.postal_code));
-  if (areaError || !area) throw new Error("This saved address is outside the current service area.");
+  const area = await findActiveServiceArea({ postalCode: address.postal_code });
+  if (!area) throw new Error("This saved address is outside the current service area.");
   const { data: slots, error: slotError } = await admin.from("time_slots").select("id, kind, service_area_id, starts_at, ends_at, active, capacity, booked_count").in("id", [input.pickupSlotId, input.deliverySlotId]);
   const pickup = slots?.find((slot) => slot.id === input.pickupSlotId && slot.kind === "pickup");
   const delivery = slots?.find((slot) => slot.id === input.deliverySlotId && slot.kind === "delivery");
