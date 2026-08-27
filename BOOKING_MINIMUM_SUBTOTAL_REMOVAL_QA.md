@@ -2,7 +2,7 @@
 
 ## Scope
 
-The booking minimum-subtotal restriction has been removed. An otherwise valid booking can now proceed at any positive server-calculated subtotal. The change leaves server-authoritative item pricing, delivery-fee calculation, address ownership, active service-area validation, future slot/capacity checks, item validation, authentication, RLS, order snapshots, pending payment state, and status-history creation unchanged.
+The booking minimum-subtotal restriction has been removed. An otherwise valid booking can now proceed regardless of its server-calculated subtotal; no subtotal threshold remains. The change leaves server-authoritative item pricing, delivery-fee calculation, address ownership, active service-area validation, future slot/capacity checks, item validation, authentication, RLS, order snapshots, pending payment state, and status-history creation unchanged.
 
 | Layer | Change | Preserved behavior |
 |---|---|---|
