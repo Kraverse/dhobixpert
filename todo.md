@@ -81,3 +81,7 @@
 - [x] Implement an actual lightweight public serviceability check that uses the existing server-side service-area lookup and keeps approved-area wording replaceable.
 - [x] Re-run release checks after the serviceability UI is complete and keep the legacy-key integration-test environment issue separately documented.
 - [ ] Verify the authenticated booking return journey in an already authorized customer session without accessing or changing operational data.
+- [x] Diagnose and restore the managed preview when it fails to load after the approved Priority 1 UX release, without changing the live production release.
+- [x] Verify the restored managed preview at desktop and mobile widths and document the remaining session-only booking-return verification separately.
+- [x] Recheck the restored managed preview at a mobile viewport after the server restart and record the result alongside the existing session-only booking-return follow-up.
+- [x] Reconfirm the QA record explicitly captures the successful post-restart mobile preview and the still-pending authenticated booking-return session check.
