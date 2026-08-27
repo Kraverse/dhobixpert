@@ -112,5 +112,5 @@
 - [x] Preserve the Fabric Orb and verify that it remains desktop-only, pointer-safe, reduced-motion-safe, and independent of the new service visuals.
 - [x] Add focused Phase 3 presentation regression coverage and complete TypeScript, lint, full-suite, production-build, desktop/mobile, reduced-motion, console, and protected-flow non-regression checks.
 - [x] Record Phase 3 asset provenance, validation results, known environment limitations, and preserved product boundaries in dedicated QA documentation.
-- [ ] Reconcile only the approved Phase 3 presentation files with GitHub and verify the resulting Vercel production release.
+- [x] Reconcile only the approved Phase 3 presentation files with GitHub and verify the resulting Vercel production release.
 - [x] Verify the new service-asset keys retain the established ordinary no-credential local-development image fallback behavior, then re-evaluate the completed Phase 3 sourcing and card-upgrade checklist items.
