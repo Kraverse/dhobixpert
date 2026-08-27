@@ -31,3 +31,7 @@ The stable `/tracking` route also rendered normally after the final release. It 
 The final GitHub source passed `pnpm check`, `pnpm lint`, the optimized `pnpm build`, and focused Priority 1, service-area, order-validation, and route-access tests. The full suite reported **21 passing files, 1 skipped file, and 6 failing integration-test files**. All six failures are the previously documented local protected-runtime legacy-key mismatch; no new source-level or service-area regression remained after the shared lookup refactor.
 
 The stable login route at `/auth/login?next=/book` was verified without submitting credentials. A full authenticated return to booking remains pending because the available automated browser context has no signed-in customer session. This does not alter the existing secure `next=/book` behavior; it remains covered by focused source-level and route smoke tests.
+
+## Managed preview recovery
+
+After the preview-loading report, the managed development server was restarted to clear its stale preview state. Direct desktop and 375px mobile preview checks then rendered the full approved home experience, including the pickup-availability card and responsive navigation, without a loading fallback. This recovery did not alter the live Vercel application. The authenticated `/book` return verification remains the only session-dependent follow-up.

@@ -108,3 +108,4 @@
 - [x] Add a lightweight public pickup-availability check that reuses the server-side postal-code service-area rule and keeps area wording replaceable.
 - [x] Validate the Priority 1 UX release with TypeScript, linting, a production build, focused route and service-area tests, stable public route smoke checks, and desktop/mobile visual review.
 - [ ] Verify the authenticated booking return journey in an already authorized customer session without accessing or changing operational data.
+- [x] Restart the managed preview after the reported loading failure and confirm the approved home journey renders at desktop and mobile widths without altering the live release.
