@@ -103,3 +103,8 @@
 - [x] Add rendered navigation component tests for logged-out, customer, administrator, and delivery controls.
 - [x] Add mobile-menu interaction coverage for customer/admin/delivery entries and the secure sign-out form.
 - [x] Exercise administrator and delivery mobile-menu entries in rendered interaction tests and confirm customer-only options remain absent.
+- [x] Add the approved signed-out booking explainer while preserving the secure sign-in gate and `/book` return path.
+- [x] Remove duplicated service-card pricing copy and retain neutral `Final amount confirmed at review` guidance without modifying server-authoritative pricing.
+- [x] Add a lightweight public pickup-availability check that reuses the server-side postal-code service-area rule and keeps area wording replaceable.
+- [x] Validate the Priority 1 UX release with TypeScript, linting, a production build, focused route and service-area tests, stable public route smoke checks, and desktop/mobile visual review.
+- [ ] Verify the authenticated booking return journey in an already authorized customer session without accessing or changing operational data.
