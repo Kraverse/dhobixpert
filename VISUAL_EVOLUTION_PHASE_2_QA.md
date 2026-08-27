@@ -24,6 +24,10 @@ The static hero image remains the complete fallback when the viewport is below 1
 
 The complete `pnpm test` suite was re-run after the final Canvas-fallback work. It produced **9 passing files, 1 skipped file, and 7 failing integration-test files** (23 passing tests, 1 skipped test, and 7 failures). Each remaining failure is the documented local protected-runtime mismatch where disabled legacy Supabase keys prevent live Auth setup. The Phase 2 scene does not use Supabase and did not create any additional integration failure. The local key-synchronization follow-up remains separate and is not changed by this work.
 
+## Production release
+
+The validated presentation code was committed to `Kraverse/dhobyexpert` `main` as [`9ce8e67`](https://github.com/Kraverse/dhobyexpert/commit/9ce8e675a4de5c081d4149a7e3e4116b2ed0e120) (`Add Fabric Orb hero presentation layer`). Vercel deployment `dpl_HD9A4FtfaoeaHUy8sR4tgmx85qV8` reached **Ready** for that commit. A Chromium check of the stable alias, `https://dhobyexpert.vercel.app`, confirmed the hydrated public homepage, visible Fabric Orb canvas, static hero image, Login link, Book a pickup action, and Admin Login footer handoff. No protected data was accessed.
+
 ## Preserved boundaries
 
 No database table, RLS policy, Supabase Auth flow, server pricing rule, order status, payment state, booking flow, tracking logic, API contract, permission rule, route, secret, or deployment configuration was changed. No paid service or external 3D asset was introduced.
