@@ -105,3 +105,12 @@
 - [x] Add explicit Canvas/WebGL context-loss detection and verify that it restores the static hero fallback without blocking the page.
 - [x] Perform a browser-level reduced-motion verification that confirms the Fabric Orb is not mounted and the static hero remains usable.
 - [ ] Re-run the complete suite after local Supabase key synchronization; keep its environment-dependent integration failures separate from Phase 2 presentation validation.
+- [x] Audit the current deployed service cards, Services story, and How It Works visuals against the approved Aqueous Atelier direction without changing content or product flows.
+- [x] Source four consistent, commercially usable, high-quality laundry and garment-care replacement visuals with documented replaceability and optimized delivery.
+- [x] Upgrade the Laundry, Dry Cleaning, Iron & Press, and Premium Care cards with the approved visual assets, accessible lazy loading, and reduced-motion-safe depth interaction.
+- [x] Extend visual storytelling in the existing Services and How It Works sections without changing their information architecture, copy, routes, or interactions.
+- [x] Preserve the Fabric Orb and verify that it remains desktop-only, pointer-safe, reduced-motion-safe, and independent of the new service visuals.
+- [x] Add focused Phase 3 presentation regression coverage and complete TypeScript, lint, full-suite, production-build, desktop/mobile, reduced-motion, console, and protected-flow non-regression checks.
+- [x] Record Phase 3 asset provenance, validation results, known environment limitations, and preserved product boundaries in dedicated QA documentation.
+- [ ] Reconcile only the approved Phase 3 presentation files with GitHub and verify the resulting Vercel production release.
+- [x] Verify the new service-asset keys retain the established ordinary no-credential local-development image fallback behavior, then re-evaluate the completed Phase 3 sourcing and card-upgrade checklist items.

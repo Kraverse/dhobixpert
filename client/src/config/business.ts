@@ -16,6 +16,7 @@ export const assetUrls = {
   laundry: MARKETING_ASSET_PATHS.laundry,
   dryCleaning: MARKETING_ASSET_PATHS.dryCleaning,
   pressing: MARKETING_ASSET_PATHS.pressing,
+  premiumCare: MARKETING_ASSET_PATHS.premiumCare,
 } as const;
 
 export const mainNavigation = [
@@ -53,7 +54,7 @@ export const services = [
     title: "Premium Care",
     description: "Specialized handling for fabrics that deserve added attention.",
     price: "Final amount confirmed at review",
-    image: assetUrls.hero,
+    image: assetUrls.premiumCare,
   },
 ] as const;
 

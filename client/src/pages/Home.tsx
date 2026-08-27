@@ -24,6 +24,7 @@ import { AnimatedInView } from "@/components/AnimatedInView";
 import { HeroVisual } from "@/components/HeroVisual";
 import { PageShell } from "@/components/PageShell";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ServiceVisual } from "@/components/ServiceVisual";
 import { assetUrls, businessConfig, faqs, services } from "@/config/business";
 
 const benefits = [
@@ -212,12 +213,11 @@ function ServicesPreview() {
             return (
               <AnimatedInView key={service.key} delay={index * 0.07}>
                 <article className="group h-full overflow-hidden rounded-[1.45rem_1.45rem_3.6rem_1.45rem] border border-[#D9E9EC] bg-white p-3 shadow-[0_12px_30px_rgba(30,79,103,0.045)] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(30,79,103,0.12)]">
-                  <div className="relative h-56 overflow-hidden rounded-[1rem_1rem_2.5rem_1rem] bg-[#EAF5F8]">
-                    <img src={service.image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                    <div className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/85 text-[#315D6C] backdrop-blur-sm">
+                  <ServiceVisual src={service.image} alt={`${service.title} garment care`} sizes="(min-width: 1280px) 280px, (min-width: 640px) 45vw, 100vw" tone={index === 1 ? "pearl" : index === 2 ? "ink" : index === 3 ? "sage" : "aqua"} className="h-56 rounded-[1rem_1rem_2.5rem_1rem]">
+                    <div className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/85 text-[#315D6C] shadow-[0_7px_16px_rgba(30,79,103,0.08)] backdrop-blur-sm">
                       <Icon className="h-4 w-4" />
                     </div>
-                  </div>
+                  </ServiceVisual>
                   <div className="px-2 pb-2 pt-5">
                     <h3 className="font-display text-2xl tracking-[-0.05em] text-[#102B46]">{service.title}</h3>
                     <p className="mt-2 min-h-14 text-sm leading-5 text-[#60768A]">{service.description}</p>
