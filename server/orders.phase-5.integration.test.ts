@@ -25,7 +25,7 @@ async function cleanup(admin: SupabaseClient) {
 afterEach(async () => { const { url, serviceRoleKey } = config(); await cleanup(createClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } })); });
 
 describe("Phase 5 secure booking and order lifecycle", () => {
-  it("creates server-priced orders with snapshots, rejects invalid data, isolates customers, and records valid status transitions", async () => {
+  it("creates a below-configured-minimum server-priced order with snapshots, rejects invalid data, isolates customers, and records valid status transitions", async () => {
     const { url, anonKey, serviceRoleKey } = config();
     const admin = createClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } });
     const suffix = `${Date.now()}${Math.random().toString(16).slice(2, 7)}`;
@@ -39,13 +39,13 @@ describe("Phase 5 secure booking and order lifecycle", () => {
     const operator = await createUser("phase5-operator");
     expect((await admin.from("profiles").update({ role: "admin" }).eq("id", operator.id)).error).toBeNull();
 
-    const { data: area, error: areaError } = await admin.from("service_areas").insert({ name: `TEST AREA ${suffix}`, city: "Booking Test", state: "Test State", postal_codes: ["424242"], active: true, delivery_fee: 18.5, minimum_order: 50 }).select().single();
+    const { data: area, error: areaError } = await admin.from("service_areas").insert({ name: `TEST AREA ${suffix}`, city: "Booking Test", state: "Test State", postal_codes: ["424242"], active: true, delivery_fee: 18.5, minimum_order: 999 }).select().single();
     expect(areaError).toBeNull(); fixture.areaIds.push(area!.id);
     const { data: category, error: categoryError } = await admin.from("service_categories").insert({ name: `TEST CATEGORY ${suffix}`, slug: `test-category-${suffix}`, is_active: true, sort_order: 1 }).select().single();
     expect(categoryError).toBeNull(); fixture.categoryIds.push(category!.id);
     const { data: service, error: serviceError } = await admin.from("services").insert({ category_id: category!.id, name: "Test Pressing", slug: `test-pressing-${suffix}`, pricing_type: "per_piece", is_active: true }).select().single();
     expect(serviceError).toBeNull(); fixture.serviceIds.push(service!.id);
-    expect((await admin.from("service_prices").insert({ service_id: service!.id, price: 75.25, unit: "piece", is_active: true })).error).toBeNull();
+    expect((await admin.from("service_prices").insert({ service_id: service!.id, price: 1.25, unit: "piece", is_active: true })).error).toBeNull();
     const future = (days: number, hour: number) => { const date = new Date(); date.setUTCDate(date.getUTCDate() + days); date.setUTCHours(hour, 0, 0, 0); return date.toISOString(); };
     const slotsPayload = [
       { service_area_id: area!.id, kind: "pickup", starts_at: future(2, 9), ends_at: future(2, 11), capacity: 2, active: true },
@@ -60,20 +60,20 @@ describe("Phase 5 secure booking and order lifecycle", () => {
     const { data: outsideAddress, error: outsideAddressError } = await admin.from("addresses").insert({ user_id: customer.id, label: "Outside", full_name: "Booking Test", phone: "+919999999999", address_line: "No Service Road", city: "Booking Test", state: "Test State", postal_code: "999999", is_default: false }).select().single();
     expect(outsideAddressError).toBeNull();
 
-    const { data: createdRows, error: createError } = await admin.rpc("create_order_from_quote", { p_user_id: customer.id, p_address_id: address!.id, p_pickup_slot_id: pickupSlot.id, p_delivery_slot_id: deliverySlot.id, p_items: [{ service_id: service!.id, quantity: 2 }], p_special_instructions: "Press with care" });
+    const { data: createdRows, error: createError } = await admin.rpc("create_order_from_quote", { p_user_id: customer.id, p_address_id: address!.id, p_pickup_slot_id: pickupSlot.id, p_delivery_slot_id: deliverySlot.id, p_items: [{ service_id: service!.id, quantity: 1 }], p_special_instructions: "Press with care" });
     expect(createError).toBeNull();
     const created = createdRows![0]; fixture.orderIds.push(created.order_id);
-    expect(Number(created.subtotal)).toBe(150.5);
+    expect(Number(created.subtotal)).toBe(1.25);
     expect(Number(created.delivery_fee)).toBe(18.5);
-    expect(Number(created.total_amount)).toBe(169);
+    expect(Number(created.total_amount)).toBe(19.75);
     expect(created.status).toBe("pending");
 
     const { data: storedOrder } = await admin.from("orders").select("subtotal, delivery_fee, total_amount, pickup_address_snapshot").eq("id", created.order_id).single();
-    expect(Number(storedOrder!.subtotal)).toBe(150.5);
+    expect(Number(storedOrder!.subtotal)).toBe(1.25);
     expect(storedOrder!.pickup_address_snapshot).toMatchObject({ address_line: "42 Test Street", postal_code: "424242" });
     const { data: storedItems } = await admin.from("order_items").select("service_name_snapshot, quantity, unit_price_snapshot, line_total").eq("order_id", created.order_id);
     expect(storedItems).toHaveLength(1);
-    expect(storedItems![0]).toMatchObject({ service_name_snapshot: "Test Pressing", quantity: 2, unit_price_snapshot: 75.25, line_total: 150.5 });
+    expect(storedItems![0]).toMatchObject({ service_name_snapshot: "Test Pressing", quantity: 1, unit_price_snapshot: 1.25, line_total: 1.25 });
     const { data: initialHistory } = await admin.from("order_status_history").select("previous_status, next_status, note").eq("order_id", created.order_id);
     expect(initialHistory).toHaveLength(1);
     expect(initialHistory![0]).toMatchObject({ previous_status: null, next_status: "pending" });

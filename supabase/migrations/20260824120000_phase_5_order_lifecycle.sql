@@ -193,7 +193,6 @@ begin
     v_line_total := round(v_quantity * v_price.price, 2);
     v_subtotal := v_subtotal + v_line_total;
   end loop;
-  if v_subtotal < v_area.minimum_order then raise exception 'Order does not meet the service-area minimum'; end if;
   v_reference := private.new_order_reference();
   insert into public.orders (order_reference, user_id, address_id, service_area_id, pickup_slot_id, delivery_slot_id, pickup_address_snapshot, special_instructions, subtotal, delivery_fee, total_amount)
   values (v_reference, p_user_id, v_address.id, v_area.id, v_pickup.id, v_delivery.id, jsonb_build_object('label',v_address.label,'full_name',v_address.full_name,'phone',v_address.phone,'address_line',v_address.address_line,'apartment',v_address.apartment,'landmark',v_address.landmark,'city',v_address.city,'state',v_address.state,'postal_code',v_address.postal_code), nullif(trim(coalesce(p_special_instructions,'')), ''), v_subtotal, v_area.delivery_fee, v_subtotal + v_area.delivery_fee)

@@ -122,3 +122,7 @@
 - [x] Add focused Phase 4 presentation regression coverage and run TypeScript, lint, full suite, production build, desktop/mobile, reduced-motion, console, visual-regression, and protected-flow checks.
 - [x] Record the final Phase 4 visual contract, validation evidence, known local legacy-key limitations, and preserved product/security boundaries in dedicated QA documentation.
 - [x] Reconcile only the approved Phase 4 presentation files with GitHub and verify the resulting Vercel production release.
+- [x] Audit every server-side and frontend minimum-subtotal rule, message, and test expectation in the booking flow without changing unrelated pricing, scheduling, service-area, or security behavior.
+- [x] Remove the booking minimum-subtotal restriction from server validation and frontend messaging so a valid booking can proceed at any positive subtotal.
+- [x] Add or update targeted regression coverage proving the removed restriction while retaining server-authoritative pricing, authentication, service-area, scheduling, RLS, and order-state safeguards.
+- [x] Run TypeScript, lint, focused tests, the full suite, and a production build; document the existing local legacy-key integration failures separately.

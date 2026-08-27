@@ -1,0 +1,27 @@
+# Booking Minimum-Subtotal Removal — QA Record
+
+## Scope
+
+The booking minimum-subtotal restriction has been removed. An otherwise valid booking can now proceed at any positive server-calculated subtotal. The change leaves server-authoritative item pricing, delivery-fee calculation, address ownership, active service-area validation, future slot/capacity checks, item validation, authentication, RLS, order snapshots, pending payment state, and status-history creation unchanged.
+
+| Layer | Change | Preserved behavior |
+|---|---|---|
+| Server quote calculation | Removed the `minimum_order` fetch and subtotal comparison from `calculateOrderQuote`. | Prices, quantities, services, address ownership, serviceability, future slots, and delivery fee remain server-validated. |
+| Database order function | Replaced `create_order_from_quote` without its `v_subtotal < v_area.minimum_order` rejection. | The service-role gate, item-count and quantity limits, address/service-area checks, slot locking/capacity checks, current-price lookup, immutable snapshots, slot counts, payment separation, and initial status record remain. |
+| Fresh environments | Removed the historical subtotal guard from the Phase 5 lifecycle migration. | New environments provision the same current policy without requiring a later corrective migration. |
+| Existing production database | Applied Supabase migration `remove_booking_minimum_subtotal`. | Existing orders, service-area rows, and optional `minimum_order` values were not modified. |
+| Frontend messaging | No static minimum-subtotal message existed; the former server error can no longer be returned by the active booking function. | Booking review, final server-authoritative total, service-area, scheduling, authentication, and payment-pending messaging remain unchanged. |
+
+## Validation
+
+| Check | Result | Evidence |
+|---|---|---|
+| Focused removal coverage | Passed | `server/booking-minimum-subtotal-removal.test.ts`: **3/3 tests passed**. It verifies no quote-path check, no fresh/existing SQL guard, and preserved server-only/booking-input protection. |
+| Targeted live integration coverage | Updated | The Phase 5 lifecycle fixture now creates a ₹1.25 subtotal against a retained ₹999 service-area configuration and expects successful order creation. It will execute when the local protected runtime uses active Supabase keys. |
+| Live database migration | Passed | Supabase applied `remove_booking_minimum_subtotal` successfully. A read-only function inspection returned `removed_guard_position: 0` while retaining the server authorization and service-area guard text. |
+| TypeScript | Passed | `pnpm check` completed successfully. |
+| Lint | Passed with maintenance notice | `pnpm lint` completed successfully; only the existing `baseline-browser-mapping` data-age notice was emitted. |
+| Complete suite | Environment-blocked, no new policy failure | `pnpm test`: **12 passing files, 1 skipped file, 7 failed integration files**; **34 passed tests, 1 skipped test, 7 failed tests**. The same seven failures begin with disabled legacy Supabase keys before their booking assertions run. |
+| Production build | Passed | `NODE_OPTIONS=--max-old-space-size=768 pnpm build` compiled, type-checked, and generated all 25 local routes. |
+
+The existing local protected-runtime key synchronization remains the sole blocker for executing the updated end-to-end booking fixture locally. No key, RLS policy, security control, or authorization behavior was changed to make that suite appear to pass.
