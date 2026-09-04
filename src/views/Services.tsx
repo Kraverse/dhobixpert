@@ -37,7 +37,7 @@ export default function Services() {
                     <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                       {detail.details.map((item) => <li key={item} className="flex items-center gap-2 text-xs font-bold text-[#38536C]"><span className="grid h-5 w-5 place-items-center rounded-full bg-white text-[#315D6C]"><Check className="h-3 w-3" strokeWidth={3} /></span>{item}</li>)}
                     </ul>
-                    <div className="mt-8 flex flex-wrap items-center gap-4"><span className="text-sm font-extrabold text-[#315D6C]">{service.price}</span><Link href="/book" className="button-secondary">Book this service <ArrowRight className="h-4 w-4" /></Link></div>
+                    <div className="mt-8 flex flex-wrap items-center gap-4"><span className="text-sm font-extrabold text-[#315D6C]">{service.price}</span><Link href="/book" className="button-secondary">Book Now <ArrowRight className="h-4 w-4" /></Link></div>
                   </div>
                 </article>
               </AnimatedInView>
