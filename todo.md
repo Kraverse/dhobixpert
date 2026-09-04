@@ -126,3 +126,7 @@
 - [x] Remove the booking minimum-subtotal restriction from server validation and frontend messaging so a valid booking can proceed without any subtotal threshold.
 - [x] Add or update targeted regression coverage proving the removed restriction while retaining server-authoritative pricing, authentication, service-area, scheduling, RLS, and order-state safeguards.
 - [x] Run TypeScript, lint, focused tests, the full suite, and a production build; document the existing local legacy-key integration failures separately.
+
+- [x] Rename only customer-facing DhobyExpert brand references to DhobiXpert while preserving internal identifiers, storage paths, routes, logic, and security.
+- [x] Verify the brand rename with repository search, TypeScript, lint, tests, production build, and unchanged-functionality smoke checks.
+- [x] Commit the scoped brand rename with an owner-identity Git commit and save the managed project checkpoint.

@@ -17,7 +17,7 @@ export default function GlobalRouteError({
   return (
     <main className="min-h-screen bg-[#FAFCFC] px-6 py-12 text-[#102F4A] sm:py-20">
       <section className="mx-auto max-w-2xl rounded-[2rem] border border-[#D9E9ED] bg-white px-7 py-10 shadow-[0_18px_52px_rgba(16,47,74,0.08)] sm:px-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#417A91]">DhobyExpert</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#417A91]">DhobiXpert</p>
         <h1 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">A thoughtful pause.</h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-[#537083]">
           We could not complete that view just now. Your account, order, and payment status have not been changed.

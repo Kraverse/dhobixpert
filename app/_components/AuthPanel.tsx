@@ -84,7 +84,7 @@ export function AuthPanel({ mode }: { mode: AuthMode }) {
       <section className="relative hidden overflow-hidden rounded-[2.5rem] bg-[#102C45] p-12 text-white lg:flex lg:min-h-[calc(100vh-5rem)] lg:flex-col lg:justify-between">
         <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full border border-white/20" />
         <div className="absolute bottom-20 left-0 h-64 w-64 rounded-full bg-[#7DD3E8]/20 blur-3xl" />
-        <Link href="/" className="relative z-10 font-serif text-2xl tracking-[-0.06em]">DhobyExpert</Link>
+        <Link href="/" className="relative z-10 font-serif text-2xl tracking-[-0.06em]">DhobiXpert</Link>
         <div className="relative z-10 max-w-md">
           <p className="mb-5 text-xs font-bold tracking-[0.2em] text-[#9CE5F1]">DOORSTEP TEXTILE CARE</p>
           <h1 className="font-serif text-6xl leading-[0.95] tracking-[-0.055em]">Fresh clothes.<br /><em className="text-[#9CE5F1]">Zero hassle.</em></h1>
@@ -95,7 +95,7 @@ export function AuthPanel({ mode }: { mode: AuthMode }) {
 
       <section className="mx-auto flex w-full max-w-lg items-center py-8 lg:py-0">
         <div className="w-full rounded-[2rem] border border-[#D7E7E9] bg-white p-7 shadow-[0_24px_70px_rgba(16,44,69,0.09)] sm:p-10">
-          <Link href="/" className="mb-12 inline-flex items-center gap-2 text-sm font-semibold text-[#31596F] transition hover:text-[#1667D9] lg:hidden"><ArrowLeft className="h-4 w-4" /> Back to DhobyExpert</Link>
+          <Link href="/" className="mb-12 inline-flex items-center gap-2 text-sm font-semibold text-[#31596F] transition hover:text-[#1667D9] lg:hidden"><ArrowLeft className="h-4 w-4" /> Back to DhobiXpert</Link>
           <p className="text-[11px] font-extrabold tracking-[0.19em] text-[#537685]">{content.eyebrow}</p>
           <h2 className="mt-3 font-serif text-5xl tracking-[-0.055em] text-[#102C45]">{content.title}</h2>
           <p className="mt-4 max-w-md text-base leading-7 text-[#5C7180]">{content.description}</p>
