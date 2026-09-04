@@ -64,7 +64,7 @@ describe("Visual Evolution Phase 4 presentation boundaries", () => {
     expect(hero).toContain('ScrollSceneHost');
     expect(scene).toContain('frameloop="demand"');
     expect(scene).toContain('webglcontextlost');
-    expect(assets).toContain('dhobyexpert-phase3-laundry-editorial_7bb63d9c.webp');
+    expect(assets).toContain('foldingdhobixpert_a732839c.png');
     expect(home).toContain('<ServiceVisual');
     expect([home, read("client/src/pages/HowItWorks.tsx")].join("\n")).not.toMatch(/Canvas|three\/fiber|<canvas/i);
   });

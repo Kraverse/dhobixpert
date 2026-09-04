@@ -130,3 +130,8 @@
 - [x] Rename only customer-facing DhobyExpert brand references to DhobiXpert while preserving internal identifiers, storage paths, routes, logic, and security.
 - [x] Verify the brand rename with repository search, TypeScript, lint, tests, production build, and unchanged-functionality smoke checks.
 - [x] Commit the scoped brand rename with an owner-identity Git commit and save the managed project checkpoint.
+
+- [x] Replace only the existing Iron & Press service-card image with the user-provided `ironpressdb.png`, preserving the current image registry, container behavior, layout, and functionality.
+- [x] Verify the four service-image mappings and responsive rendering, then run the relevant checks before committing the asset-only update.
+
+- [x] Replace only the existing Dry Cleaning and Premium Care service-card images with the user-provided `drycleaningdh.png` and `premiumcare.png`, preserving the current image registry, container behavior, layout, and functionality.
