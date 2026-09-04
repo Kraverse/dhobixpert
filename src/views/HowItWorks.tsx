@@ -27,7 +27,7 @@ const journeyVisuals = {
 export default function HowItWorks() {
   return (
     <PageShell>
-      <PageHeading eyebrow="The DhobyExpert method" title="A better rhythm for laundry day." description="From discovery through delivery, the future service is designed to replace laundry friction with a clear, simple routine." />
+      <PageHeading eyebrow="The DhobiXpert method" title="A better rhythm for laundry day." description="From discovery through delivery, the future service is designed to replace laundry friction with a clear, simple routine." />
       <section className="journey-page py-16 sm:py-24">
         <div className="container">
           <div className="journey-timeline relative mx-auto max-w-5xl">
