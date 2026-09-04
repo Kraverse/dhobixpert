@@ -40,6 +40,8 @@ describe("Visual Evolution Phase 3 presentation boundaries", () => {
     expect(home).toContain("<ServiceVisual");
     expect(services).toContain("<ServiceVisual");
     expect(services).toContain('href="/book"');
+    expect(services).toContain("Book Now");
+    expect(services).not.toContain("Book this service");
     expect(howItWorks).toContain("const journeyVisuals");
     expect(howItWorks).toContain("<ServiceVisual");
     expect(howItWorks).toContain('href="/book"');

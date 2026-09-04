@@ -135,3 +135,7 @@
 - [x] Verify the four service-image mappings and responsive rendering, then run the relevant checks before committing the asset-only update.
 
 - [x] Replace only the existing Dry Cleaning and Premium Care service-card images with the user-provided `drycleaningdh.png` and `premiumcare.png`, preserving the current image registry, container behavior, layout, and functionality.
+
+- [x] Add a subtle reduced-motion-safe hover zoom to the existing service-card images without changing their containers or layout.
+- [x] Add a Book Now CTA to each existing service card using the current booking route and preserve the existing auth/booking handoff.
+- [x] Run TypeScript, lint, relevant tests, production build, and desktop/mobile visual verification for the scoped service-card update.
