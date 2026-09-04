@@ -7,15 +7,14 @@ export default defineConfig({
   root: templateRoot,
   resolve: {
     alias: {
-      "@": path.resolve(templateRoot, "client", "src"),
+      "@": path.resolve(templateRoot, "src"),
       "@shared": path.resolve(templateRoot, "shared"),
-      "@assets": path.resolve(templateRoot, "attached_assets"),
-      "server-only": path.resolve(templateRoot, "server", "test-server-only.ts"),
+      "server-only": path.resolve(templateRoot, "tests", "test-server-only.ts"),
     },
   },
   test: {
     environment: "node",
-    include: ["server/**/*.test.ts", "server/**/*.test.tsx", "server/**/*.spec.ts"],
+    include: ["tests/**/*.test.ts", "tests/**/*.test.tsx", "tests/**/*.spec.ts"],
     fileParallelism: false,
   },
 });

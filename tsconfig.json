@@ -1,12 +1,9 @@
 {
   "include": [
     "next-env.d.ts",
-    "app/**/*.ts",
-    "app/**/*.tsx",
-    "client/src/**/*",
-    "lib/**/*.ts",
+    "src/**/*",
     "shared/**/*",
-    "server/**/*",
+    "tests/**/*",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
@@ -43,7 +40,7 @@
     ],
     "paths": {
       "@/*": [
-        "./client/src/*"
+        "./src/*"
       ],
       "@shared/*": [
         "./shared/*"
