@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Check, Droplets, Feather, MessageSquareHeart, Shirt, Sparkles, Star, WandSparkles } from "lucide-react";
+import { ArrowRight, Check, Droplets, Feather, MessageSquareHeart, Share2, Shirt, Sparkles, Star, WandSparkles } from "lucide-react";
 import { Link } from "wouter";
 import { AnimatedInView } from "@/components/AnimatedInView";
 import { PageHeading } from "@/components/PageHeading";
@@ -20,8 +20,52 @@ type Review = { id: string; rating: number; title: string; body: string; created
 
 export default function Services() {
   const [selectedService, setSelectedService] = useState<(typeof services)[number] | null>(null);
+  const [detailLoading, setDetailLoading] = useState(false);
+  const [shareStatus, setShareStatus] = useState("");
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewsLoading, setReviewsLoading] = useState(true);
+
+  useEffect(() => {
+    if (!selectedService) {
+      setDetailLoading(false);
+      return;
+    }
+    setDetailLoading(true);
+    setShareStatus("");
+    const timer = window.setTimeout(() => setDetailLoading(false), 180);
+    return () => window.clearTimeout(timer);
+  }, [selectedService]);
+
+  const handleShare = async () => {
+    if (!selectedService) return;
+    const url = `${window.location.origin}/services#${selectedService.key}`;
+    const shareData = { title: `${selectedService.title} | DhobiXpert`, text: selectedService.description, url };
+    const navigatorWithShare = navigator as Navigator & { share?: (data: typeof shareData) => Promise<void> };
+    try {
+      if (navigatorWithShare.share) {
+        await navigatorWithShare.share(shareData);
+        setShareStatus("Shared");
+        return;
+      }
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const input = document.createElement("textarea");
+        input.value = url;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      }
+      setShareStatus("Link copied");
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setShareStatus("Unable to share");
+    }
+  };
 
   useEffect(() => {
     fetch("/api/reviews")
@@ -95,15 +139,25 @@ export default function Services() {
 
       <Dialog open={selectedService !== null} onOpenChange={(open) => { if (!open) setSelectedService(null); }}>
         <DialogContent className="border-[#D9E9EC] bg-[#F8FCFC] text-[#102B46] sm:max-w-xl">
-          {selectedService && <>
+          {selectedService && detailLoading ? (
+            <div className="space-y-5" role="status" aria-label="Loading service details">
+              <div className="space-y-3"><div className="h-3 w-24 animate-pulse rounded-full bg-[#D9E9EC]" /><div className="h-10 w-3/4 animate-pulse rounded-xl bg-[#EAF5F8]" /><div className="h-5 w-full animate-pulse rounded-lg bg-[#EAF5F8]" /><div className="h-5 w-5/6 animate-pulse rounded-lg bg-[#EAF5F8]" /></div>
+              <div className="h-20 animate-pulse rounded-2xl bg-white" />
+              <span className="sr-only">Loading service details…</span>
+            </div>
+          ) : selectedService ? <>
             <DialogHeader>
               <p className="eyebrow text-left">Service details</p>
               <DialogTitle className="font-display text-4xl tracking-[-0.06em] text-[#102B46]">{selectedService.title}</DialogTitle>
               <DialogDescription className="text-left text-base leading-7 text-[#52677C]">{serviceDetails[services.indexOf(selectedService)].detail}</DialogDescription>
             </DialogHeader>
             <div className="rounded-2xl bg-white p-5"><p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#315D6C]">Pricing guidance</p><p className="mt-2 text-sm leading-6 text-[#52677C]">{selectedService.price}. Your final amount is confirmed at review.</p></div>
-            <DialogFooter><Link href="/book" className="button-primary" onClick={() => setSelectedService(null)}>Book Now <ArrowRight className="h-4 w-4" /></Link></DialogFooter>
-          </>}
+            <DialogFooter>
+              <button type="button" className="button-secondary" onClick={handleShare} aria-label={`Share ${selectedService.title}`}><Share2 className="h-4 w-4" />{shareStatus || "Share"}</button>
+              <Link href="/book" className="button-primary" onClick={() => setSelectedService(null)}>Book Now <ArrowRight className="h-4 w-4" /></Link>
+            </DialogFooter>
+            {shareStatus && <p className="text-right text-xs font-bold text-[#4F7882]" role="status" aria-live="polite">{shareStatus}</p>}
+          </> : null}
         </DialogContent>
       </Dialog>
 
