@@ -18,7 +18,7 @@
     "db:status": "supabase migration list --linked",
     "db:push": "supabase db push --linked",
     "db:diff": "supabase db diff --linked",
-    "db:types": "supabase gen types typescript --linked --schema public > src/lib/supabase/database.types.ts"
+    "db:types": "supabase gen types typescript --linked --schema public > src/lib/supabase/database.types.ts.tmp && mv src/lib/supabase/database.types.ts.tmp src/lib/supabase/database.types.ts || (rm -f src/lib/supabase/database.types.ts.tmp && exit 1)"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.693.0",

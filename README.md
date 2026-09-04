@@ -68,7 +68,8 @@ mandatory for every table exposed through the anon key.
 ## Vercel
 
 The project is a standard Next.js deployment: `pnpm install --frozen-lockfile` then `pnpm build`,
-with functions pinned to `bom1` (Mumbai) to sit next to the `ap-south-1` Supabase project.
+declared in `vercel.json`. Set the function region to `bom1` (Mumbai) in Vercel → Settings → Functions
+so it sits next to the `ap-south-1` Supabase project.
 
 1. Import `Kraverse/dhobyexpert` into the client-owned Vercel project; `main` is the production branch.
 2. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and
