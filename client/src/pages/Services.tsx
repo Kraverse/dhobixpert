@@ -1,21 +1,36 @@
-/** Aqueous Atelier services: clear wardrobe-care categories with breathable editorial product cards. */
-import { ArrowRight, Check, Droplets, Feather, Shirt, Sparkles, WandSparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, Check, Droplets, Feather, MessageSquareHeart, Shirt, Sparkles, Star, WandSparkles } from "lucide-react";
 import { Link } from "wouter";
 import { AnimatedInView } from "@/components/AnimatedInView";
 import { PageHeading } from "@/components/PageHeading";
 import { PageShell } from "@/components/PageShell";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceVisual } from "@/components/ServiceVisual";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { services } from "@/config/business";
 
 const serviceDetails = [
-  { icon: Shirt, note: "Everyday essentials", details: ["Wash, dry & fold", "Pickup and delivery flow"], tone: "bg-[#EAF5F8]" },
-  { icon: Sparkles, note: "Delicates and tailored items", details: ["Garment-conscious handling", "Dedicated service category"], tone: "bg-[#F3F4F8]" },
-  { icon: WandSparkles, note: "Ready-to-wear finish", details: ["Crisp press finish", "Item-level service category"], tone: "bg-[#F6F6F0]" },
-  { icon: Feather, note: "Extra-considered fabrics", details: ["Special handling path", "Fabric-first approach"], tone: "bg-[#F1F8F5]" },
+  { icon: Shirt, note: "Everyday essentials", details: ["Wash, dry & fold", "Pickup and delivery flow"], tone: "bg-[#EAF5F8]", detail: "A considered care path for everyday washing, drying and folding, with each step kept clear from pickup through delivery." },
+  { icon: Sparkles, note: "Delicates and tailored items", details: ["Garment-conscious handling", "Dedicated service category"], tone: "bg-[#F3F4F8]", detail: "A dedicated care category for delicate and premium garments, presented with the same simple doorstep booking flow." },
+  { icon: WandSparkles, note: "Ready-to-wear finish", details: ["Crisp press finish", "Item-level service category"], tone: "bg-[#F6F6F0]", detail: "A crisp finishing service for clothes that are ready to wear, with the final amount confirmed during booking review." },
+  { icon: Feather, note: "Extra-considered fabrics", details: ["Special handling path", "Fabric-first approach"], tone: "bg-[#F1F8F5]", detail: "A more considered path for fabrics that need added attention, with service details kept visible before you reserve a window." },
 ];
 
+type Review = { id: string; rating: number; title: string; body: string; created_at: string };
+
 export default function Services() {
+  const [selectedService, setSelectedService] = useState<(typeof services)[number] | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/reviews")
+      .then(async (response) => (response.ok ? response.json() : { reviews: [] }))
+      .then((payload) => setReviews(payload.reviews || []))
+      .catch(() => setReviews([]))
+      .finally(() => setReviewsLoading(false));
+  }, []);
+
   return (
     <PageShell>
       <PageHeading eyebrow="DhobiXpert care library" title="A service for every fabric story." description="Laundry, dry cleaning, iron & press, and premium care in one considered care system." />
@@ -26,7 +41,19 @@ export default function Services() {
             const Icon = detail.icon;
             return (
               <AnimatedInView key={service.key} delay={index * 0.05}>
-                <article className={`group grid overflow-hidden rounded-[1.8rem_1.8rem_5rem_1.8rem] ${detail.tone} lg:grid-cols-[0.92fr_1.08fr]`}>
+                <article
+                  className={`group grid cursor-pointer overflow-hidden rounded-[1.8rem_1.8rem_5rem_1.8rem] ${detail.tone} lg:grid-cols-[0.92fr_1.08fr]`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View details for ${service.title}`}
+                  onClick={() => setSelectedService(service)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setSelectedService(service);
+                    }
+                  }}
+                >
                   <ServiceVisual src={service.image} alt={`${service.title} service illustration`} sizes="(min-width: 1024px) 42vw, 100vw" priority={index === 0} tone={index === 1 ? "pearl" : index === 2 ? "ink" : index === 3 ? "sage" : "aqua"} className="min-h-[320px] p-5 sm:p-7">
                     <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/88 text-[#315D6C] shadow-[0_7px_16px_rgba(30,79,103,0.08)] backdrop-blur-sm"><Icon className="h-5 w-5" /></div>
                   </ServiceVisual>
@@ -37,7 +64,10 @@ export default function Services() {
                     <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                       {detail.details.map((item) => <li key={item} className="flex items-center gap-2 text-xs font-bold text-[#38536C]"><span className="grid h-5 w-5 place-items-center rounded-full bg-white text-[#315D6C]"><Check className="h-3 w-3" strokeWidth={3} /></span>{item}</li>)}
                     </ul>
-                    <div className="mt-8 flex flex-wrap items-center gap-4"><span className="text-sm font-extrabold text-[#315D6C]">{service.price}</span><Link href="/book" className="button-secondary">Book Now <ArrowRight className="h-4 w-4" /></Link></div>
+                    <div className="mt-8 flex flex-wrap items-center gap-4">
+                      <span className="service-pricing-tag"><Droplets className="h-3.5 w-3.5" />{service.price}</span>
+                      <Link href="/book" className="button-secondary" onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>Book Now <ArrowRight className="h-4 w-4" /></Link>
+                    </div>
                   </div>
                 </article>
               </AnimatedInView>
@@ -45,6 +75,38 @@ export default function Services() {
           })}
         </div>
       </section>
+
+      <section className="pb-16 sm:pb-24" aria-labelledby="customer-notes-heading">
+        <div className="container">
+          <SectionHeading eyebrow="Customer notes" title="Care, in their own words." description="Only customer-submitted, administrator-approved reviews appear here." />
+          <div className="mt-8">
+            {reviewsLoading ? (
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading customer notes"><div className="h-40 animate-pulse rounded-[1.5rem] bg-[#EEF6F7]" /><div className="h-40 animate-pulse rounded-[1.5rem] bg-[#EEF6F7]" /><div className="hidden h-40 animate-pulse rounded-[1.5rem] bg-[#EEF6F7] lg:block" /></div>
+            ) : reviews.length ? (
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="customer-notes-heading">
+                {reviews.map((review) => <article key={review.id} className="rounded-[1.5rem_1.5rem_3rem_1.5rem] border border-[#D9E9EC] bg-white p-6 shadow-[0_14px_40px_rgba(30,79,103,0.05)]"><div className="flex gap-1 text-[#1D67E8]" aria-label={`${review.rating} out of 5 stars`}>{Array.from({ length: review.rating }).map((_, index) => <Star key={index} className="h-4 w-4" fill="currentColor" />)}</div><h3 className="mt-5 font-display text-3xl tracking-[-0.055em] text-[#102B46]">{review.title}</h3><p className="mt-4 text-sm leading-7 text-[#60768A]">{review.body}</p></article>)}
+              </div>
+            ) : (
+              <div className="rounded-[1.7rem_1.7rem_4rem_1.7rem] bg-[#EAF5F8] p-8 text-center sm:p-10"><MessageSquareHeart className="mx-auto h-9 w-9 text-[#1D67E8]" /><h3 className="mt-5 font-display text-4xl tracking-[-0.06em] text-[#102B46]">The first care note is still to come.</h3><p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#60768A]">Delivered-order reviews may appear here after a customer submits one and an administrator approves its public display.</p></div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <Dialog open={selectedService !== null} onOpenChange={(open) => { if (!open) setSelectedService(null); }}>
+        <DialogContent className="border-[#D9E9EC] bg-[#F8FCFC] text-[#102B46] sm:max-w-xl">
+          {selectedService && <>
+            <DialogHeader>
+              <p className="eyebrow text-left">Service details</p>
+              <DialogTitle className="font-display text-4xl tracking-[-0.06em] text-[#102B46]">{selectedService.title}</DialogTitle>
+              <DialogDescription className="text-left text-base leading-7 text-[#52677C]">{serviceDetails[services.indexOf(selectedService)].detail}</DialogDescription>
+            </DialogHeader>
+            <div className="rounded-2xl bg-white p-5"><p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#315D6C]">Pricing guidance</p><p className="mt-2 text-sm leading-6 text-[#52677C]">{selectedService.price}. Your final amount is confirmed at review.</p></div>
+            <DialogFooter><Link href="/book" className="button-primary" onClick={() => setSelectedService(null)}>Book Now <ArrowRight className="h-4 w-4" /></Link></DialogFooter>
+          </>}
+        </DialogContent>
+      </Dialog>
+
       <section className="bg-[#102B46] py-18 text-white sm:py-22">
         <div className="container grid gap-8 py-4 lg:grid-cols-[1fr_auto] lg:items-center">
           <SectionHeading eyebrow="A simple start" title="Choose your care. Pick a window." description="A clear booking path designed around your garments and your day." inverted />

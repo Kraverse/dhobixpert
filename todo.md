@@ -139,3 +139,8 @@
 - [x] Add a subtle reduced-motion-safe hover zoom to the existing service-card images without changing their containers or layout.
 - [x] Add a Book Now CTA to each existing service card using the current booking route and preserve the existing auth/booking handoff.
 - [x] Run TypeScript, lint, relevant tests, production build, and desktop/mobile visual verification for the scoped service-card update.
+
+- [x] Add responsive pricing tags to each of the four existing service cards without changing server-authoritative pricing logic.
+- [x] Add an accessible modal preview with detailed descriptions for each service card while preserving the current booking route and card layout.
+- [x] Add a review-backed section below the service cards using only approved customer data, with honest loading and empty states and no fabricated testimonials or ratings.
+- [x] Validate responsive rendering, modal accessibility, review data behavior, TypeScript, lint, relevant tests, and production build.

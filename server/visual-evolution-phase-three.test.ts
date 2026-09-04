@@ -42,11 +42,14 @@ describe("Visual Evolution Phase 3 presentation boundaries", () => {
     expect(services).toContain('href="/book"');
     expect(services).toContain("Book Now");
     expect(services).not.toContain("Book this service");
+    expect(services).toContain("service-pricing-tag");
+    expect(services).toContain("setSelectedService(service)");
+    expect(services).toContain("/api/reviews");
     expect(howItWorks).toContain("const journeyVisuals");
     expect(howItWorks).toContain("<ServiceVisual");
     expect(howItWorks).toContain('href="/book"');
     expect(home).toContain("/api/serviceability");
-    expect([services, howItWorks].join("\n")).not.toMatch(/supabase|\/api\/|payment|order_status|role/i);
+    expect(howItWorks).not.toMatch(/supabase|\/api\/|payment|order_status|role/i);
   });
 
   it("keeps the Phase 2 Fabric Orb isolated and unchanged at the hero boundary", () => {
