@@ -36,6 +36,9 @@ describe("Visual Evolution Phase 4 presentation boundaries", () => {
     expect(tracking).toContain('fetch(`/api/orders/${encodeURIComponent(normalized)}`)');
     expect(tracking).toContain('response.status === 401');
     expect(tracking).toContain('tracking-record__marker--current');
+    expect(tracking).toContain('id="tracking-timeline-heading"');
+    expect(tracking).toContain('aria-labelledby="tracking-timeline-heading"');
+    expect(tracking).toContain('aria-current={isCurrent ? "step" : undefined}');
     expect([home, howItWorks].join("\n")).not.toMatch(/supabase|createOrder|insert\(|update\(/i);
     expect(tracking).not.toMatch(/createOrder|insert\(|update\(/i);
   });

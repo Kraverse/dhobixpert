@@ -152,3 +152,7 @@
 - [x] Add a four-step booking progress indicator for Services, Address, Pickup & Delivery, and Review & Payment without changing booking state or validation rules.
 - [x] Add a persistent informational order summary that reflects current selections and server quote data without trusting client totals.
 - [x] Validate booking navigation, authentication handoff, quote integrity, responsive behavior, accessibility, TypeScript, lint, relevant tests, and production build.
+
+- [x] Add a customer-facing order status timeline to the existing tracking page using the existing authorized order and status-history data.
+- [x] Preserve customer isolation, server authorization, validated status transitions, RLS, payment-state separation, and existing tracking route behavior.
+- [x] Validate tracking timeline states, responsive accessibility, TypeScript, lint, relevant tests, and production build.
