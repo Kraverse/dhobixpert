@@ -1,13 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getLocalDevelopmentAssetFallback } from "@/lib/marketing-assets";
 
-const ALLOWED_ASSET_PREFIX = "dhobyexpert-";
+const ALLOWED_ASSET_PREFIXES = [
+  "dhobyexpert-",
+  "foldingdhobixpert_",
+  "drycleaningdh_",
+  "ironpressdb_",
+  "premiumcare_",
+] as const;
 
 export async function GET(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
   const assetPath = path.join("/");
 
-  if (!assetPath.startsWith(ALLOWED_ASSET_PREFIX)) {
+  if (!ALLOWED_ASSET_PREFIXES.some((prefix) => assetPath.startsWith(prefix))) {
     return NextResponse.json({ error: "Asset not found" }, { status: 404 });
   }
 
