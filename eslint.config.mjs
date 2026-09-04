@@ -4,7 +4,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 export default defineConfig([
   ...nextVitals,
   {
-    files: ["client/src/**/*.{ts,tsx}"],
+    files: ["src/**/*.{ts,tsx}"],
     rules: {
       "@next/next/no-img-element": "off",
       "react/no-unescaped-entities": "off",
