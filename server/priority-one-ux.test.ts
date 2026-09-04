@@ -16,6 +16,11 @@ describe("approved Priority 1 booking UX", () => {
     expect(bookPage).toContain('href="/auth/login?next=/book"');
     expect(bookPage).toContain("After sign-in, choose services, address, pickup and delivery windows.");
     expect(bookPage).toContain("live service rules");
+    expect(bookPage).toContain('aria-label="Booking progress"');
+    expect(bookPage).toContain("Pickup & Delivery");
+    expect(bookPage).toContain("Review & Payment");
+    expect(bookPage).toContain("Your care, at a glance.");
+    expect(bookPage).toContain("Server total");
   });
 
   it("uses the shared server-side service-area rule for booking schedules and the public availability check", () => {

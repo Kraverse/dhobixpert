@@ -148,3 +148,7 @@
 - [x] Add a loading skeleton state inside the existing service-detail modal without changing its layout or booking behavior.
 - [x] Add an accessible Share button inside the service-detail modal using native Web Share when available and a safe copy-link fallback otherwise.
 - [x] Validate modal loading/share behavior, TypeScript, lint, focused tests, production build, and responsive rendering.
+
+- [x] Add a four-step booking progress indicator for Services, Address, Pickup & Delivery, and Review & Payment without changing booking state or validation rules.
+- [x] Add a persistent informational order summary that reflects current selections and server quote data without trusting client totals.
+- [x] Validate booking navigation, authentication handoff, quote integrity, responsive behavior, accessibility, TypeScript, lint, relevant tests, and production build.
