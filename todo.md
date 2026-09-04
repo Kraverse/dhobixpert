@@ -144,3 +144,7 @@
 - [x] Add an accessible modal preview with detailed descriptions for each service card while preserving the current booking route and card layout.
 - [x] Add a review-backed section below the service cards using only approved customer data, with honest loading and empty states and no fabricated testimonials or ratings.
 - [x] Validate responsive rendering, modal accessibility, review data behavior, TypeScript, lint, relevant tests, and production build.
+
+- [x] Add a loading skeleton state inside the existing service-detail modal without changing its layout or booking behavior.
+- [x] Add an accessible Share button inside the service-detail modal using native Web Share when available and a safe copy-link fallback otherwise.
+- [x] Validate modal loading/share behavior, TypeScript, lint, focused tests, production build, and responsive rendering.

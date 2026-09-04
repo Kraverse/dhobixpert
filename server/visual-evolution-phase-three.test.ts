@@ -45,6 +45,10 @@ describe("Visual Evolution Phase 3 presentation boundaries", () => {
     expect(services).toContain("service-pricing-tag");
     expect(services).toContain("setSelectedService(service)");
     expect(services).toContain("/api/reviews");
+    expect(services).toContain("Loading service details");
+    expect(services).toContain("handleShare");
+    expect(services).toContain("navigatorWithShare.share");
+    expect(services).toContain("Link copied");
     expect(howItWorks).toContain("const journeyVisuals");
     expect(howItWorks).toContain("<ServiceVisual");
     expect(howItWorks).toContain('href="/book"');
