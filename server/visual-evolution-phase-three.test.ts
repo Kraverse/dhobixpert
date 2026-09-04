@@ -10,10 +10,10 @@ describe("Visual Evolution Phase 3 presentation boundaries", () => {
     const assets = read("lib/marketing-assets.ts");
     const business = read("client/src/config/business.ts");
 
-    expect(assets).toContain("dhobyexpert-phase3-laundry-editorial_7bb63d9c.webp");
-    expect(assets).toContain("dhobyexpert-phase3-dry-cleaning-editorial_9bc54556.webp");
-    expect(assets).toContain("dhobyexpert-phase3-iron-press-editorial_8d1cf63f.webp");
-    expect(assets).toContain("dhobyexpert-phase3-premium-care-editorial_80f2cfee.webp");
+    expect(assets).toContain("foldingdhobixpert_a732839c.png");
+    expect(assets).toContain("drycleaningdh_ddd39586.png");
+    expect(assets).toContain("ironpressdb_82a118cf.png");
+    expect(assets).toContain("premiumcare_83c78dac.png");
     expect(business).toContain("premiumCare: MARKETING_ASSET_PATHS.premiumCare");
     expect(business).toContain("image: assetUrls.premiumCare");
   });
