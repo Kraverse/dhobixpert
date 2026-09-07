@@ -1,4 +1,4 @@
-/** Aqueous Atelier: compact folded-fabric mark with an editorial wordmark. */
+/** DhobiXpert logo-led brand mark used across public navigation. */
 import { assetUrls, businessConfig } from "@/config/business";
 import { cn } from "@/lib/utils";
 

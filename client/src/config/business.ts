@@ -11,7 +11,7 @@ export const businessConfig = {
 } as const;
 
 export const assetUrls = {
-  logo: MARKETING_ASSET_PATHS.logo,
+  logo: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-08-25%20153044-iYX9InC8p9rWVF8i1csw6aCweHlzHq.png",
   hero: MARKETING_ASSET_PATHS.hero,
   laundry: MARKETING_ASSET_PATHS.laundry,
   dryCleaning: MARKETING_ASSET_PATHS.dryCleaning,
