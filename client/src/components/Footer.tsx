@@ -83,7 +83,7 @@ export function Footer() {
               ["Facebook", businessConfig.socialLinks.facebook],
               ["WhatsApp", businessConfig.socialLinks.whatsapp],
             ].map(([social, href]) => (
-              <a key={social} href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-white">
+              <a key={social} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-white">
                 {social} <ArrowUpRight className="h-3 w-3" />
               </a>
             ))}
