@@ -78,10 +78,14 @@ export function Footer() {
             </NextLink>
           </div>
           <div className="flex gap-4 text-sm text-white/70">
-            {["Instagram", "Facebook", "WhatsApp"].map((social) => (
-              <span key={social} className="inline-flex items-center gap-1">
+            {[
+              ["Instagram", businessConfig.socialLinks.instagram],
+              ["Facebook", businessConfig.socialLinks.facebook],
+              ["WhatsApp", businessConfig.socialLinks.whatsapp],
+            ].map(([social, href]) => (
+              <a key={social} href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-white">
                 {social} <ArrowUpRight className="h-3 w-3" />
-              </span>
+              </a>
             ))}
           </div>
         </div>
