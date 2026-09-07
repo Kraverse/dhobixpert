@@ -96,22 +96,26 @@ function AccountMenu({ profile }: { profile: NavigationProfile }) {
   );
 }
 
-function DesktopSessionControl({ state }: { state: NavigationState }) {
+function NotificationBadge({ count }: { count: number }) {
+  return <NextLink href="/account/notifications" className="relative hidden h-10 w-10 place-items-center rounded-xl text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:grid" aria-label={count ? `${count} unread order updates` : "Notifications"}><Bell className="h-4 w-4" />{count > 0 && <span className="absolute right-1 top-1 grid min-h-4 min-w-4 place-items-center rounded-full bg-[#D95555] px-1 text-[9px] font-extrabold leading-4 text-white" aria-label={`${count} unread order updates`}>{count > 9 ? "9+" : count}</span>}</NextLink>;
+}
+
+function DesktopSessionControl({ state, unreadCount }: { state: NavigationState; unreadCount: number }) {
   const action = getSessionAction(state.status, state.profile?.role);
   if (action === "loading") return <span aria-label="Checking account status" className="hidden h-9 w-20 animate-pulse rounded-xl bg-[#EAF5F8] sm:block" />;
   if (action === "login") return <NextLink href="/auth/login?next=%2Faccount" className="nav-session-action hidden rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex">Login</NextLink>;
   if (action === "admin-dashboard") return <NextLink href="/admin" className="nav-session-action hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex"><ShieldCheck className="h-4 w-4" />Admin dashboard</NextLink>;
   if (action === "delivery-dashboard") return <NextLink href="/delivery" className="nav-session-action hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-[#31596F] transition hover:bg-[#EAF5F8] hover:text-[#1667D9] sm:inline-flex"><PackageSearch className="h-4 w-4" />Delivery</NextLink>;
-  return state.profile ? <AccountMenu profile={state.profile} /> : null;
+  return state.profile ? <><NotificationBadge count={unreadCount} /><AccountMenu profile={state.profile} /></> : null;
 }
 
-function MobileSessionLinks({ state }: { state: NavigationState }) {
+function MobileSessionLinks({ state, unreadCount }: { state: NavigationState; unreadCount: number }) {
   const action = getSessionAction(state.status, state.profile?.role);
   if (action === "loading") return <div className="h-12 animate-pulse rounded-xl bg-[#F2F8F9]" />;
   if (action === "login") return <NextLink href="/auth/login?next=%2Faccount" className="rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]">Login</NextLink>;
   if (action === "admin-dashboard") return <NextLink href="/admin" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><ShieldCheck className="h-4 w-4" />Admin dashboard</NextLink>;
   if (action === "delivery-dashboard") return <NextLink href="/delivery" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><PackageSearch className="h-4 w-4" />Delivery</NextLink>;
-  return <><NextLink href="/account" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><UserRound className="h-4 w-4" />My account</NextLink><NextLink href="/account/orders" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><ClipboardList className="h-4 w-4" />My orders</NextLink><form action="/auth/signout" method="post"><button type="submit" className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-left text-base font-semibold text-[#B54747] transition-colors hover:bg-red-50"><LogOut className="h-4 w-4" />Log out</button></form></>;
+  return <><NextLink href="/account" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><UserRound className="h-4 w-4" />My account</NextLink><NextLink href="/account/orders" className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><ClipboardList className="h-4 w-4" />My orders</NextLink><NextLink href="/account/notifications" className="flex items-center justify-between rounded-xl px-4 py-3 text-base font-semibold text-[#38536C] transition-colors hover:bg-[#F2F8F9] hover:text-[#1D67E8]"><span className="flex items-center gap-2"><Bell className="h-4 w-4" />Notifications</span>{unreadCount > 0 && <span className="rounded-full bg-[#D95555] px-2 py-0.5 text-[10px] font-extrabold text-white">{unreadCount > 9 ? "9+" : unreadCount}</span>}</NextLink><form action="/auth/signout" method="post"><button type="submit" className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-left text-base font-semibold text-[#B54747] transition-colors hover:bg-red-50"><LogOut className="h-4 w-4" />Log out</button></form></>;
 }
 
 export function NavBar() {
@@ -121,6 +125,26 @@ export function NavBar() {
   const scrollFrame = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
   const session = useNavigationProfile();
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    if (session.status !== "authenticated") { setUnreadCount(0); return; }
+    let controller: AbortController | null = null;
+    const refresh = () => {
+      controller?.abort();
+      controller = new AbortController();
+      void fetch("/api/notifications", { cache: "no-store", credentials: "same-origin", signal: controller.signal }).then(async (response) => {
+        if (!response.ok) return;
+        const payload = await response.json();
+        const count = Array.isArray(payload.notifications) ? payload.notifications.filter((notification: { kind?: string; read_at?: string | null }) => notification.kind === "order_status" && !notification.read_at).length : 0;
+        if (!controller?.signal.aborted) setUnreadCount(count);
+      }).catch(() => undefined);
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => { controller?.abort(); window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refresh); };
+  }, [session.status, location]);
 
   useEffect(() => {
     const update = () => {
@@ -146,9 +170,9 @@ export function NavBar() {
       <div className={cn("nav-surface mx-auto flex max-w-[1360px] items-center justify-between rounded-[1.3rem] px-4 py-3 transition-[background-color,box-shadow,backdrop-filter] duration-300 sm:px-5", scrolled || open ? "border border-white/70 bg-white/88 shadow-[0_14px_40px_rgba(27,66,91,0.12)] backdrop-blur-xl" : "bg-white/50 backdrop-blur-md")}>
         <Link href="/" aria-label="DhobiExpert home"><BrandMark /></Link>
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("nav-link text-sm font-semibold transition-colors hover:text-[#1D67E8]", location === item.href ? "text-[#1D67E8]" : "text-[#38536C]")}>{item.label}</Link>)}</nav>
-        <div className="flex items-center gap-2"><DesktopSessionControl state={session} /><Link href="/book" className="nav-booking button-primary hidden sm:inline-flex">Book a pickup</Link><button type="button" className="grid h-10 w-10 place-items-center rounded-xl text-[#102B46] transition-colors hover:bg-[#EAF5F8] lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button></div>
+        <div className="flex items-center gap-2"><DesktopSessionControl state={session} unreadCount={unreadCount} /><Link href="/book" className="nav-booking button-primary hidden sm:inline-flex">Book a pickup</Link><button type="button" className="grid h-10 w-10 place-items-center rounded-xl text-[#102B46] transition-colors hover:bg-[#EAF5F8] lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button></div>
       </div>
-      <AnimatePresence>{open && <motion.nav initial={reduceMotion ? false : { opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduceMotion ? {} : { opacity: 0, y: -6, scale: 0.99 }} transition={{ duration: 0.2 }} className="mx-auto mt-2 max-w-[1360px] rounded-[1.3rem] border border-white/70 bg-white/95 p-3 shadow-[0_18px_48px_rgba(27,66,91,0.14)] backdrop-blur-xl lg:hidden" aria-label="Mobile navigation"><div className="grid gap-1">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("rounded-xl px-4 py-3 text-base font-semibold transition-colors", location === item.href ? "bg-[#EAF5F8] text-[#1D67E8]" : "text-[#38536C] hover:bg-[#F2F8F9]")}>{item.label}</Link>)}<MobileSessionLinks state={session} /><Link href="/book" className="button-primary mt-2 justify-center">Book a pickup</Link></div></motion.nav>}</AnimatePresence>
+      <AnimatePresence>{open && <motion.nav initial={reduceMotion ? false : { opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduceMotion ? {} : { opacity: 0, y: -6, scale: 0.99 }} transition={{ duration: 0.2 }} className="mx-auto mt-2 max-w-[1360px] rounded-[1.3rem] border border-white/70 bg-white/95 p-3 shadow-[0_18px_48px_rgba(27,66,91,0.14)] backdrop-blur-xl lg:hidden" aria-label="Mobile navigation"><div className="grid gap-1">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("rounded-xl px-4 py-3 text-base font-semibold transition-colors", location === item.href ? "bg-[#EAF5F8] text-[#1D67E8]" : "text-[#38536C] hover:bg-[#F2F8F9]")}>{item.label}</Link>)}<MobileSessionLinks state={session} unreadCount={unreadCount} /><Link href="/book" className="button-primary mt-2 justify-center">Book a pickup</Link></div></motion.nav>}</AnimatePresence>
     </header>
   );
 }

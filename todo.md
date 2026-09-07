@@ -156,3 +156,8 @@
 - [x] Add a customer-facing order status timeline to the existing tracking page using the existing authorized order and status-history data.
 - [x] Preserve customer isolation, server authorization, validated status transitions, RLS, payment-state separation, and existing tracking route behavior.
 - [x] Validate tracking timeline states, responsive accessibility, TypeScript, lint, relevant tests, and production build.
+
+- [x] Add a Contact Support button directly to the customer order-tracking page using the existing support/contact path.
+- [x] Add a navigation notification badge driven only by customer-authorized order-status update notifications.
+- [x] Add a confirmation-gated Cancel Order action visible only for pending orders and enforce cancellation server-side for the owning customer.
+- [x] Validate support, notification, cancellation, status-transition, responsive, accessibility, TypeScript, lint, relevant tests, and production build.
