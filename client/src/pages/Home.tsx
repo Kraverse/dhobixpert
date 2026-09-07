@@ -12,7 +12,6 @@ import {
   MapPin,
   PackageCheck,
   ShieldCheck,
-  Shirt,
   Smartphone,
   Sparkles,
   Truck,
@@ -26,7 +25,7 @@ import { PageShell } from "@/components/PageShell";
 import { ScrollDrift } from "@/components/ScrollDrift";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceVisual } from "@/components/ServiceVisual";
-import { assetUrls, businessConfig, faqs, services } from "@/config/business";
+import { faqs, services } from "@/config/business";
 
 const benefits = [
   { icon: MapPin, title: "Doorstep pickup", copy: "We collect your clothes from your doorstep." },
@@ -60,8 +59,6 @@ export default function Home() {
       <HowItWorks />
       <WhyDhobiXpert />
       <TrackingPreview />
-      <AppPreview />
-      <PricingAndServiceArea />
       <FaqPreview />
       <FinalCta />
     </PageShell>
@@ -362,91 +359,6 @@ function TrackingPreview() {
               ))}
             </ol>
           </div>
-        </AnimatedInView>
-      </div>
-    </section>
-  );
-}
-
-function AppPreview() {
-  return (
-    <section className="app-preview story-section overflow-hidden bg-[#F2F8F9] py-20 sm:py-28">
-      <div className="container grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
-        <AnimatedInView className="lg:order-2">
-          <SectionHeading eyebrow="Future mobile experience" title="Your laundry, one tap away." description="A dedicated DhobiXpert mobile experience is coming soon. Until then, the website keeps the first version of that service story simple and clear." />
-          <span className="mt-8 inline-flex rounded-full border border-[#B8DCE4] bg-white px-4 py-2 text-sm font-bold text-[#38536C]">Coming soon</span>
-        </AnimatedInView>
-        <AnimatedInView delay={0.12} className="device-stage relative mx-auto flex min-h-[470px] w-full max-w-lg items-end justify-center gap-[-1rem] lg:order-1">
-          <PhoneMockup label="Home" variant="home" className="-mr-6 mb-3 rotate-[-10deg]" />
-          <PhoneMockup label="Pickup" variant="book" className="relative z-10 -mb-1" />
-          <PhoneMockup label="Tracking" variant="track" className="-ml-6 mb-3 rotate-[10deg]" />
-        </AnimatedInView>
-      </div>
-    </section>
-  );
-}
-
-function PhoneMockup({ label, variant, className }: { label: string; variant: "home" | "book" | "track"; className?: string }) {
-  return (
-    <div className={`w-[158px] shrink-0 rounded-[2rem] border-[5px] border-[#102B46] bg-[#FBFEFE] p-2 shadow-[0_24px_45px_rgba(30,79,103,0.2)] sm:w-[178px] ${className ?? ""}`}>
-      <div className="mx-auto h-4 w-14 rounded-full bg-[#102B46]" />
-      <div className="mt-2 min-h-[306px] overflow-hidden rounded-[1.4rem] bg-[#EAF5F8] p-3">
-        <p className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#315D6C]">DhobiXpert</p>
-        {variant === "home" && (
-          <>
-            <p className="mt-4 font-display text-xl leading-[0.9] tracking-[-0.05em] text-[#102B46]">Laundry, done right.</p>
-            <div className="mt-5 h-28 rounded-2xl bg-[linear-gradient(145deg,#C1EAF1,#F9FEFF)] p-3"><Shirt className="ml-auto h-11 w-11 text-[#315D6C]" /></div>
-            <div className="mt-4 rounded-xl bg-[#1D67E8] px-3 py-2 text-center text-[9px] font-bold text-white">Book a pickup</div>
-          </>
-        )}
-        {variant === "book" && (
-          <>
-            <p className="mt-4 font-display text-xl leading-[0.9] tracking-[-0.05em] text-[#102B46]">Schedule pickup</p>
-            {["Laundry", "Tue, 10:00 AM", "[Your address]"].map((row) => <div key={row} className="mt-3 rounded-lg border border-[#C7E2E8] bg-white px-2.5 py-2 text-[8px] font-bold text-[#52677C]">{row}</div>)}
-            <div className="mt-4 rounded-xl bg-[#1D67E8] px-3 py-2 text-center text-[9px] font-bold text-white">Continue</div>
-          </>
-        )}
-        {variant === "track" && (
-          <>
-            <p className="mt-4 font-display text-xl leading-[0.9] tracking-[-0.05em] text-[#102B46]">Order DHX1024</p>
-            <div className="mt-4 rounded-xl bg-white p-3">
-              {["Picked up", "In care", "Quality check", "Delivered"].map((row, i) => <div key={row} className="flex items-center gap-2 py-2 text-[8px] font-bold text-[#52677C]"><span className={`h-2 w-2 rounded-full ${i < 2 ? "bg-[#1D67E8]" : "bg-[#D0E4E8]"}`} />{row}</div>)}
-            </div>
-          </>
-        )}
-      </div>
-      <p className="my-1 text-center text-[7px] font-bold uppercase tracking-[0.13em] text-[#60768A]">{label}</p>
-    </div>
-  );
-}
-
-function PricingAndServiceArea() {
-  const prices = [
-    ["Laundry", "Tailored per kg"],
-    ["Iron & Press", "Tailored per garment"],
-    ["Dry Cleaning", "Tailored per garment"],
-    ["Premium Care", "Tailored per fabric"],
-  ];
-  return (
-    <section className="utility-story story-section py-20 sm:py-28">
-      <div className="container grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-        <AnimatedInView className="rounded-[1.7rem_1.7rem_4.6rem_1.7rem] bg-[#EAF5F8] p-6 sm:p-9">
-          <p className="eyebrow">Pricing preview</p>
-          <h2 className="mt-4 font-display text-4xl leading-[0.95] tracking-[-0.06em] text-[#102B46] sm:text-5xl">Simple, transparent pricing.</h2>
-          <div className="mt-8 grid gap-0">
-            {prices.map(([label, price]) => (
-              <div key={label} className="flex items-center justify-between border-t border-[#CDE3E7] py-3.5 text-sm"><span className="font-bold text-[#38536C]">{label}</span><span className="font-extrabold text-[#315D6C]">{price}</span></div>
-            ))}
-          </div>
-          <p className="mt-4 text-xs leading-5 text-[#60768A]">Care pricing is tailored by garment, fabric, and service requirements.</p>
-        </AnimatedInView>
-        <AnimatedInView delay={0.1} className="relative overflow-hidden rounded-[1.7rem_1.7rem_4.6rem_1.7rem] bg-[#102B46] p-6 text-white sm:p-9">
-          <div aria-hidden="true" className="absolute -right-14 -top-10 h-52 w-52 rounded-full border-[24px] border-[#1D67E8]/20" />
-          <MapPin className="relative h-8 w-8 text-[#8FC1FF]" />
-          <p className="relative mt-7 text-[10px] font-bold uppercase tracking-[0.15em] text-[#8FC1FF]">Service area</p>
-          <h2 className="relative mt-4 font-display text-4xl leading-[0.95] tracking-[-0.06em] sm:text-5xl">Coming to your neighborhood.</h2>
-          <p className="relative mt-6 text-base font-bold text-white/85">Currently serving: {businessConfig.serviceArea}</p>
-          <p className="relative mt-2 max-w-sm text-sm leading-6 text-white/60">Area coverage will be shared as each neighborhood becomes available.</p>
         </AnimatedInView>
       </div>
     </section>
