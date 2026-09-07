@@ -12,6 +12,7 @@ import {
   MapPin,
   PackageCheck,
   ShieldCheck,
+  Shirt,
   Smartphone,
   Sparkles,
   Truck,
