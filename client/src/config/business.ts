@@ -5,7 +5,12 @@ export const businessConfig = {
   tagline: "Fresh Clothes. Zero Hassle.",
   description:
     "Professional laundry, dry cleaning and iron press with convenient doorstep pickup and delivery.",
-  phone: "+91 XXXXX XXXXX",
+  phone: "+91 93230 25779",
+  socialLinks: {
+    instagram: "https://www.instagram.com/dhobixpert",
+    facebook: "https://www.facebook.com/share/p/19gGzKAduN/",
+    whatsapp: "https://wa.me/919323025779",
+  },
   email: "hello@dhobixpert.com",
   serviceArea: "Launch neighborhoods to be announced",
 } as const;
