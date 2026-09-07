@@ -8,7 +8,7 @@ export const businessConfig = {
   phone: "+91 93230 25779",
   socialLinks: {
     instagram: "https://www.instagram.com/dhobixpert",
-    facebook: "https://www.facebook.com/share/p/19gGzKAduN/",
+    facebook: "https://www.facebook.com/share/19bMHruDQL/",
     whatsapp: "https://wa.me/919323025779",
   },
   email: "hello@dhobixpert.com",
