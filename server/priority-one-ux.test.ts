@@ -10,12 +10,26 @@ const footer = readFileSync(new URL("../client/src/components/Footer.tsx", impor
 const schedulingRoute = readFileSync(new URL("../app/api/scheduling/route.ts", import.meta.url), "utf8");
 const serviceabilityRoute = readFileSync(new URL("../app/api/serviceability/route.ts", import.meta.url), "utf8");
 const orderServer = readFileSync(new URL("../lib/orders/server.ts", import.meta.url), "utf8");
+const trackingPage = readFileSync(new URL("../client/src/pages/Tracking.tsx", import.meta.url), "utf8");
+const cancelRoute = readFileSync(new URL("../app/api/orders/[reference]/cancel/route.ts", import.meta.url), "utf8");
 
 describe("approved Priority 1 booking UX", () => {
   it("keeps the secure sign-in handoff and explains the real booking sequence", () => {
     expect(bookPage).toContain('href="/auth/login?next=/book"');
     expect(bookPage).toContain("After sign-in, choose services, address, pickup and delivery windows.");
     expect(bookPage).toContain("live service rules");
+    expect(bookPage).toContain('aria-label="Booking progress"');
+    expect(bookPage).toContain("Pickup & Delivery");
+    expect(bookPage).toContain("Review & Payment");
+    expect(bookPage).toContain("Your care, at a glance.");
+    expect(bookPage).toContain("Server total");
+    expect(trackingPage).toContain("Contact Support");
+    expect(trackingPage).toContain('order.status === "pending"');
+    expect(trackingPage).toContain("/cancel");
+    expect(cancelRoute).toContain("cancel_order_for_customer");
+    expect(cancelRoute).toContain("Only pending orders");
+    expect(navBar).toContain("/api/notifications");
+    expect(navBar).toContain('notification.kind === "order_status"');
   });
 
   it("uses the shared server-side service-area rule for booking schedules and the public availability check", () => {
