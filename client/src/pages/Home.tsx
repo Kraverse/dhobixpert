@@ -75,20 +75,20 @@ function Hero() {
   });
 
   return (
-    <section className="home-hero relative isolate overflow-hidden bg-[#F5FBFB] pb-14 pt-32 sm:pb-20 sm:pt-40 lg:min-h-[760px] lg:pb-16">
+    <section className="home-hero relative isolate overflow-hidden bg-[#F4F8FC] pb-14 pt-32 sm:pb-20 sm:pt-40 lg:min-h-[760px] lg:pb-16">
       <div aria-hidden="true" className="absolute left-[-18rem] top-[-12rem] h-[38rem] w-[38rem] rounded-full bg-[#C9EEF4]/55 blur-3xl" />
-      <div aria-hidden="true" className="absolute right-[28%] top-[16%] h-20 w-20 rounded-full border border-[#1D67E8]/15" />
+      <div aria-hidden="true" className="absolute right-[28%] top-[16%] h-20 w-20 rounded-full border border-[#F56B1F]/15" />
       <div className="container relative grid items-center gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:gap-12">
         <div className="max-w-2xl lg:pb-4">
           <motion.div {...heroItem(0)} className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B8DDE6] bg-white/72 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#285574] backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#1D67E8]" />
-            Doorstep textile care, redesigned
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F56B1F]" />
+            Laundry care, made effortless
           </motion.div>
           <motion.h1 {...heroItem(0.07)} className="font-display text-[clamp(3.8rem,7vw,6.65rem)] leading-[0.84] tracking-[-0.075em] text-[#102B46]">
-            Fresh clothes. <em className="text-[#315D6C]">Zero hassle.</em>
+            Fresh clothes. <em className="text-[#F56B1F]">Zero hassle.</em>
           </motion.h1>
           <motion.p {...heroItem(0.14)} className="mt-7 max-w-xl text-base leading-7 text-[#52677C] sm:text-lg sm:leading-8">
-            Professional laundry, dry cleaning and iron press — picked up from your doorstep, carefully handled and delivered fresh.
+            From everyday laundry to delicate dry cleaning, DhobiXpert picks up, cares for, and returns your clothes beautifully fresh.
           </motion.p>
           <motion.div {...heroItem(0.21)} className="mt-8 flex flex-wrap gap-3">
             <Link href="/book" className="button-primary px-5 py-3.5">
@@ -149,7 +149,7 @@ function ServiceabilityCheck() {
 
   return <section aria-label="Pickup availability" className="rounded-[1rem_1rem_1.85rem_1rem] border border-[#C7E2E8] bg-white/78 p-4 shadow-[0_10px_24px_rgba(30,79,103,0.045)] backdrop-blur-sm sm:p-4.5">
     <div className="flex items-start gap-3">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E4F5F7] text-[#1D67E8]"><MapPin className="h-4 w-4" /></span>
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E4F5F7] text-[#F56B1F]"><MapPin className="h-4 w-4" /></span>
       <div className="min-w-0">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#537685]">Pickup availability</p>
         <p className="mt-1 text-sm font-bold leading-5 text-[#315D6C]">Enter a postal code to check if pickup is currently open.</p>
@@ -157,7 +157,7 @@ function ServiceabilityCheck() {
     </div>
     <form onSubmit={(event) => void checkAvailability(event)} className="mt-3 flex flex-col gap-2 sm:flex-row">
       <label className="sr-only" htmlFor="pickup-postal-code">Pickup postal code</label>
-      <input id="pickup-postal-code" value={postalCode} onChange={(event) => setPostalCode(event.target.value)} inputMode="numeric" autoComplete="postal-code" maxLength={10} placeholder="Pickup postal code" className="h-11 min-w-0 flex-1 rounded-xl border border-[#C7E2E8] bg-white px-3.5 text-sm font-semibold text-[#102B46] outline-none placeholder:text-[#78909A] focus:border-[#1D67E8] focus:ring-4 focus:ring-[#DCEEFF]" />
+      <input id="pickup-postal-code" value={postalCode} onChange={(event) => setPostalCode(event.target.value)} inputMode="numeric" autoComplete="postal-code" maxLength={10} placeholder="Pickup postal code" className="h-11 min-w-0 flex-1 rounded-xl border border-[#C7E2E8] bg-white px-3.5 text-sm font-semibold text-[#102B46] outline-none placeholder:text-[#78909A] focus:border-[#F56B1F] focus:ring-4 focus:ring-[#DCEEFF]" />
       <button type="submit" disabled={!postalCode.trim() || status === "checking"} className="button-secondary h-11 shrink-0 px-4 disabled:cursor-not-allowed disabled:opacity-60">{status === "checking" ? "Checking…" : "Check pickup"}</button>
     </form>
     <p className="mt-2 text-xs leading-5 text-[#60768A]">Coverage wording is being finalized. Your saved address is checked again against live service rules before a pickup window can be reserved.</p>
@@ -222,7 +222,7 @@ function ServicesPreview() {
                     <p className="mt-2 min-h-14 text-sm leading-5 text-[#60768A]">{service.description}</p>
                     <div className="mt-5 flex items-center justify-between border-t border-[#E1EDF0] pt-4">
                       <span className="text-xs font-extrabold text-[#38536C]">{service.price}</span>
-                      <Link href="/services" className="grid h-8 w-8 place-items-center rounded-lg bg-[#EEF8FA] text-[#315D6C] transition-colors hover:bg-[#1D67E8] hover:text-white" aria-label={`Explore ${service.title}`}>
+                      <Link href="/services" className="grid h-8 w-8 place-items-center rounded-lg bg-[#EEF8FA] text-[#315D6C] transition-colors hover:bg-[#F56B1F] hover:text-white" aria-label={`Explore ${service.title}`}>
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
@@ -278,7 +278,7 @@ function WhyDhobiXpert() {
         <ScrollDrift className="why-panel-drift" distance={-22}>
         <AnimatedInView className="why-panel relative min-h-[460px] overflow-hidden rounded-[2rem_2rem_7rem_2rem] bg-[#102B46] p-7 sm:p-10">
           <div aria-hidden="true" className="why-panel__thread" />
-          <div aria-hidden="true" className="absolute -right-20 -top-24 h-80 w-80 rounded-full border-[30px] border-[#1D67E8]/20" />
+          <div aria-hidden="true" className="absolute -right-20 -top-24 h-80 w-80 rounded-full border-[30px] border-[#F56B1F]/20" />
           <div aria-hidden="true" className="absolute bottom-0 left-0 h-52 w-52 rounded-tr-[5rem] bg-[#BDEAF2]/12" />
           <div className="relative z-10 max-w-md">
             <p className="eyebrow text-[#8FC1FF]">The DhobiXpert difference</p>
@@ -339,7 +339,7 @@ function TrackingPreview() {
         </AnimatedInView>
         <AnimatedInView delay={0.12}>
           <div className="tracking-preview-card relative mx-auto max-w-xl overflow-hidden rounded-[1.7rem_1.7rem_4rem_1.7rem] border border-white/15 bg-[#173957] p-5 shadow-[0_35px_70px_rgba(0,0,0,0.24)] sm:p-8">
-            <div aria-hidden="true" className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#1D67E8]/20 blur-3xl" />
+            <div aria-hidden="true" className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#F56B1F]/20 blur-3xl" />
             <div className="relative flex items-start justify-between border-b border-white/10 pb-5">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#8FC1FF]">Sample tracking</p>
@@ -351,7 +351,7 @@ function TrackingPreview() {
               {trackingSteps.map(([label, state], index) => (
                 <li key={label} className="relative flex min-h-11 items-center gap-3">
                   {index !== trackingSteps.length - 1 && <span aria-hidden="true" className={`absolute left-[9px] top-6 h-7 w-px ${state === "complete" ? "bg-[#5FC8D8]" : "bg-white/12"}`} />}
-                  <span className={`relative z-10 grid h-[19px] w-[19px] place-items-center rounded-full ${state === "complete" ? "bg-[#5FC8D8] text-[#102B46]" : state === "current" ? "border-4 border-[#1D67E8] bg-white" : "border border-white/25 bg-[#173957]"}`}>
+                  <span className={`relative z-10 grid h-[19px] w-[19px] place-items-center rounded-full ${state === "complete" ? "bg-[#5FC8D8] text-[#102B46]" : state === "current" ? "border-4 border-[#F56B1F] bg-white" : "border border-white/25 bg-[#173957]"}`}>
                     {state === "complete" && <Check className="h-3 w-3" strokeWidth={3} />}
                   </span>
                   <span className={`text-sm ${state === "upcoming" ? "text-white/42" : "font-bold text-white"}`}>{label}</span>

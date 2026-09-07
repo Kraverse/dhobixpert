@@ -14,7 +14,7 @@ export function BrandMark({ className, compact = false }: BrandMarkProps) {
         src={assetUrls.logo}
         alt=""
         aria-hidden="true"
-        className="h-10 w-10 shrink-0 object-contain"
+        className="h-11 w-11 shrink-0 rounded-xl object-contain shadow-[0_5px_14px_rgba(10,63,125,0.16)]"
       />
       {!compact && (
         <span className="font-display text-[1.38rem] leading-none tracking-[-0.065em] text-[#102B46]">

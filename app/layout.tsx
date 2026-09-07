@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} | Laundry, Dry Cleaning & Iron Press`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: DEFAULT_DESCRIPTION,
+  description: "DhobiXpert makes laundry effortless with professional care, doorstep pickup, and fresh delivery.",
   applicationName: SITE_NAME,
   icons: {
     icon: [{ url: MARKETING_ASSET_PATHS.logo, type: "image/png" }],
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: `${SITE_NAME} | Laundry, Dry Cleaning & Iron Press`,
-    description: DEFAULT_DESCRIPTION,
+    description: "DhobiXpert makes laundry effortless with professional care, doorstep pickup, and fresh delivery.",
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: `${SITE_NAME} | Laundry, Dry Cleaning & Iron Press`,
-    description: DEFAULT_DESCRIPTION,
+    description: "DhobiXpert makes laundry effortless with professional care, doorstep pickup, and fresh delivery.",
     images: [absoluteSiteUrl(DEFAULT_OG_IMAGE)],
   },
 };
