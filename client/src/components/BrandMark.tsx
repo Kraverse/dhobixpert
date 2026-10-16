@@ -17,7 +17,7 @@ export function BrandMark({ className, compact = false }: BrandMarkProps) {
         className="h-10 w-10 shrink-0 object-contain"
       />
       {!compact && (
-        <span className="font-display text-[1.38rem] leading-none tracking-[-0.065em] text-[#102B46]">
+        <span className="font-display text-[1.18rem] leading-[1.05] tracking-[-0.035em] text-[#102B46] sm:text-[1.28rem]">
           {businessConfig.name}
         </span>
       )}
