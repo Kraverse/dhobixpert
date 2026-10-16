@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   icons: {
-    // Return a real PNG from a stable same-origin URL; Google Search does not currently support SVG favicons.
-    icon: [{ url: "/brand-icon", type: "image/png", sizes: "64x64" }],
+    // Use the existing branded DhobiXpert logo asset for the browser and search favicon.
+    icon: [{ url: MARKETING_ASSET_PATHS.logo, type: "image/png", sizes: "512x512" }],
     apple: [{ url: MARKETING_ASSET_PATHS.logo, type: "image/png" }],
   },
   openGraph: {
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    images: [{ url: absoluteSiteUrl(DEFAULT_OG_IMAGE), width: 512, height: 512, alt: `${SITE_NAME} mark` }],
+    images: [{ url: absoluteSiteUrl(DEFAULT_OG_IMAGE), width: 512, height: 512, alt: `${SITE_NAME} logo` }],
   },
   twitter: {
     card: "summary_large_image",
