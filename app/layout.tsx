@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   icons: {
-    // Keep the search favicon on a stable, directly crawlable static path.
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml", sizes: "any" }],
+    // Return a real PNG from a stable same-origin URL; Google Search does not currently support SVG favicons.
+    icon: [{ url: "/brand-icon", type: "image/png", sizes: "64x64" }],
     apple: [{ url: MARKETING_ASSET_PATHS.logo, type: "image/png" }],
   },
   openGraph: {
