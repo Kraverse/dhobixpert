@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   icons: {
-    icon: [{ url: MARKETING_ASSET_PATHS.logo, type: "image/png" }],
+    // Keep the search favicon on a stable, directly crawlable static path.
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml", sizes: "any" }],
     apple: [{ url: MARKETING_ASSET_PATHS.logo, type: "image/png" }],
   },
   openGraph: {
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     images: [{ url: absoluteSiteUrl(DEFAULT_OG_IMAGE), width: 512, height: 512, alt: `${SITE_NAME} mark` }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${SITE_NAME} | Laundry, Dry Cleaning & Iron Press`,
     description: DEFAULT_DESCRIPTION,
     images: [absoluteSiteUrl(DEFAULT_OG_IMAGE)],
