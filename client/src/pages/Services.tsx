@@ -10,10 +10,10 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { services } from "@/config/business";
 
 const serviceDetails = [
-  { icon: Shirt, note: "Everyday essentials", details: ["Wash, dry & fold", "Pickup and delivery flow"], tone: "bg-[#EAF5F8]", detail: "A considered care path for everyday washing, drying and folding, with each step kept clear from pickup through delivery." },
-  { icon: Sparkles, note: "Delicates and tailored items", details: ["Garment-conscious handling", "Dedicated service category"], tone: "bg-[#F3F4F8]", detail: "A dedicated care category for delicate and premium garments, presented with the same simple doorstep booking flow." },
-  { icon: WandSparkles, note: "Ready-to-wear finish", details: ["Crisp press finish", "Item-level service category"], tone: "bg-[#F6F6F0]", detail: "A crisp finishing service for clothes that are ready to wear, with the final amount confirmed during booking review." },
-  { icon: Feather, note: "Extra-considered fabrics", details: ["Special handling path", "Fabric-first approach"], tone: "bg-[#F1F8F5]", detail: "A more considered path for fabrics that need added attention, with service details kept visible before you reserve a window." },
+  { icon: Shirt, note: "Everyday essentials", bestFor: "Everyday garments and wash, dry & fold needs.", details: ["Wash, dry & fold", "Pickup and delivery flow"], tone: "bg-[#EAF5F8]", detail: "A considered care path for everyday washing, drying and folding, with each step kept clear from pickup through delivery." },
+  { icon: Sparkles, note: "Delicates and tailored items", bestFor: "Delicate, tailored and premium garments.", details: ["Garment-conscious handling", "Dedicated service category"], tone: "bg-[#F3F4F8]", detail: "A dedicated care category for delicate and premium garments, presented with the same simple doorstep booking flow." },
+  { icon: WandSparkles, note: "Ready-to-wear finish", bestFor: "Items that need a clean, pressed finish.", details: ["Crisp press finish", "Item-level service category"], tone: "bg-[#F6F6F0]", detail: "A crisp finishing service for clothes that are ready to wear, with the final amount confirmed during booking review." },
+  { icon: Feather, note: "Extra-considered fabrics", bestFor: "Fabrics or garments that may need added attention.", details: ["Special handling path", "Fabric-first approach"], tone: "bg-[#F1F8F5]", detail: "A more considered path for fabrics that need added attention, with service details kept visible before you reserve a window." },
 ];
 
 type Review = { id: string; rating: number; title: string; body: string; created_at: string };
@@ -105,11 +105,21 @@ export default function Services() {
                     <p className="eyebrow">0{index + 1} / {detail.note}</p>
                     <h2 className="mt-4 font-display text-4xl tracking-[-0.06em] text-[#102B46] sm:text-5xl">{service.title}</h2>
                     <p className="mt-5 max-w-xl text-base leading-7 text-[#52677C]">{service.description}</p>
+                    <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                      <div className="rounded-2xl border border-white/75 bg-white/65 p-4">
+                        <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#537685]">Best for</p>
+                        <p className="mt-1 text-sm leading-5 text-[#31596F]">{detail.bestFor}</p>
+                      </div>
+                      <div className="rounded-2xl border border-white/75 bg-white/65 p-4">
+                        <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#537685]">Pricing basis</p>
+                        <p className="mt-1 text-sm leading-5 text-[#31596F]">A live estimate is shown during booking review before you confirm.</p>
+                      </div>
+                    </div>
                     <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                       {detail.details.map((item) => <li key={item} className="flex items-center gap-2 text-xs font-bold text-[#38536C]"><span className="grid h-5 w-5 place-items-center rounded-full bg-white text-[#315D6C]"><Check className="h-3 w-3" strokeWidth={3} /></span>{item}</li>)}
                     </ul>
-                    <div className="mt-8 flex flex-wrap items-center gap-4">
-                      <span className="service-pricing-tag"><Droplets className="h-3.5 w-3.5" />{service.price}</span>
+                    <p className="mt-5 text-xs leading-5 text-[#60768A]">Before pickup, use the optional care notes at booking review to flag delicate fabrics or share handoff instructions. Check the live catalogue for the service options available for your order.</p>
+                    <div className="mt-7 flex flex-wrap items-center gap-4">
                       <Link href="/book" className="button-secondary" onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>Book Now <ArrowRight className="h-4 w-4" /></Link>
                     </div>
                   </div>

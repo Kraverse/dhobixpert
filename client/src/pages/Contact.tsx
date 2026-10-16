@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send, X } from "lucide-react";
 import { PageHeading } from "@/components/PageHeading";
 import { PageShell } from "@/components/PageShell";
@@ -13,6 +13,18 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const topic = params.get("topic");
+    const reference = params.get("reference")?.trim();
+    if (!topic && !reference) return;
+    setForm((current) => ({
+      ...current,
+      topic: topic || current.topic,
+      message: reference ? `Order reference: ${reference}\n\n${current.message}`.trimEnd() : current.message,
+    }));
+  }, []);
 
   function update(field: keyof ContactForm, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
