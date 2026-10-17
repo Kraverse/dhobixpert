@@ -6,7 +6,7 @@ const bookingPage = readFileSync(new URL("../client/src/pages/Book.tsx", import.
 describe("booking catalogue display", () => {
   it("renders persisted service prices and identifies provisional launch rates", () => {
     expect(bookingPage).toContain("const priceByService = new Map(catalog.prices.map");
-    expect(bookingPage).toContain("Draft launch tariff:");
+    expect(bookingPage).toContain("Rate shown at review");
     expect(bookingPage).toContain("per {price.unit}");
   });
 });

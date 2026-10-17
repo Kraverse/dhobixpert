@@ -42,7 +42,8 @@ describe("Visual Evolution Phase 3 presentation boundaries", () => {
     expect(services).toContain('href="/book"');
     expect(services).toContain("Book Now");
     expect(services).not.toContain("Book this service");
-    expect(services).toContain("service-pricing-tag");
+    expect(services).toContain("Pricing basis");
+    expect(services).toContain("A live estimate is shown during booking review");
     expect(services).toContain("setSelectedService(service)");
     expect(services).toContain("/api/reviews");
     expect(services).toContain("Loading service details");

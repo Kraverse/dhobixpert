@@ -19,9 +19,9 @@ describe("preserved-app links to App Router routes", () => {
   });
 
   it("uses a Next.js footer-only Admin Login link for the protected administrator route", () => {
-    expect(footer).toContain('<NextLink href="/admin/login"');
+    expect(footer).toContain('<NextLink href="/auth/login?next=%2Fadmin"');
     expect(footer).toContain("Admin Login");
     expect(footer).not.toContain("Owner access");
-    expect(footer).not.toContain('<Link href="/admin/login"');
+    expect(footer).not.toContain('<Link href="/auth/login?next=%2Fadmin"');
   });
 });

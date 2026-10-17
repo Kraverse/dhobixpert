@@ -8,7 +8,7 @@ const adminPage = readFileSync(new URL("../app/admin/page.tsx", import.meta.url)
 
 describe("administrator login entry", () => {
   it("keeps the administrator entry subtle and footer-only", () => {
-    expect(footer).toContain('href="/admin/login"');
+    expect(footer).toContain('href="/auth/login?next=%2Fadmin"');
     expect(footer).toContain("Admin Login");
     expect(footer).not.toContain("Owner access");
   });
@@ -16,7 +16,7 @@ describe("administrator login entry", () => {
   it("uses the existing authentication panel with an administrator presentation rather than a second credential system", () => {
     expect(adminLoginPage).toContain('<AuthPanel mode="login" audience="admin" />');
     expect(authPanel).toContain('type AuthAudience = "customer" | "admin"');
-    expect(authPanel).toContain("DhobiExpert Admin.");
+    expect(authPanel).toContain("DhobiXpert Admin.");
     expect(authPanel).toContain("supabase.auth.signInWithPassword");
   });
 

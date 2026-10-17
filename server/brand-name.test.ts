@@ -4,7 +4,7 @@ import { SITE_NAME } from "../lib/site";
 
 describe("DhobiExpert public branding", () => {
   it("uses the corrected display name in shared website and customer configuration", () => {
-    expect(SITE_NAME).toBe("DhobiExpert");
-    expect(businessConfig.name).toBe("DhobiExpert");
+    expect(SITE_NAME).toBe("DhobiXpert");
+    expect(businessConfig.name).toBe("DhobiXpert");
   });
 });

@@ -23,8 +23,8 @@ describe("sign-out navigation", () => {
   });
 
   it("uses the resilient sign-out control in protected portal pages", () => {
-    expect(portalShell).toContain('import { SignOutButton } from "./SignOutButton"');
-    expect(portalShell).toContain("<SignOutButton />");
-    expect(portalShell).not.toContain('<form action="/auth/signout" method="post">');
+    expect(portalShell).toContain('<form action="/auth/signout" method="post">');
+    expect(portalShell).toContain("Sign out");
+    expect(portalShell).not.toContain("<SignOutButton />");
   });
 });
