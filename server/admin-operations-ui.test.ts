@@ -16,6 +16,10 @@ describe("owner dashboard asynchronous states", () => {
     expect(adminOperations).toContain("Save rate");
     expect(adminOperations).toContain("FUTURE AVAILABILITY");
     expect(adminOperations).toContain("Add selected slot");
+    expect(adminOperations).toContain("Publish next 7 days");
+    expect(adminOperations).toContain("pickup 10:00–12:00 and delivery 17:00–19:00 IST");
+    expect(adminOperations).toContain("capacity: 10");
+    expect(adminOperations).toContain("paused windows were left unchanged");
     expect(adminOperations).toContain('fetch("/api/admin/catalogue")');
     expect(adminOperations).toContain('fetch("/api/admin/slots")');
   });
