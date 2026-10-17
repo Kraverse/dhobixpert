@@ -57,6 +57,7 @@ export function AdminOperations() {
   const [loadError, setLoadError] = useState("");
   const [savingRateId, setSavingRateId] = useState<string | null>(null);
   const [savingSlot, setSavingSlot] = useState(false);
+  const [publishingSchedule, setPublishingSchedule] = useState(false);
   const [changingSlotId, setChangingSlotId] = useState<string | null>(null);
   const [selectedOrder, setSelectedOrder] = useState<BookingDetail | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
@@ -158,6 +159,87 @@ export function AdminOperations() {
     } finally { setSavingSlot(false); }
   }
 
+  async function publishStandardSchedule() {
+    if (!slotForm.serviceAreaId) {
+      setNotice({ tone: "error", text: "Choose an active service area before publishing booking windows." });
+      return;
+    }
+
+    setPublishingSchedule(true);
+    setNotice(null);
+    const added: FutureSlot[] = [];
+    const failures: string[] = [];
+    let skipped = 0;
+    const existingStarts = new Set(
+      futureSlots
+        .filter((slot) => slot.service_area_id === slotForm.serviceAreaId)
+        .map((slot) => `${slot.kind}|${slot.starts_at}`),
+    );
+    const startOfToday = new Date(`${indiaCalendarKey(new Date())}T00:00:00+05:30`);
+    const defaultWindows = [
+      { kind: "pickup" as const, starts: "10:00", ends: "12:00" },
+      { kind: "delivery" as const, starts: "17:00", ends: "19:00" },
+    ];
+
+    try {
+      for (let offset = 1; offset <= 7; offset += 1) {
+        const day = indiaCalendarKey(new Date(startOfToday.getTime() + offset * 24 * 60 * 60 * 1000));
+        for (const window of defaultWindows) {
+          const startsAt = new Date(`${day}T${window.starts}:00+05:30`).toISOString();
+          const endsAt = new Date(`${day}T${window.ends}:00+05:30`).toISOString();
+          const key = `${window.kind}|${startsAt}`;
+          if (existingStarts.has(key)) {
+            skipped += 1;
+            continue;
+          }
+
+          try {
+            const response = await fetch("/api/admin/slots", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                serviceAreaId: slotForm.serviceAreaId,
+                kind: window.kind,
+                startsAt,
+                endsAt,
+                capacity: 10,
+              }),
+            });
+            const payload = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(payload.error || "The window could not be published.");
+            added.push(payload.slot as FutureSlot);
+            existingStarts.add(key);
+          } catch (error) {
+            failures.push(`${day} ${window.kind}: ${error instanceof Error ? error.message : "The window could not be published."}`);
+          }
+        }
+      }
+
+      if (added.length) {
+        setFutureSlots((current) => [...current, ...added].sort((a, b) => a.starts_at.localeCompare(b.starts_at)));
+      }
+
+      if (failures.length) {
+        setNotice({
+          tone: "error",
+          text: `Published ${added.length} window(s), skipped ${skipped} existing window(s), and had ${failures.length} issue(s). First issue: ${failures[0]}`,
+        });
+      } else if (!added.length) {
+        setNotice({
+          tone: "success",
+          text: `No new windows needed. All ${skipped} matching windows already exist for the next seven days; paused windows were left unchanged.`,
+        });
+      } else {
+        setNotice({
+          tone: "success",
+          text: `Published ${added.length} window(s) for ${serviceAreaById.get(slotForm.serviceAreaId)?.name || "the selected area"}: pickup 10:00–12:00 and delivery 17:00–19:00 IST, capacity 10 per window. ${skipped} existing window(s) were left unchanged.`,
+        });
+      }
+    } finally {
+      setPublishingSchedule(false);
+    }
+  }
+
   async function changeSlotAvailability(slot: FutureSlot) {
     setChangingSlotId(slot.id);
     setNotice(null);
@@ -213,7 +295,7 @@ export function AdminOperations() {
 
     <section className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6"><SectionHeading icon={<Settings2 className="h-5 w-5" />} eyebrow="COMMERCIAL CATALOGUE" title="Current service rates" action={isLoading ? "Loading rates…" : `${services.length} active services`} /><p className="mt-3 max-w-3xl text-sm leading-6 text-[#607786]">Save a rate to retire the previous live rate and preserve it in pricing history. The new rate becomes the current server-side price for future quotes only.</p><div className="mt-6 grid gap-3 lg:grid-cols-2">{isLoading ? <LoadingPanel label="Loading commercial rates…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : services.map((service) => <article key={service.id} className="rounded-xl border border-[#D7E7E9] bg-[#FBFEFE] p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="text-sm font-bold text-[#203B50]">{service.name}</h3><p className="mt-1 text-xs text-[#607786]">{service.currentPrice ? `Per ${service.currentPrice.unit} · live since ${dateTime.format(new Date(service.currentPrice.active_from))}` : "No current price"}</p></div><IndianRupee className="h-4 w-4 text-[#1667D9]" /></div><div className="mt-4 flex items-end gap-2"><label className="min-w-0 flex-1 text-xs font-bold text-[#537685]">Rate<input aria-label={`${service.name} rate`} type="number" min="0" max="100000" step="0.01" value={rateDrafts[service.id] || ""} onChange={(event) => setRateDrafts((current) => ({ ...current, [service.id]: event.target.value }))} disabled={!service.currentPrice || savingRateId === service.id} className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-3 text-sm font-bold text-[#203B50] outline-none focus:border-[#1667D9] disabled:bg-slate-50" /></label><span className="mb-2 text-xs font-bold text-[#607786]">/{service.currentPrice?.unit || "—"}</span><button type="button" onClick={() => void updateRate(service)} disabled={!service.currentPrice || savingRateId === service.id || !rateDrafts[service.id]?.trim()} className="mb-0 h-10 rounded-lg bg-[#102C45] px-3 text-xs font-extrabold text-white disabled:opacity-50">{savingRateId === service.id ? "Saving…" : "Save rate"}</button></div></article>)}</div></section>
 
-    <section className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6"><SectionHeading icon={<CalendarPlus className="h-5 w-5" />} eyebrow="FUTURE AVAILABILITY" title="Booking slots" action={isLoading ? "Loading slots…" : `${futureSlots.length} future slots`} /><p className="mt-3 max-w-3xl text-sm leading-6 text-[#607786]">Pick a future day on the calendar to prefill an operational pickup or delivery window, then adjust the time if needed. All calendar times are shown in India Standard Time. A reserved slot cannot be paused or reopened from this dashboard.</p><div className="mt-6 grid gap-6 xl:grid-cols-[1.15fr_0.85fr]"><BookingSlotCalendar month={calendarMonth} slots={futureSlots} selectedDay={selectedCalendarDay} disabled={isLoading || !!loadError} onMonthChange={(delta) => setCalendarMonth((current) => new Date(current.getFullYear(), current.getMonth() + delta, 1))} onSelectDay={selectCalendarDay} /><form onSubmit={createSlot} className="grid content-start gap-3 rounded-xl bg-[#F7FBFB] p-4"><p className="text-[11px] font-extrabold tracking-[0.16em] text-[#537685]">ADD FUTURE WINDOW</p><label className="text-xs font-bold text-[#537685]">Service area<select value={slotForm.serviceAreaId} onChange={(event) => setSlotForm((current) => ({ ...current, serviceAreaId: event.target.value }))} className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" disabled={isLoading || !!loadError}>{serviceAreas.map((area) => <option key={area.id} value={area.id}>{area.name} · {area.postal_codes.join(", ")}</option>)}</select></label><label className="text-xs font-bold text-[#537685]">Kind<select value={slotForm.kind} onChange={(event) => setSlotKind(event.target.value as SlotForm["kind"])} className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]"><option value="pickup">Pickup</option><option value="delivery">Delivery</option></select></label><div className="grid gap-3 sm:grid-cols-2"><label className="text-xs font-bold text-[#537685]">Starts<input type="datetime-local" value={slotForm.startsAt} onChange={(event) => { const day = event.target.value.slice(0, 10); setSelectedCalendarDay(day || null); setSlotForm((current) => ({ ...current, startsAt: event.target.value })); }} required className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" /></label><label className="text-xs font-bold text-[#537685]">Ends<input type="datetime-local" value={slotForm.endsAt} onChange={(event) => setSlotForm((current) => ({ ...current, endsAt: event.target.value }))} required className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" /></label></div><label className="text-xs font-bold text-[#537685]">Capacity<input type="number" min="1" max="100" value={slotForm.capacity} onChange={(event) => setSlotForm((current) => ({ ...current, capacity: event.target.value }))} required className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" /></label><button type="submit" disabled={savingSlot || isLoading || !!loadError || !slotForm.serviceAreaId} className="h-10 rounded-lg bg-[#1667D9] px-4 text-xs font-extrabold text-white disabled:opacity-50">{savingSlot ? "Adding…" : "Add selected slot"}</button></form></div><div className="mt-6 overflow-x-auto">{isLoading ? <LoadingPanel label="Loading future booking slots…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : <FutureSlotTable slots={futureSlots} serviceAreaById={serviceAreaById} changingSlotId={changingSlotId} onAvailabilityChange={changeSlotAvailability} />}</div></section>
+    <section className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6"><SectionHeading icon={<CalendarPlus className="h-5 w-5" />} eyebrow="FUTURE AVAILABILITY" title="Booking slots" action={isLoading ? "Loading slots…" : `${futureSlots.length} future slots`} /><p className="mt-3 max-w-3xl text-sm leading-6 text-[#607786]">Pick a future day on the calendar to prefill an operational pickup or delivery window, then adjust the time if needed. All calendar times are shown in India Standard Time. A reserved slot cannot be paused or reopened from this dashboard.</p><div className="mt-6 grid gap-6 xl:grid-cols-[1.15fr_0.85fr]"><BookingSlotCalendar month={calendarMonth} slots={futureSlots} selectedDay={selectedCalendarDay} disabled={isLoading || !!loadError} onMonthChange={(delta) => setCalendarMonth((current) => new Date(current.getFullYear(), current.getMonth() + delta, 1))} onSelectDay={selectCalendarDay} /><form onSubmit={createSlot} className="grid content-start gap-3 rounded-xl bg-[#F7FBFB] p-4"><p className="text-[11px] font-extrabold tracking-[0.16em] text-[#537685]">ADD FUTURE WINDOW</p><label className="text-xs font-bold text-[#537685]">Service area<select value={slotForm.serviceAreaId} onChange={(event) => setSlotForm((current) => ({ ...current, serviceAreaId: event.target.value }))} className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" disabled={isLoading || !!loadError}>{serviceAreas.map((area) => <option key={area.id} value={area.id}>{area.name} · {area.postal_codes.join(", ")}</option>)}</select></label><label className="text-xs font-bold text-[#537685]">Kind<select value={slotForm.kind} onChange={(event) => setSlotKind(event.target.value as SlotForm["kind"])} className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]"><option value="pickup">Pickup</option><option value="delivery">Delivery</option></select></label><div className="grid gap-3 sm:grid-cols-2"><label className="text-xs font-bold text-[#537685]">Starts<input type="datetime-local" value={slotForm.startsAt} onChange={(event) => { const day = event.target.value.slice(0, 10); setSelectedCalendarDay(day || null); setSlotForm((current) => ({ ...current, startsAt: event.target.value })); }} required className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" /></label><label className="text-xs font-bold text-[#537685]">Ends<input type="datetime-local" value={slotForm.endsAt} onChange={(event) => setSlotForm((current) => ({ ...current, endsAt: event.target.value }))} required className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" /></label></div><label className="text-xs font-bold text-[#537685]">Capacity<input type="number" min="1" max="100" value={slotForm.capacity} onChange={(event) => setSlotForm((current) => ({ ...current, capacity: event.target.value }))} required className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-2 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" /></label><button type="submit" disabled={savingSlot || isLoading || !!loadError || !slotForm.serviceAreaId} className="h-10 rounded-lg bg-[#1667D9] px-4 text-xs font-extrabold text-white disabled:opacity-50">{savingSlot ? "Adding…" : "Add selected slot"}</button><button type="button" onClick={() => void publishStandardSchedule()} disabled={publishingSchedule || savingSlot || isLoading || !!loadError || !slotForm.serviceAreaId} className="h-10 rounded-lg border border-[#1667D9] px-4 text-xs font-extrabold text-[#1667D9] disabled:opacity-50">{publishingSchedule ? "Publishing windows…" : "Publish next 7 days"}</button><p className="text-[11px] leading-5 text-[#607786]">Publishes pickup 10:00–12:00 and delivery 17:00–19:00 IST each day for the selected area, with capacity 10 per window. Existing windows are left unchanged.</p></form></div><div className="mt-6 overflow-x-auto">{isLoading ? <LoadingPanel label="Loading future booking slots…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : <FutureSlotTable slots={futureSlots} serviceAreaById={serviceAreaById} changingSlotId={changingSlotId} onAvailabilityChange={changeSlotAvailability} />}</div></section>
 
     <section className="rounded-2xl border border-[#D7E7E9] p-5 sm:p-6"><SectionHeading icon={<ClipboardList className="h-5 w-5" />} eyebrow="RECENT BOOKINGS" title="Current order status" action={isLoading ? "Loading bookings…" : bookingSearch || bookingStatusFilter ? `${filteredBookings.length} matching of ${bookings.length} recent` : `Latest ${bookings.length} of 50`} /><p className="mt-3 max-w-3xl text-sm leading-6 text-[#607786]">Find operational bookings by order reference or care name, then narrow the privacy-minimised recent list by order status. A status can move only to the next allowed step in the secure lifecycle.</p><div className="mt-5 grid gap-3 rounded-xl bg-[#F7FBFB] p-4 md:grid-cols-[minmax(0,1fr)_12rem_auto]"><label className="min-w-0 text-xs font-bold text-[#537685]">Find booking<div className="relative mt-1.5"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#537685]" /><input aria-label="Search recent bookings" type="search" value={bookingSearch} onChange={(event) => setBookingSearch(event.target.value)} placeholder="Order reference or care" className="h-10 w-full rounded-lg border border-[#CDE3E7] bg-white py-2 pl-9 pr-3 text-sm text-[#203B50] outline-none focus:border-[#1667D9]" /></div></label><label className="text-xs font-bold text-[#537685]">Order status<select aria-label="Filter recent bookings by status" value={bookingStatusFilter} onChange={(event) => setBookingStatusFilter(event.target.value)} className="mt-1.5 h-10 w-full rounded-lg border border-[#CDE3E7] bg-white px-3 text-sm text-[#203B50] outline-none focus:border-[#1667D9]"><option value="">All statuses</option>{bookingStatuses.map((status) => <option key={status} value={status}>{statusLabel(status)}</option>)}</select></label>{bookingSearch || bookingStatusFilter ? <button type="button" onClick={() => { setBookingSearch(""); setBookingStatusFilter(""); }} className="self-end h-10 rounded-lg border border-[#CDE3E7] bg-white px-3 text-xs font-bold text-[#31596F] hover:bg-[#EAF8FA]">Clear filters</button> : <span className="hidden md:block" />}</div>{!isLoading && !loadError && bookings.length ? <p role="status" className="mt-3 text-xs font-bold text-[#607786]">{bookingSearch || bookingStatusFilter ? `${filteredBookings.length} booking${filteredBookings.length === 1 ? "" : "s"} match the active filters.` : "Showing the latest 50 privacy-minimised operational bookings."}</p> : null}<div className="mt-6 overflow-x-auto">{isLoading ? <LoadingPanel label="Loading recent customer bookings…" /> : loadError ? <RetryPanel message={loadError} onRetry={() => void load()} /> : !bookings.length ? <p className="rounded-xl border border-dashed border-[#BFD7DB] p-5 text-sm text-[#607786]">No customer bookings have been recorded yet. Real bookings will appear here as soon as customers complete the secure scheduling flow.</p> : !filteredBookings.length ? <p role="status" className="rounded-xl border border-dashed border-[#BFD7DB] p-5 text-sm text-[#607786]">No recent bookings match these filters. Clear them to return to the latest operational list.</p> : <table className="min-w-[880px] w-full text-left text-sm"><thead className="border-y border-[#D7E7E9] text-[11px] font-extrabold tracking-[0.14em] text-[#537685]"><tr><th className="py-3 pr-5">REFERENCE</th><th className="py-3 pr-5">CARE</th><th className="py-3 pr-5">PICKUP</th><th className="py-3 pr-5">STATUS</th><th className="py-3 pr-5">PAYMENT</th><th className="py-3 pr-5 text-right">TOTAL</th><th className="py-3 text-right">DETAIL</th></tr></thead><tbody>{filteredBookings.map((booking) => <tr key={booking.id} className="border-b border-[#E4EEF0] align-top"><td className="py-4 pr-5 font-bold text-[#203B50]">{booking.order_reference}<span className="mt-1 block text-xs font-normal text-[#7B909C]">{dateTime.format(new Date(booking.created_at))}</span></td><td className="py-4 pr-5 text-[#607786]">{booking.items.length ? booking.items.map((item) => `${item.service_name_snapshot} × ${item.quantity} ${item.unit_snapshot}`).join(" · ") : "Service details unavailable"}</td><td className="py-4 pr-5 text-[#607786]">{booking.pickupSlot ? <span className="inline-flex items-center gap-1.5"><CalendarClock className="h-3.5 w-3.5 text-[#1667D9]" />{dateTime.format(new Date(booking.pickupSlot.starts_at))}</span> : "Pending scheduling"}</td><td className="py-4 pr-5"><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ${statusTone(booking.status)}`}>{statusLabel(booking.status)}</span></td><td className="py-4 pr-5 text-[#607786]">{statusLabel(booking.payment_status)}</td><td className="py-4 pr-5 text-right font-bold text-[#203B50]">{money.format(Number(booking.total_amount))}</td><td className="py-4 text-right"><button type="button" onClick={() => void openOrderDetail(booking.id)} className="rounded-lg border border-[#CDE3E7] px-3 py-2 text-xs font-bold text-[#31596F] hover:bg-[#F7FBFB]">View details</button></td></tr>)}</tbody></table>}</div>{detailLoading ? <div className="mt-6"><LoadingPanel label="Loading protected booking details…" /></div> : detailError ? <div className="mt-6"><RetryPanel message={detailError} onRetry={() => selectedOrder && void openOrderDetail(selectedOrder.id)} /></div> : selectedOrder ? <BookingDetailPanel order={selectedOrder} nextStatus={nextOrderStatus} note={orderNote} saving={savingOrderStatus} onClose={() => { setSelectedOrder(null); setDetailError(""); }} onNextStatusChange={setNextOrderStatus} onNoteChange={setOrderNote} onSubmit={() => void updateSelectedOrderStatus()} /> : null}</section>
 
