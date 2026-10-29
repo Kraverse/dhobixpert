@@ -12,9 +12,8 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   icons: {
-    // Use the existing branded DhobiXpert logo asset for the browser and search favicon.
-    icon: [{ url: MARKETING_ASSET_PATHS.logo, type: "image/png", sizes: "512x512" }],
-    apple: [{ url: MARKETING_ASSET_PATHS.logo, type: "image/png" }],
+    icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png" }],
   },
   openGraph: {
     title: `${SITE_NAME} | Laundry, Dry Cleaning & Iron Press`,
