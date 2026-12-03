@@ -24,6 +24,9 @@ These changes are not production fixes until the branch passes CI, is merged and
 | Medium | Session proxy allows requests through when public Supabase configuration is missing. | Confirm every protected page/API independently fails closed; test missing-config behavior. |
 | Medium | Asset presigned URL host is supplied by the upstream asset service. | Verify the upstream provider contract and restrict redirect hosts if the provider has a stable documented host allow-list. |
 | Operational | Vercel firewall, backups/PITR, alerting, environment variables and Supabase Auth redirect allow-list are account-level settings. | Verify them in the live provider dashboards; source code cannot prove these settings. |
+| Repository governance | The inspected branches were unprotected; no branch-protection update endpoint was available in this session. | Protect `main`, require PR review and passing checks, block force-push/deletion, and enable secret/dependency scanning where available. |
+| Migration rollout | The two new SQL migrations are committed but not applied. The connected Supabase account did not expose the app's historical project; no database was changed. | Reconnect the correct project, apply both migrations in order, then verify grants and slot counters before claiming the fixes are live. |
+| CI verification | The workflow is new and no GitHub Actions run was returned yet. | Merge only after preview/build checks are available; run audit, type-check, lint, tests and build before production release. |
 
 ## Existing positive controls to preserve
 

@@ -8,7 +8,7 @@
 - Build command: `pnpm build`.
 - Start command: `pnpm start`.
 
-The owner supplied https://dhobixpert.com as the live website. Its current availability, Vercel project binding, production deployment SHA and response headers were not verifiable through the repository connection in this review. Treat them as pending live checks, not confirmed failures.
+The owner supplied https://dhobixpert.com as the live website. The current Vercel connector could not inspect the projects. GitHub's PR integration reported three preview projects with legacy DhobyExpert names; confirm which one owns production before removing or changing any project. The live site's availability, deployment SHA and response headers remain unverified—not confirmed failures.
 
 ## Required environment
 

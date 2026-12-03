@@ -21,7 +21,7 @@ Doorstep laundry, dry-cleaning and garment-care platform.
 
 ## Quick start
 
-Requirements: Node.js 20.9+ and pnpm 10.
+Requirements: Node.js 22+ and pnpm 10.
 
 ```bash
 corepack enable

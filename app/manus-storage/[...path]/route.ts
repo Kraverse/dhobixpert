@@ -3,7 +3,7 @@ import { MARKETING_ASSET_PATHS, getLocalDevelopmentAssetFallback } from "../../.
 
 const ALLOWED_ASSET_NAMES = new Set(Object.values(MARKETING_ASSET_PATHS).map((value) => value.replace("/manus-storage/", "")));
 
-export async function GET(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
+export async function GET(_request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
   if (path.length !== 1 || !ALLOWED_ASSET_NAMES.has(path[0])) {
     return NextResponse.json({ error: "Asset not found" }, { status: 404 });
