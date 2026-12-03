@@ -301,3 +301,173 @@ The administrator Recent bookings section now filters the already-authorized, pr
 
 On 26 August 2026, a sandbox restart initially checked out an older managed-project snapshot that lacked the owner booking controls. The source was restored from the connected GitHub repository at commit `18c137c`, which matches the already documented controlled browser verification above. A newly active isolated administrator/customer fixture was then removed without reusing it: the order, status history, items, slots, price, service, category, service area, address, profiles, Auth users, notification, and operational alert were deleted. The post-cleanup verification returned zero remaining rows for every fixture identifier and no matching temporary Auth users. No credentials or local fixture file were retained.
 
+
+---
+
+## Original file: `PHASE_A_AUDIT.md`
+
+# DhobyExpert Phase A — Architecture Audit
+
+**Audit scope:** Existing approved frontend only. No customer-facing implementation was changed during this phase.
+
+## Current Architecture
+
+DhobyExpert is currently a **React 19 + Vite 7 single-page application** written in TypeScript. Client-side navigation is handled by Wouter, styling uses Tailwind CSS 4, interface motion uses Framer Motion, and the static production bundle is served by a minimal Express fallback server. The project does **not** presently use Next.js, the Next App Router, Supabase, server actions, API routes, a database client, or authentication.
+
+| Area | Current implementation | Production implication |
+|---|---|---|
+| Application shell | `client/src/App.tsx` with Wouter routes and a light ThemeContext | Public routes are established, but protected customer/admin/delivery routing is absent. |
+| Pages | Home, Services, How It Works, About, Contact, FAQ, Booking, Tracking, Privacy, Terms | The approved marketing surface can be preserved; account, order-history, admin, and delivery pages do not exist. |
+| Server | `server/index.ts` only serves static output and SPA fallback | No API boundary, authorization layer, webhook endpoint, or server-side price calculation exists. |
+| Data/state | `client/src/config/business.ts`, page-local constants, and component `useState` | All critical catalog, booking, order, pricing, and configuration data is mock or static. |
+| Forms | Local validation and state transitions in Booking and Contact | Forms do not persist, authenticate users, validate server-side, or rate limit submissions. |
+| 3D | `HeroVisual.tsx` lazy-loads `@splinetool/react-spline`, gates desktop use with `matchMedia`, honors reduced motion, and has a static image fallback | The performance pattern should be retained. The Spline scene URL is currently unset, so the static fallback is always used. |
+| Maps | A prebuilt `MapView` exists but is unused | It relies on a Manus proxy and demo defaults, not the requested Google Maps API-key architecture. |
+
+## Existing Pages and Components
+
+The approved customer-facing pages are `/`, `/services`, `/how-it-works`, `/about`, `/contact`, `/faq`, `/book`, `/tracking`, `/privacy`, and `/terms`. Shared presentation components include `NavBar`, `Footer`, `PageShell`, `PageHeading`, `SectionHeading`, `BrandMark`, `AnimatedInView`, `HeroVisual`, and shadcn-derived UI primitives. These are the visual assets that should be carried into the production build rather than recreated as generic templates.
+
+## Mock Data and Flows to Replace
+
+| Surface | Present mock implementation | Required production connection |
+|---|---|---|
+| Service catalog and pricing | Static `services` array in `business.ts` and local service-detail arrays | `service_categories`, `services`, `service_prices`, and business settings. |
+| Business information | Static phone, email, service-area text, and images | `business_settings`, `service_areas`, and managed storage URLs. |
+| Booking | Two local steps that only set React state | Authenticated address selection, availability validation, server-side pricing, payment, and order creation. |
+| Tracking | Static `DHX1024` response with a timed local state change | Authenticated/public-safe order lookup, order items, delivery details, status history, and realtime updates where appropriate. |
+| Contact | `preventDefault()` plus local success state | Secure submission persistence, input validation, rate limiting, and an operational notification path. |
+| FAQ and home previews | Static configuration and page-local arrays | Business-managed content if operational editing is required; otherwise retain as controlled static marketing copy. |
+
+## Recommended Data Model
+
+The requested Supabase model is appropriate. The core relationships should be **profiles → addresses/orders/notifications**, **service_categories → services → service_prices**, and **orders → order_items/order_status_history/payments/delivery_assignments/coupon_redemptions/reviews**. `orders` must store immutable monetary snapshots; pricing must never be calculated from browser-supplied totals. `service_areas` and `business_settings` provide operational configuration, while `audit_logs` records privileged administration.
+
+## Security and Production Findings
+
+The existing `.gitignore` correctly excludes `.env*` files, but there is currently no `.env.example`, database migration directory, RLS policy, input-validation schema, test script, lint script, server authorization, webhook verification, or rate limiting. Supabase and Razorpay packages are not installed. The current map wrapper must not be used as-is for the requested deployment model because it uses Manus proxy variables and a demo map identifier. No authenticated page should be indexed once accounts are introduced.
+
+## Architecture Decision Required Before Phase B
+
+The requested target stack is **Next.js App Router + Supabase + Vercel**, while the approved project is a Vite/Wouter SPA served by Express. These architectures are not interchangeable. To honor the target stack, Phase B must migrate the approved UI into a Next.js project structure while preserving the visual components, motion system, responsive layouts, and existing static 3D fallback. Retaining the current Vite architecture would require an explicit deviation from the requested stack and would not provide the intended Next server-action and route-handler boundary.
+
+> **Recommendation:** Authorize a controlled Next.js migration in Phase B. First establish `.env.example`, project configuration, Supabase browser/server clients, and the preserved component migration plan. No customer data, payment key, production deployment, or Supabase table should be created until a later approved phase.
+
+## Verification
+
+TypeScript checking and the current production build both complete successfully. There is no configured lint or test script. The recent browser console contains only development-tool and Vite connection messages after the previous development-server restart.
+
+
+
+
+
+---
+
+## Original file: `PHASE_B_QA.md`
+
+# Phase B Runtime QA Notes
+
+The initial Next.js preview exposed a dynamic-import JSON parsing error and blank route rendering. The managed development process was stopped, and the application route was changed to use a direct client-boundary import of the approved app rather than a deferred import. The Next.js server was also configured to bind to `0.0.0.0` for managed preview access.
+
+The production build, TypeScript check, and lint pass succeeded before the direct-import correction. The final preview check confirms that the approved Home, Services, and Booking interfaces render under the Next.js runtime without the prior runtime overlay. The temporary `/manus-storage` compatibility route restores the existing approved generated image URLs during the migration; Supabase Storage will replace that adapter in a later approved phase.
+
+
+
+---
+
+## Original file: `PHASE_C_QA.md`
+
+# Phase C Verification Notes
+
+The preserved Services and Booking screens, along with the new Login and Sign-up screens, rendered correctly after the Phase C authentication integration. The login and sign-up routes retain the approved Aqueous Atelier palette, editorial typography, and rounded-panel system.
+
+The first post-integration capture of the Home route failed, while the other requested routes rendered. This was traced to the preview process exiting during capture rather than to an application regression. After restart, the Home page rendered correctly with its approved hero and navigation intact. A local unauthenticated request to `/account` returned a `307` redirect to `/auth/login?next=%2Faccount`, confirming server-side route protection. The TypeScript, lint, production build, Supabase credential, and live authentication/RLS test suites passed.
+
+## Resolved Provider Recheck
+
+The live browser-safe `supabase.auth.signUp(...)` registration test passed once during Phase C verification, but a subsequent repeat was initially throttled by the email provider. The post-cooldown recheck was run successfully in Phase 7 on 25 August 2026 with `PHASE_C_RUN_PUBLIC_SIGNUP=true pnpm vitest run server/supabase.public-signup.live.test.ts`: the test passed and verified customer creation through the browser-safe sign-up API and profile trigger. Its `afterEach` cleanup deletes every generated user ID through the server-admin API. A follow-up read-only audit of `auth.users` returned zero accounts matching the test-only `phase-c-public-%@mailinator.com` address pattern. No sign-up, verification, session, or RLS control was weakened or bypassed.
+
+
+
+---
+
+## Original file: `UX_PRIORITY_ONE_QA.md`
+
+# Priority 1 UX Release QA
+
+## Completed validation
+
+The reconciled GitHub baseline passed TypeScript validation, linting, a production build, and the focused UX, route-access, public-navigation, and order-validation tests. The new focused test verifies the secure `/auth/login?next=/book` handoff, neutral public pricing guidance, and continued use of the existing server-side scheduling endpoint for serviceability.
+
+Desktop and mobile preview checks confirmed that the signed-out booking card shows the approved post-sign-in sequence and explains that live server-side service rules are checked only after a saved address is available. Services cards now show two care details and one neutral `Final amount confirmed at review` message.
+
+## External integration-test note
+
+The full automated suite completed with 21 passing test files, 1 intentionally skipped file, and 6 integration-test failures caused by the already documented local legacy-key environment mismatch. These six tests require live Supabase credentials and were not changed by this release. The focused tests added for this UX work passed.
+
+## Stable-production observation
+
+The Vercel deployment for GitHub commit `fe04166` is `READY`. Text extraction from the stable `/services` route confirmed the new neutral service-card pricing guidance. The stable `/book` route initially displayed its normal client loading state, then hydrated correctly: the approved booking explainer and both secure `/book` return links rendered as intended. The initial state is therefore not treated as a route regression.
+
+Selecting the booking sign-in action reached `/auth/login?next=/book` without submitting credentials, confirming that the existing secure return destination remains intact. The stable home route also rendered normally and retained all public navigation and booking entries. No authentication attempt, account-data access, booking submission, service-area mutation, or other operational action was performed during this verification.
+
+## Serviceability completion verification
+
+The final production deployment for GitHub commit `e931f5f` is `READY`. Its stable home route displays a postal-code pickup-availability field beside the first booking action at desktop width. Local desktop and 375px mobile visual checks confirmed that the card keeps its clear hierarchy, tap target spacing, and Aqueous Atelier visual treatment. A six-digit non-service postal code was submitted on the public stable page solely to exercise the read-only availability path; it does not create a booking or return area details.
+
+The stable site returned the expected neutral unavailable state for that postal code, with no service-area name exposed. This confirms that the public check is functional, but it does not replace the protected booking-time validation of the customer’s saved address and active slot rules.
+
+The stable `/services` route was rechecked after the final release. It rendered normally, retained public booking links, and showed the single neutral `Final amount confirmed at review` guidance on each service card with no duplicated `Pricing at booking` line.
+
+The stable `/tracking` route also rendered normally after the final release. It preserved the customer-only tracking explanation and did not display any order data during this unauthenticated smoke check.
+
+## Automated checks and remaining verification
+
+The final GitHub source passed `pnpm check`, `pnpm lint`, the optimized `pnpm build`, and focused Priority 1, service-area, order-validation, and route-access tests. The full suite reported **21 passing files, 1 skipped file, and 6 failing integration-test files**. All six failures are the previously documented local protected-runtime legacy-key mismatch; no new source-level or service-area regression remained after the shared lookup refactor.
+
+The stable login route at `/auth/login?next=/book` was verified without submitting credentials. A full authenticated return to booking remains pending because the available automated browser context has no signed-in customer session. This does not alter the existing secure `next=/book` behavior; it remains covered by focused source-level and route smoke tests.
+
+## Managed preview recovery
+
+After the preview-loading report, the managed development server was restarted to clear its stale preview state. Direct desktop and 375px mobile preview checks then rendered the full approved home experience, including the pickup-availability card and responsive navigation, without a loading fallback. This recovery did not alter the live Vercel application. The authenticated `/book` return verification remains the only session-dependent follow-up.
+
+
+
+---
+
+## Original file: `VISUAL_EVOLUTION_PHASE_2_QA.md`
+
+# DhobyExpert Visual Evolution — Phase 2 QA
+
+## Delivered presentation layer
+
+Phase 2 adds a single, isolated **Fabric Orb** scene inside `client/src/components/3d/`. The scene is imported lazily, renders on eligible desktop devices only, sits behind the existing hero label, cannot capture pointer input, and has no product-data, booking, payment, role, or API dependency. The approved hero image remains visible beneath the translucent aqua form and contour rings.
+
+The static hero image remains the complete fallback when the viewport is below 1024px, reduced motion is requested, the scene has not loaded, or the scene encounters a runtime error. The existing global `prefers-reduced-motion` rule remains intact.
+
+## Validation results
+
+| Check | Result | Evidence |
+|---|---|---|
+| TypeScript | Passed | Final `pnpm check` completed successfully after correcting the typed WebGL context-health check. |
+| Linting | Passed | Final `pnpm lint` completed successfully. Its only output was the package-maintenance notice that `baseline-browser-mapping` data is more than two months old. |
+| Focused presentation tests | Passed | Final `pnpm exec vitest run server/visual-evolution-phase-two.test.ts` passed all four tests. They cover lazy loading, pointer safety, demand rendering, fallback boundaries, reduced-motion gating, static hero preservation, data-layer isolation, and context-loss failure signals. |
+| Production build | Passed | `NODE_OPTIONS=--max-old-space-size=768 pnpm build` compiled, type-checked, and generated all 25 local routes successfully. The memory limit is a sandbox stability setting only. |
+| Desktop visual check | Passed | The 1280px preview shows the subtle translucent Fabric Orb and contour rings while retaining the approved hero photograph, copy, actions, and pickup-availability card. |
+| Mobile fallback | Passed | The 375px full-page preview rendered the existing static hero image, booking action, availability card, and page hierarchy without an interactive scene. |
+| Browser-level reduced-motion check | Passed | A controlled Chromium session emulated `prefers-reduced-motion: reduce` before loading the public page. It reported `canvasCount: 0` while the static hero, booking action, and availability card remained present. |
+| Controlled Canvas context-loss fallback | Passed | A controlled Chromium session loaded one scene canvas, dispatched a cancelable `webglcontextlost` event, and then reported `canvasCount: 0`; the static hero and booking action remained present. This validates the optional-scene failure path without a user-facing debug control. |
+| Runtime console and network check | Passed with documented non-scene notices | The Fabric Orb mounted together with the static hero. The only error was an expected signed-out `401` request to `/api/account/profile`, unrelated to the scene. Warnings were the upstream `THREE.Clock` deprecation and Chromium’s software-WebGL deprecation; neither blocked rendering, fallbacks, interaction, or the production build. |
+
+## Full-suite result
+
+The complete `pnpm test` suite was re-run after the final Canvas-fallback work. It produced **9 passing files, 1 skipped file, and 7 failing integration-test files** (23 passing tests, 1 skipped test, and 7 failures). Each remaining failure is the documented local protected-runtime mismatch where disabled legacy Supabase keys prevent live Auth setup. The Phase 2 scene does not use Supabase and did not create any additional integration failure. The local key-synchronization follow-up remains separate and is not changed by this work.
+
+## Production release
+
+The validated presentation code was committed to `Kraverse/dhobyexpert` `main` as [`9ce8e67`](https://github.com/Kraverse/dhobyexpert/commit/9ce8e675a4de5c081d4149a7e3e4116b2ed0e120) (`Add Fabric Orb hero presentation layer`). Vercel deployment `dpl_HD9A4FtfaoeaHUy8sR4tgmx85qV8` reached **Ready** for that commit. A Chromium check of the stable alias, `https://dhobyexpert.vercel.app`, confirmed the hydrated public homepage, visible Fabric Orb canvas, static hero image, Login link, Book a pickup action, and Admin Login footer handoff. No protected data was accessed.
+
+## Preserved boundaries
+
+No database table, RLS policy, Supabase Auth flow, server pricing rule, order status, payment state, booking flow, tracking logic, API contract, permission rule, route, secret, or deployment configuration was changed. No paid service or external 3D asset was introduced.
+
