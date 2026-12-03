@@ -16,13 +16,14 @@ concurrency:
 
 jobs:
   refresh-lock:
-    if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
           persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -41,14 +42,14 @@ jobs:
 
   commit-lock:
     needs: refresh-lock
-    if: needs.refresh-lock.result == 'success'
+    if: needs.refresh-lock.result == 'success' && github.event.pull_request.head.repo.full_name == github.repository || needs.refresh-lock.result == 'success' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
       - uses: actions/download-artifact@v4
         with:
           name: updated-dependency-files
