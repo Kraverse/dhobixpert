@@ -41,8 +41,8 @@ jobs:
         run: pnpm check
       - name: Lint
         run: pnpm lint
-      - name: Tests
-        run: pnpm test
+      - name: Unit tests (Supabase integration tests require isolated secrets)
+        run: pnpm exec vitest run --exclude '**/*.integration.test.ts' --exclude 'server/supabase.secret.test.ts'
       - name: Production build
         run: pnpm build
       - name: Audit production dependencies
