@@ -12,7 +12,7 @@ const bookingInputBaseSchema = z.object({
 
 const distinctBookingSlots = {
   message: "Choose separate pickup and delivery windows.",
-  path: ["deliverySlotId"] as const,
+  path: ["deliverySlotId"],
 };
 
 export const bookingInputSchema = bookingInputBaseSchema.refine(
