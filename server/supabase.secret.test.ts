@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { hasSupabaseTestCredentials } from "./test-helpers/supabase-test-env";
 
 function getProjectUrl() {
   const value = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -7,7 +8,7 @@ function getProjectUrl() {
 }
 
 describe("Supabase environment configuration", () => {
-  it("accepts the public anon key and server-only service role key", async () => {
+  it.skipIf(!hasSupabaseTestCredentials)("accepts the public anon key and server-only service role key", async () => {
     const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 

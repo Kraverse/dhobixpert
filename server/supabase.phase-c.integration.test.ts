@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { hasSupabaseTestCredentials } from "./test-helpers/supabase-test-env";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const testUserIds: string[] = [];
@@ -20,11 +21,12 @@ async function removeTestUsers(admin: SupabaseClient) {
 }
 
 afterEach(async () => {
+  if (!hasSupabaseTestCredentials) return;
   const { url, serviceRoleKey } = config();
   await removeTestUsers(createClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } }));
 });
 
-describe("Phase C Supabase authentication and RLS", () => {
+describe.skipIf(!hasSupabaseTestCredentials)("Phase C Supabase authentication and RLS", () => {
   it("verifies email/password auth, session refresh, reset initiation, customer data isolation, and role checks", async () => {
     const { url, anonKey, serviceRoleKey } = config();
     const admin = createClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } });

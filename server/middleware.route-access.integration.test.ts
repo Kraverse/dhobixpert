@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { hasSupabaseTestCredentials } from "./test-helpers/supabase-test-env";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest } from "next/server";
@@ -29,12 +30,13 @@ async function signedInRequest(path: string, accessToken: string, refreshToken: 
 }
 
 afterEach(async () => {
+  if (!hasSupabaseTestCredentials) return;
   const { url, serviceRoleKey } = config();
   const admin = createClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } });
   await Promise.all(createdIds.splice(0).map((id) => admin.auth.admin.deleteUser(id)));
 });
 
-describe("Next middleware protected routes", () => {
+describe.skipIf(!hasSupabaseTestCredentials)("Next middleware protected routes", () => {
   it("redirects unauthenticated account, admin, and delivery requests to their corresponding sign-in URLs", async () => {
     for (const path of ["/account", "/admin", "/delivery"]) {
       const response = await updateSession(new NextRequest(`http://localhost:3000${path}`));
