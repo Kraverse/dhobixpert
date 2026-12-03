@@ -9,7 +9,7 @@ Repository: https://github.com/Kraverse/dhobixpert
 Next.js App Router, React, TypeScript, Tailwind CSS, Radix UI, Framer Motion, Three.js, Supabase Auth/PostgreSQL/RLS, Zod, Vitest, Testing Library, ESLint, pnpm and Vercel.
 
 ## Local development
-Requires Node.js and pnpm 10.x. For data-backed flows, use a dedicated Supabase project.
+Requires Node.js 22.13.0 or newer and pnpm 10.x. For data-backed flows, use a dedicated Supabase project.
 
     pnpm install --frozen-lockfile
     pnpm dev
