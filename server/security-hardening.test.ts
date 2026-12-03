@@ -7,7 +7,7 @@ describe("security hardening boundaries", () => {
   it("bounds public contact request bodies and avoids caching responses", () => {
     const source = read("../app/api/contact/route.ts");
     expect(source).toContain("MAX_BODY_BYTES");
-    expect(source).toContain("reader.getReader()");
+    expect(source).toContain("request.body?.getReader()");
     expect(source).toContain('"Cache-Control": "no-store"');
   });
 
