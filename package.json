@@ -1,11 +1,11 @@
 {
-  "name": "dhobyexpert",
+  "name": "dhobixpert",
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
-    "build": "NODE_ENV=production next build",
+    "build": "next build",
     "start": "next start --hostname 0.0.0.0",
     "preview": "next start --hostname 0.0.0.0",
     "check": "tsc --noEmit",
