@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { hasSupabaseTestCredentials } from "./test-helpers/supabase-test-env";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const fixture = { users: [] as string[], orders: [] as string[], slots: [] as string[], services: [] as string[], categories: [] as string[], areas: [] as string[] };
@@ -25,7 +26,7 @@ async function cleanup(admin: SupabaseClient) {
 
 afterEach(async () => { const { url, serviceRoleKey } = config(); await cleanup(createClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } })); });
 
-describe("Phase 6 engagement and payment-readiness safeguards", () => {
+describe.skipIf(!hasSupabaseTestCredentials)("Phase 6 engagement and payment-readiness safeguards", () => {
   it("keeps notices and reviews customer-isolated, permits only delivered-order reviews, protects moderation, and never changes pending payment state", async () => {
     const { url, anonKey, serviceRoleKey } = config();
     const admin = createClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } });

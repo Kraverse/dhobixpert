@@ -11,7 +11,9 @@ describe("authentication navigation", () => {
   });
 
   it("keeps return-path validation local and avoids the App Router client navigation hook", () => {
-    expect(authPanel).toContain('next.startsWith("/") && !next.startsWith("//")');
+    expect(authPanel).toContain('!next.startsWith("/") || next.startsWith("//")');
+    expect(authPanel).toContain("new URL(next, window.location.origin)");
+    expect(authPanel).toContain("target.origin !== window.location.origin");
     expect(authPanel).not.toContain('import { useRouter } from "next/navigation"');
     expect(authPanel).not.toContain("router.replace(");
   });

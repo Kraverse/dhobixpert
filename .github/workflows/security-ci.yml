@@ -1,0 +1,101 @@
+name: Quality and security
+
+on:
+  push:
+    branches: [main, chore/repository-hardening-docs-2026-12]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dhobixpert-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  refresh-lock:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Resolve patched dependency versions
+        run: pnpm install --no-frozen-lockfile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: updated-dependency-files
+          path: |
+            package.json
+            pnpm-lock.yaml
+          if-no-files-found: error
+
+  commit-lock:
+    needs: refresh-lock
+    if: needs.refresh-lock.result == 'success' && github.event.pull_request.head.repo.full_name == github.repository || needs.refresh-lock.result == 'success' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: updated-dependency-files
+          path: /tmp/updated-dependencies
+      - name: Commit refreshed dependency files
+        run: |
+          cp /tmp/updated-dependencies/package.json package.json
+          cp /tmp/updated-dependencies/pnpm-lock.yaml pnpm-lock.yaml
+          if ! git diff --quiet -- package.json pnpm-lock.yaml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package.json pnpm-lock.yaml
+            git commit -m "chore(security): update patched dependency versions"
+            git push
+          fi
+
+  verify:
+    needs: [refresh-lock, commit-lock]
+    if: always() && (needs.refresh-lock.result == 'success' || needs.refresh-lock.result == 'skipped') && (needs.commit-lock.result == 'success' || needs.commit-lock.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Audit production dependencies
+        run: pnpm audit --prod
+      - name: Audit all dependencies
+        run: pnpm audit
+      - name: Type check
+        run: pnpm check
+      - name: Lint
+        run: pnpm lint
+      - name: Test
+        run: pnpm test
+      - name: Production build
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+          SUPABASE_SERVICE_ROLE_KEY: ci-placeholder
+          NEXT_PUBLIC_SITE_URL: https://dhobixpert.com

@@ -4,11 +4,26 @@ import { getProtectedArea, hasRouteRoleAccess, signInRedirectPath } from "../aut
 import { getSupabasePublicConfig } from "./config";
 
 export async function updateSession(request: NextRequest) {
+  const path = request.nextUrl.pathname;
+  const area = getProtectedArea(path);
+
   let config: { url: string; key: string };
   try {
     config = getSupabasePublicConfig();
   } catch {
-    return NextResponse.next({ request });
+    if (path.startsWith("/api/admin") || path === "/api/orders") {
+      return NextResponse.json(
+        { error: "Authentication service is unavailable." },
+        { status: 503, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
+    if (!area) return NextResponse.next({ request });
+
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = "/auth/login";
+    redirectUrl.search = signInRedirectPath(path).split("?")[1] ?? "";
+    return NextResponse.redirect(redirectUrl);
   }
 
   let response = NextResponse.next({ request });
@@ -26,8 +41,6 @@ export async function updateSession(request: NextRequest) {
   });
 
   const { data: { user } } = await supabase.auth.getUser();
-  const path = request.nextUrl.pathname;
-  const area = getProtectedArea(path);
   if (area && !user) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/auth/login";

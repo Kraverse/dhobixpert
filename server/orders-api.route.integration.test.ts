@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { hasSupabaseTestCredentials } from "./test-helpers/supabase-test-env";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const orderUserMock = vi.hoisted(() => vi.fn());
@@ -19,6 +20,7 @@ function config() {
 
 afterEach(async () => {
   orderUserMock.mockReset();
+  if (!hasSupabaseTestCredentials) return;
   const { url, serviceRoleKey } = config();
   const admin = createClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } });
   if (fixture.orders.length) await admin.from("orders").delete().in("id", fixture.orders);
@@ -31,7 +33,7 @@ afterEach(async () => {
   fixture.orders.splice(0); fixture.slots.splice(0); fixture.services.splice(0); fixture.categories.splice(0); fixture.areas.splice(0);
 });
 
-describe("Phase 5 order API routes", () => {
+describe.skipIf(!hasSupabaseTestCredentials)("Phase 5 order API routes", () => {
   it("returns a customer’s live order history and tracking state, while hiding the same order from another customer", async () => {
     const { url, anonKey, serviceRoleKey } = config();
     const admin = createClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } });

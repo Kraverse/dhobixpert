@@ -17,7 +17,15 @@ const copy: Record<AuthMode, { eyebrow: string; title: string; description: stri
 
 function safeNextPath() {
   const next = new URLSearchParams(window.location.search).get("next");
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/account";
+  if (!next || !next.startsWith("/") || next.startsWith("//")) return "/account";
+
+  try {
+    const target = new URL(next, window.location.origin);
+    if (target.origin !== window.location.origin) return "/account";
+    return `${target.pathname}${target.search}${target.hash}`;
+  } catch {
+    return "/account";
+  }
 }
 
 function friendlyError(mode: AuthMode, caught: unknown) {

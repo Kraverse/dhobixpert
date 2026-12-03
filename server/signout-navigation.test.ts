@@ -14,12 +14,13 @@ describe("sign-out navigation", () => {
     expect(signOutButton).toContain('action="/auth/signout" method="post"');
   });
 
-  it("keeps the server route responsible for invalidating the Supabase session and returning a public redirect", () => {
+  it("invalidates the Supabase session and redirects to the configured canonical origin", () => {
     expect(signOutRoute).toContain("supabase.auth.signOut()");
-    expect(signOutRoute).toContain('request.headers.get("origin")');
-    expect(signOutRoute).toContain('request.headers.get("x-forwarded-host")');
-    expect(signOutRoute).toContain("NextResponse.redirect(publicHomeUrl(request)");
+    expect(signOutRoute).toContain('new URL("/", SITE_URL)');
+    expect(signOutRoute).toContain("NextResponse.redirect");
     expect(signOutRoute).toContain("status: 303");
+    expect(signOutRoute).not.toContain('request.headers.get("origin")');
+    expect(signOutRoute).not.toContain('request.headers.get("x-forwarded-host")');
   });
 
   it("uses the resilient sign-out control in protected portal pages", () => {

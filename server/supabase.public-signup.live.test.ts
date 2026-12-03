@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createClient } from "@supabase/supabase-js";
+import { hasSupabaseTestCredentials } from "./test-helpers/supabase-test-env";
 
 const createdIds: string[] = [];
 
@@ -12,13 +13,14 @@ function config() {
 }
 
 afterEach(async () => {
+  if (!hasSupabaseTestCredentials) return;
   const { url, serviceRoleKey } = config();
   const admin = createClient(url, serviceRoleKey, { auth: { autoRefreshToken: false, persistSession: false } });
   await Promise.all(createdIds.splice(0).map((id) => admin.auth.admin.deleteUser(id)));
 });
 
 describe("live public customer registration", () => {
-  it.skipIf(process.env.PHASE_C_RUN_PUBLIC_SIGNUP !== "true")("creates an email/password customer through the browser-safe signup API and profile trigger", async () => {
+  it.skipIf(!hasSupabaseTestCredentials || process.env.PHASE_C_RUN_PUBLIC_SIGNUP !== "true")("creates an email/password customer through the browser-safe signup API and profile trigger", async () => {
     const { url, anonKey, serviceRoleKey } = config();
     const suffix = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const email = `phase-c-public-${suffix}@mailinator.com`;
