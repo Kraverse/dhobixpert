@@ -471,3 +471,486 @@ The validated presentation code was committed to `Kraverse/dhobyexpert` `main` a
 
 No database table, RLS policy, Supabase Auth flow, server pricing rule, order status, payment state, booking flow, tracking logic, API contract, permission rule, route, secret, or deployment configuration was changed. No paid service or external 3D asset was introduced.
 
+
+---
+
+## Original file: `VISUAL_EVOLUTION_PHASE_3_AUDIT.md`
+
+# DhobiExpert Visual Evolution — Phase 3 Audit
+
+## Visual baseline and approved boundary
+
+The stable production baseline at `https://dhobyexpert.vercel.app/services` uses the four existing service cards as a left-image/right-copy sequence. The Home care-library section uses the same imagery in smaller cards, while `https://dhobyexpert.vercel.app/how-it-works` is a six-step typographic timeline with no service photography. The approved Phase 2 Fabric Orb stays confined to the public hero and is not part of this phase.
+
+Phase 3 is limited to marketing imagery and non-essential presentational depth. It will preserve every existing service name, description, detail list, price guidance, call to action, link target, route, and timeline step. It will not read or write application data, alter booking/authentication behavior, or modify any server, database, security, payment, or deployment configuration.
+
+## Asset and interaction contract
+
+| Surface | Presentation change | Performance and accessibility guard |
+|---|---|---|
+| Four service categories | One consistent, replaceable editorial garment-care image for Laundry, Dry Cleaning, Iron & Press, and Premium Care | Responsive source dimensions, `loading="lazy"`, asynchronous decoding, concise descriptive alternative text, and stable aspect-ratio containers |
+| Home care library | Reuse the category image mapping with restrained card depth and a CSS-only image drift on hover-capable devices | No scroll listener, no pointer capture, no layout-shifting image load, and no motion requirement for content comprehension |
+| Services route | Preserve alternating feature-card copy/CTA composition while adding image depth, translucent tonal overlays, and short category labels | Motion is transform/opacity only, limited to hover/focus context, and disabled under reduced motion |
+| How It Works route | Add small, contextual image moments to selected journey steps while retaining the existing six-step order and text | Images remain decorative where the textual step already conveys meaning; non-critical images load lazily and are suppressed or static on small screens as appropriate |
+
+## Art direction
+
+The asset set will use a single **quiet editorial textile-care** direction: cool daylight, cloud white, pale aqua, ink blue, brushed-steel neutrals, tactile fabric, and careful garment-handling equipment. Each image must be free of watermarking, readable brand/logotype text, invented certifications, invented customer scenes, or identifiable business premises. Source records will identify the original URL and license basis, and the central asset registry will remain the sole replacement point for future client-approved photography.
+
+The generated Laundry and Dry Cleaning candidates were visually reviewed at 2304 × 1536. Both are text-free and watermark-free, use the intended cool cloud-white/pale-aqua palette, have no people or business premise, and provide adequate low-detail space for the existing icon overlay. The Laundry image contains folded white shirts and aqua towels; the Dry Cleaning image contains neutral tailored garments on an unbranded rail. They are accepted as original presentation assets pending final responsive-page review.
+
+The Iron & Press and Premium Care candidates were also visually reviewed at 2304 × 1536. The iron image has a neutral, unbranded appliance, a crisp shirt cuff, and cool pale-aqua fabric. The Premium Care image uses unbranded silk, knit, wool, archival tissue, and a natural-bristle brush. Neither contains people, text, watermarks, locations, certification claims, or business-specific imagery. Both are accepted as original presentation assets pending final responsive-page review.
+
+## Asset provenance and delivery record
+
+All four service visuals are original generated assets prepared for this project rather than downloaded third-party stock imagery. They are recorded in the central `MARKETING_ASSET_PATHS` registry and can be replaced there later with client-approved photography. The delivery versions are 1600 × 1066 WebP derivatives, uploaded through the project asset store. The current payloads are 160 KB (Laundry), 33 KB (Dry Cleaning), 112 KB (Iron & Press), and 156 KB (Premium Care); every asset route returned `image/webp` successfully through the project storage compatibility path.
+
+The established ordinary local-development compatibility path was also smoke-tested in a separate no-credential Next.js fixture. Each new Phase 3 asset key returned a `307` redirect to its documented portable fallback instead of a missing-asset response. Production and managed preview use the optimized Phase 3 originals; the fallback layer exists only to retain the prior local development behavior when project storage credentials are unavailable.
+
+| Category | Central project asset path | Web delivery treatment |
+|---|---|---|
+| Laundry | `/manus-storage/dhobyexpert-phase3-laundry-editorial_7bb63d9c.webp` | Lazy below-the-fold use; asynchronous decoding; responsive `sizes` hint |
+| Dry Cleaning | `/manus-storage/dhobyexpert-phase3-dry-cleaning-editorial_9bc54556.webp` | Lazy below-the-fold use; asynchronous decoding; responsive `sizes` hint |
+| Iron & Press | `/manus-storage/dhobyexpert-phase3-iron-press-editorial_8d1cf63f.webp` | Lazy below-the-fold use; asynchronous decoding; responsive `sizes` hint |
+| Premium Care | `/manus-storage/dhobyexpert-phase3-premium-care-editorial_80f2cfee.webp` | Lazy below-the-fold use; asynchronous decoding; responsive `sizes` hint |
+
+## Validation plan
+
+Phase 3 will verify the visual-only source boundary, replaceable asset registry, lazy-image treatment, reduced-motion handling, Fabric Orb preservation, and unchanged public/protected route contracts. It will then run TypeScript, linting, the complete test suite, a production build, desktop/mobile and reduced-motion browser checks, and a browser-console review. Any full-suite failures caused by the known local legacy Supabase-key mismatch will remain documented separately rather than attributed to this presentation work.
+
+
+
+---
+
+## Original file: `VISUAL_EVOLUTION_PHASE_3_QA.md`
+
+# DhobiExpert Visual Evolution — Phase 3 QA Record
+
+## Scope and immutable boundaries
+
+Phase 3 replaces only the public service presentation imagery and adds restrained visual depth to the existing Home, Services, and How It Works marketing surfaces. The Phase 2 Fabric Orb architecture is unchanged. No authentication, Supabase, database/RLS, booking/order logic, pricing, tracking, notifications, reviews, administrator/delivery controls, payment/Razorpay boundary, routes, environment variables, security configuration, or deployment architecture was modified.
+
+## Asset record
+
+The four new visuals are original generated editorial garment-care assets, not third-party stock downloads. They contain no people, visible business, readable labels, watermarks, certification claims, or invented service claims. Their single replacement point is `lib/marketing-assets.ts`, so client-approved photography can later replace the set without editing public-page structure.
+
+| Service | Project delivery asset | Delivery format | Image treatment |
+|---|---|---|---|
+| Laundry | `/manus-storage/dhobyexpert-phase3-laundry-editorial_7bb63d9c.webp` | 1600 × 1066 WebP, 160 KB | Folded cloud-white shirts and pale-aqua towels |
+| Dry Cleaning | `/manus-storage/dhobyexpert-phase3-dry-cleaning-editorial_9bc54556.webp` | 1600 × 1066 WebP, 33 KB | Unbranded tailored garments on a neutral rail |
+| Iron & Press | `/manus-storage/dhobyexpert-phase3-iron-press-editorial_8d1cf63f.webp` | 1600 × 1066 WebP, 112 KB | Crisp cuff and unbranded brushed-steel iron |
+| Premium Care | `/manus-storage/dhobyexpert-phase3-premium-care-editorial_80f2cfee.webp` | 1600 × 1066 WebP, 156 KB | Silk, knit, wool, archival tissue, and natural brush |
+
+Each image uses the shared `ServiceVisual` component, which supplies asynchronous decoding, responsive `sizes`, lazy loading except for the first Services image, a fixed image container, and CSS-only transform depth. The main asset routes returned `image/webp`; a separate no-credential Next.js fixture confirmed all new asset keys retain the pre-existing local-development fallback behavior through `307` redirects.
+
+## Validation results
+
+| Check | Result | Evidence |
+|---|---|---|
+| TypeScript | Passed | Final `pnpm check` completed successfully. |
+| Lint | Passed with maintenance notice | Final `pnpm lint` completed successfully. The only message was that `baseline-browser-mapping` data is older than two months. |
+| Focused presentation regression tests | Passed | `visual-evolution-phase-two.test.ts` and `visual-evolution-phase-three.test.ts`: 2 files, 8 tests passed. |
+| Asset fallback regression tests | Passed | `marketing-assets.test.ts` plus the Phase 3 test: 2 files, 6 tests passed. A controlled no-credential fixture also returned the expected `307` fallback for all four new keys. |
+| Production build | Passed | `NODE_OPTIONS=--max-old-space-size=768 pnpm build` compiled, type-checked, collected data, and generated all 25 local routes. The heap limit is a sandbox build-stability setting only. |
+| Desktop visual review | Passed | Full-page 1280px previews of Home, Services, and How It Works showed all four imagery upgrades, existing copy/CTAs, the retained hero image, and the visible Fabric Orb. A desktop hover review confirmed the subtle image-depth treatment requires no click or state change. |
+| Mobile visual review | Passed | Full-page 375px previews of Home, Services, and How It Works retained readable stacked cards, visible service imagery, unaltered content hierarchy, and the static hero presentation. |
+| Browser-level reduced-motion | Passed | Controlled Chromium emulation set `prefers-reduced-motion: reduce`; the page reported `fabricCanvasCount: 0`, `serviceVisualCount: 4`, `staticHeroPresent: true`, a present booking action, and a clamped `0.00001s` image transition. |
+| Fabric Orb preservation | Passed | A controlled desktop browser check reported one hero canvas while the hero image, Home copy, booking action, and four Home service visuals remained present. The existing Phase 2 focused test also passed. |
+| Public booking/auth/tracking boundary | Passed | Browser checks showed the unchanged `/book` sign-in gate and `/auth/login?next=/book` handoff. A non-existent reference on `/tracking?ref=DE-PHASE3-SMOKE` showed the existing customer sign-in prompt and preserved private-order messaging; no customer data or order was accessed. The login route rendered its email/password form. |
+| Browser console and network | Passed with known local-runtime notices | No Phase 3 visual runtime error was observed. Expected signed-out `401` calls to `/api/account/profile` and `/api/account/addresses` occurred. The local protected runtime also returned the documented legacy-key `500` from `/api/catalog` when the booking route loaded. Chromium emitted its software-WebGL deprecation notice; this is non-blocking and the Fabric Orb rendered. |
+
+## Full-suite result
+
+The complete `pnpm test` suite was run after the Phase 3 implementation. It produced **10 passing test files, 1 skipped file, and 7 failing integration-test files** (27 passing tests, 1 skipped test, and 7 failures). All failures are the previously documented local protected-runtime issue where legacy Supabase keys are disabled, affecting credential/configuration, authentication/RLS, review, notification, and order integration tests. The new Phase 3 presentation test passed; Phase 3 does not call Supabase, modify protected code, or add any new integration failure.
+
+The outstanding authenticated-session booking-return and local secret-backed validation follow-ups remain deliberately open. They are independent from this visual release and are not represented as successful verification here.
+
+## Production release
+
+The approved Phase 3 visual-only code was committed to `Kraverse/dhobyexpert` main as [`0fdaef5`](https://github.com/Kraverse/dhobyexpert/commit/0fdaef50dadcf571935b2463dad673cc45cbf528), **Upgrade service imagery presentation**. Vercel completed production deployment `dpl_7zMrnpXzkVUDimRBf5eYybRf6aHY` as **Ready** at `https://dhobyexpert-9amyb556f-kk1dgca-5078s-projects.vercel.app`.
+
+The stable `https://dhobyexpert.vercel.app/services` route was then browser-verified after hydration: all four WebP service visual paths, the established service copy, and all four booking actions were present. The settled production browser console had no output. The reconciled GitHub worktree also passed TypeScript, lint, all 10 focused Phase 2/3 and asset-fallback tests, and a 34-route production build.
+
+
+
+---
+
+## Original file: `VISUAL_EVOLUTION_PHASE_4_AUDIT.md`
+
+# DhobiExpert Visual Evolution — Phase 4 Audit and Polish Contract
+
+## Baseline and scope
+
+The deployed Phase 3 baseline uses the Aqueous Atelier palette, the desktop-only Fabric Orb hero, and four original garment-care editorial visuals. This final pass does not add imagery, data fetching, route logic, or a second 3D style. It refines only the existing public storytelling surfaces, the tracking presentation, the public navigation shell, and the visual account shell.
+
+| Surface | Current strength | Presentation-only refinement |
+|---|---|---|
+| Home story | Strong section sequence, but mostly discrete cards | Add quiet connecting contours, soft depth layers, staggered editorial rhythm, and section-aware drift without changing messages or actions. |
+| How It Works | Clear six-step timeline with embedded Phase 3 imagery | Give the route a stronger vertical journey line, calmer progress emphasis, alternating visual depth, and a more deliberate final handoff. |
+| Why DhobiExpert | Good dark editorial panel and two benefit cards | Introduce a layered fabric-thread motif and improved hierarchy to connect the claims without adding claims. |
+| Tracking | Correct private-state UI, but static status visualization | Add CSS-only current-status radiance and timeline micro-motion, limited to the existing display state. |
+| Final CTA | Clear copy and two existing actions | Refine the closing composition with decorative textile contours, stronger grouping, and subtle entry treatment. |
+| Navigation and profile shells | Existing role-aware controls and layout | Apply only visual focus, hover, foreground, and scroll-surface polish; keep all fetches, actions, destinations, and role decisions intact. |
+
+## Motion and accessibility contract
+
+The only scroll-linked treatment will use Framer Motion values and transforms, not React state written during scroll. Existing `AnimatedInView` remains the standard reveal primitive. Decorative depth is `aria-hidden`; all interactive controls retain their native elements, labels, destinations, and focus styles. Motion remains transform/opacity-only, runs no more than the established section reveal cadence, and is removed or clamped under `prefers-reduced-motion: reduce`. Small screens keep the hierarchy and static depth surfaces while omitting large horizontal drift.
+
+## Immutable boundaries
+
+No authentication, Supabase, database/RLS, server authorization, booking, pricing, order lifecycle, tracking lookup logic, notifications, reviews/moderation, administrator or delivery access, payment state/Razorpay, route inventory, environment settings, CSP/security headers, or deployment architecture is in scope. The Fabric Orb source and its desktop, pointer, reduced-motion, demand-rendering, and fallback architecture remain unchanged.
+
+## Visual-regression comparison
+
+The deployed Phase 3 Home baseline and the Phase 4 managed-preview capture retain the same navigation, headline, hero actions, pickup-availability control, trust strip, public section order, and footer. The Phase 4 capture confirms that the original hero photograph and Fabric Orb remain the visual anchor while the new contour and surface refinements add continuity rather than a second visual language. The baseline browser capture showed the hero’s entrance state before its photographic layer had completed loading, so it was used to verify structural continuity rather than to compare image rendering quality frame-for-frame.
+
+
+
+---
+
+## Original file: `VISUAL_EVOLUTION_PHASE_4_QA.md`
+
+# DhobiExpert Visual Evolution — Phase 4 QA Record
+
+## Scope and preserved boundaries
+
+Phase 4 is the final presentation-only polish pass. It extends the established Fabric Orb and editorial garment-care language through public storytelling, the How It Works journey, the Why DhobiExpert panel, the tracking display, closing CTA, navigation, and protected account shell. No authentication, Supabase, database/RLS, server authorization, booking, pricing, orders, tracking lookup logic, notifications, reviews/moderation, administrator/delivery access, payment/Razorpay boundary, routes, environment variables, security headers/CSP, or deployment architecture changed.
+
+| Surface | Presentation refinement | Functional preservation |
+|---|---|---|
+| Home story | Contours, soft section depth, card hierarchy, a textile-thread Why panel, and a refined closing CTA | Existing copy, CTA labels, `href` values, serviceability request, section order, and hero image remain intact. |
+| How It Works | Strengthened timeline markers, journey-card depth, asymmetric visual rhythm, and closing panel treatment | All six stages, their copy, service-image mapping, and booking destination remain unchanged. |
+| Tracking | Decorative search rail, tactile empty/sign-in states, and CSS-only current-status beacon | `/api/orders/:reference` lookup, `401` sign-in boundary, private-order messaging, and data rendering are unchanged. |
+| Navigation and account shell | Scroll-surface refinement, active-link underline, account/profile hover lift, and page-settle transition | Role logic, session fetch, login/admin/delivery destinations, signout action, and protected routes are unchanged. |
+
+## Validation results
+
+| Check | Result | Evidence |
+|---|---|---|
+| TypeScript | Passed | Final `pnpm check` completed successfully after all visual changes. |
+| Lint | Passed with maintenance notice | Final `pnpm lint` completed successfully. The only output was the existing `baseline-browser-mapping` data-age notice. |
+| Focused visual regression tests | Passed | Phase 2, Phase 3, Phase 4, and marketing-asset suites: **4 files, 14 tests passed**. The new Phase 4 suite guards efficient Motion-value drift, public/track/navigation boundaries, Fabric Orb isolation, and Phase 3 imagery retention. |
+| Complete suite | Environment-blocked, no new Phase 4 failure | `pnpm test`: **11 passing files, 1 skipped file, 7 failed integration files**; **31 passed tests, 1 skipped test, 7 failed tests**. All failures remain the documented disabled legacy Supabase-key condition. |
+| Production build | Passed | `NODE_OPTIONS=--max-old-space-size=768 pnpm build` compiled, type-checked, collected data, and generated all **25 local routes**. The heap setting is a sandbox stability control only. |
+| Desktop visual review | Passed | Full-page 1280px checks covered Home, How It Works, Tracking, booking, account, administrator, and delivery entry surfaces. The visual hierarchy, Fabric Orb, Phase 3 images, section contours, timeline, tracking empty state, and closing CTA all rendered without obscuring controls. |
+| Mobile visual review | Passed | Full-page 375px checks show legible stacked service and timeline cards, the static hero path, responsive tracking form/empty state, unchanged menu entry, and no required horizontal drift. |
+| Browser-level reduced motion | Passed | Controlled Chromium emulation reported `reducedMotion: true`, `canvasCount: 0`, `heroPresent: true`, `serviceVisualCount: 4`, `driftTransform: none`, and clamped `1e-05s` page/status durations; the booking action remained present. |
+| Fabric Orb and Phase 3 asset preservation | Passed | Normal desktop browser inspection found one scene canvas with the original hero image and four service visuals. Reduced-motion emulation disabled the canvas as designed; all four editorial service images remained. |
+| Public functional-boundary checks | Passed at the anonymous boundary | `/book` continued to show the existing secure sign-in gate and `/auth/login?next=/book` handoff. `/account`, `/admin`, and `/delivery` redirected to their existing secure sign-in destinations. A non-existent `/tracking?ref=DE-PHASE4-SMOKE` showed the customer sign-in prompt without order data. |
+| Console and network review | Passed with documented local notices | The interactive browser console was empty after Home rendering. Project logs showed expected anonymous `401` profile calls, the known local storage/Forge fallback event followed by image `307` fallbacks, and the upstream non-blocking `THREE.Clock` deprecation. No Phase 4 browser error was observed. |
+
+## Visual-regression result
+
+The deployed Phase 3 baseline and Phase 4 capture retain the same product, headline, navigation, hero actions, pickup-availability control, service set, public section order, booking/tracking destinations, and footer. The final version adds premium depth and continuity through transform/opacity-only decorative motion, while the browser-level reduced-motion result proves that no essential information or action depends on those effects. No second 3D style or new paid dependency was introduced.
+
+## Known validation limitation
+
+The seven complete-suite integration failures are still caused by the local protected runtime holding disabled legacy Supabase keys. They affect secret/configuration, authentication/RLS, reviews, notifications, and order integration setup—not the presentation code. The separate local secret-backed authentication and authenticated booking-return follow-ups remain open; this phase did not alter keys, security controls, or credentials to mask that condition.
+
+## Production release
+
+The approved final visual polish was committed to `Kraverse/dhobyexpert` main as [`fdda2c1`](https://github.com/Kraverse/dhobyexpert/commit/fdda2c17ed6183f5befc17d590ca2b46a3d36ffc), **Polish final visual storytelling experience**. Vercel completed production deployment `dpl_88Pjg9czeCWcHWj6aZp4RtzVG4uW` as **Ready** at `https://dhobyexpert-qtsyeyvfm-kk1dgca-5078s-projects.vercel.app`.
+
+The stable `https://dhobyexpert.vercel.app/` homepage was browser-verified after hydration: the original hero image, Fabric Orb canvas, four Phase 3 service-image paths, navigation, pickup-availability input, and booking actions were all present. The settled production browser console was empty. The reconciled GitHub worktree passed TypeScript, lint, the 14 focused Phase 2–4/asset tests, and its 34-route production build before release.
+
+
+
+---
+
+## Original file: `qa-notes.md`
+
+# Visual QA Notes
+
+## 2026-08-24 preview pass
+
+The desktop preview confirmed that the home, booking, tracking, and contact pages render as a coherent Aqueous Atelier system with clear hierarchy, visible demo disclosures, and no apparent desktop layout overflow. The original three service visual requests returned unavailable-image placeholders, so their URLs were replaced with a new service visual set.
+
+The first mobile full-page capture returned blank frames for the home and booking pages, while the services capture did not complete because the Vite service had stopped. Restarting the development server resolved the issue. The recovered mobile preview confirmed the intended single-column layout, mobile navigation, stacked booking summary, service cards, and no apparent horizontal overflow. The replacement service visuals are now displaying correctly. Production TypeScript and build checks completed successfully before the mobile pass.
+
+
+
+---
+
+## Original file: `todo.md`
+
+# DhobyExpert Production Conversion — User-Gated Phases
+
+- [x] **Phase 1:** Audit the current project and deliver the architecture report.
+- [x] **Phase 2:** Prepare full-stack foundation and environment configuration.
+- [x] **Phase 3:** Implement Supabase email/password authentication, core migrations, and customer RLS foundations.
+  - [x] Inspect the Next.js/Supabase foundation and document required Phase C changes.
+  - [x] Create reproducible migrations for the approved core tables and role foundation.
+  - [x] Add customer RLS policies and server-side role checks.
+  - [x] Implement and test email/password session, recovery, verification, and protected-route flows.
+  - [x] Verify public registration plus completed password-reset update flow without retaining customer test data, including the successful post-cooldown public-registration recheck.
+  - [x] Verify unauthenticated and wrong-role redirects for account, admin, and delivery route protection.
+- [x] **Phase 4:** Implement customer profile, address management, and service catalog data access.
+  - [x] Add server-authorized profile and address API endpoints with input validation.
+  - [x] Build customer profile and address-management interface using the approved Aqueous Atelier system.
+  - [x] Add browser-safe service catalog read access and an admin-ready catalog foundation.
+  - [x] Test customer address isolation, profile updates, and catalog access behavior.
+- [x] **Phase 5:** Implement secure Supabase booking, pricing, order lifecycle, and live tracking.
+  - [x] Design order, order-item, time-slot, status-history, and payment-boundary data migrations with RLS.
+  - [x] Add server-authorized booking validation, service-area validation, and server-side price calculation.
+  - [x] Persist immutable order-item price snapshots, orders, and initial status-history records atomically.
+  - [x] Implement a validated order-status transition state machine and customer-only tracking/order-history reads.
+  - [x] Replace booking and tracking mock behavior with the live, premium Supabase-backed experience.
+  - [x] Test valid and invalid bookings, calculated prices, snapshots, service areas, isolation, transitions, history, tracking, and order history.
+  - [x] Exercise live customer order-history and tracking API routes and UI with a persisted test order.
+  - [x] Correct account order-history links to use App Router navigation and verify the live tracking route mounts.
+- [x] **Phase 6:** Integrate maps, payment readiness, notifications, and reviews while Razorpay remains deferred.
+  - [x] Define approved non-payment Phase 6 scope, payment-deferral boundaries, and non-negotiable security controls.
+  - [x] Implement an address-aware map experience without exposing private customer data.
+  - [x] Preserve a clearly disabled payment UI state and payment/order status separation without creating payments or confirmations.
+  - [x] Implement secure customer/operational notifications without leaking order information across users.
+  - [x] Implement review eligibility, customer-owned review submission, moderation-ready visibility, and public display without fabricated reviews.
+  - [x] Test payment-status separation, RLS/customer isolation, notifications, reviews, and Phase 5 booking/tracking regression coverage.
+  - [x] Document Razorpay as deferred pending client onboarding, activation, and verified webhook configuration.
+  - [x] Verify customer notifications and the admin operational inbox in-browser with real generated events.
+  - [x] Verify the customer review submission, admin moderation, and approved public review workflow in-browser with real generated data.
+- [x] **Phase 7:** Complete production hardening, deployment preparation, testing, and handover. Client-controlled launch requirements remain explicitly documented in `PRODUCTION_HANDOVER.md`.
+  - [x] Audit deployment state, repository hygiene, production environment contract, and unresolved production risks.
+  - [x] Verify Supabase schema, migrations, RLS, role enforcement, indexes, business settings, service areas, and absence of temporary data.
+  - [x] Retry the deferred public-registration smoke test after the provider cooldown cleared; the live sign-up and profile-trigger smoke test passed with cleanup.
+  - [x] Verify the Phase C public-registration smoke-test cleanup by confirming no matching temporary user remains in Supabase Auth.
+  - [x] Complete a security review of authentication, authorization, client/server boundaries, data isolation, validation, redirects, headers, rate controls, and sensitive-data exposure.
+  - [x] Preserve payment-state separation and document the deferred Razorpay production activation checklist without adding payment simulation.
+  - [x] Prepare Vercel, GitHub, canonical domain, HTTPS, redirect, DNS, ownership, and deployment instructions for `https://dhobyexpert.in` without assuming any connection exists.
+  - [x] Implement and verify production SEO, private-route index exclusions, error states, performance safeguards, and reduced-motion/mobile fallbacks without redesigning approved pages.
+  - [x] Run complete browser and automated regression verification across public, customer, administrator, delivery, booking, tracking, notifications, and reviews flows.
+  - [x] Commit final production-readiness documentation, create a checkpoint, and identify all remaining client actions and deferred items.
+
+- [x] **Resolved Phase C verification:** The post-cooldown live public-registration smoke test passed on 25 August 2026; no test customer data was retained.
+
+> Work stops after each phase until the user explicitly authorizes the next phase.
+
+- [x] Restore the managed preview when it remains on the branded “Thoughtful care, loading” fallback despite a successful production-build browser smoke test. Resolved by allowing the exact managed preview proxy and loopback bridge to load Next.js development chunks.
+- [x] Restore Book a pickup navigation when the visible call-to-action does not move the visitor to the booking experience. The repaired preview loads the booking route, which correctly presents its sign-in gate before scheduling.
+- [x] Make approved marketing images render in an ordinary local VS Code development run without relying on Manus-only runtime credentials. Verified in a true no-credential `pnpm dev` session: the project-owned compatibility route redirects approved image paths to portable fallbacks.
+- [x] Restore the Book a pickup page Sign in action when clicking it does not open the expected email/password login screen. Verified by clicking through to `/auth/login?next=/book` and rendering the login form.
+- [x] Replace the current DhobyExpert mark with the user-supplied Dx laundry logo across visible navigation, footer, and metadata image references.
+- [x] Prepare and deliver an assumption-based estimate of testing, launch, and growth operating costs for Vercel, Supabase, domain/DNS, notifications, maps, and deferred Razorpay payments; see `OPERATING_COST_ESTIMATE.md`.
+- [x] Create a professional PDF consolidating the DhobyExpert operating-cost estimate, assumptions, optional add-ons, and deferred Razorpay fee model; strict compilation, deterministic verification, and visual review passed.
+
+- [x] Produce a PDF inventory of completed integrations, remaining production-readiness work, and prioritized booking/order UX improvements; strict compilation, deterministic verification, and visual review passed.
+- [x] Diagnose and restore the managed preview if it is inaccessible to the user after the sandbox restart; added a rotating regional proxy allow-list and verified full homepage hydration.
+- [x] Correct the visible brand spelling from DhobyExpert to DhobiExpert across customer UI and metadata without renaming existing technical identifiers or domain configuration; final repository search and managed-preview verification passed, with only intentional internal component identifiers retaining the prior spelling.
+- [x] Restore the Book a pickup Sign in action when it appears unresponsive in the managed preview, without bypassing the App Router authentication boundary. Verified by clicking through to `/auth/login?next=/book` and rendering the email/password form.
+- [x] Make the secure owner-administrator access path discoverable while retaining role-based protection for unauthorised users. Added a visible footer Owner access link that routes unauthenticated visitors to `/auth/login?next=/admin` and preserves administrator-only data access.
+- [x] Build a role-protected owner dashboard that lists recent customer bookings and current order statuses using server-authorized data access.
+- [x] Restore care selection in booking by inspecting and activating only genuine catalogue services, pricing, service areas, and slots; do not create placeholder order data.
+- [x] Research price benchmarks for the supplied DhobiExpert services and prepare a clearly provisional owner-review catalogue for the Ambernath location; obtain explicit confirmation before enabling chargeable public bookings.
+- [x] Add truthful loading and network-error states to the role-protected owner dashboard so an empty booking state is never shown while recent bookings are still loading.
+- [x] Re-run and record owner-dashboard validation after the loading/error-state fix.
+- [x] Add administrator-only commercial-rate management with server-side validation, effective pricing history, and no client-trusted totals.
+- [x] Add administrator-only future booking-slot management with validated capacity, time-window, and service-area controls.
+- [x] Validate rate/slot management in-browser with an administrator, including rate save, future-slot creation, and availability pause/reopen behavior. Completed with the user-authorized isolated fixture; a client-owned confirmation remains an optional launch handover item.
+- [x] Add an administrator-only calendar view to the future booking-slot management section, including date navigation and clear slot availability states.
+- [x] Validate calendar rendering and existing slot-management safeguards after the enhancement.
+- [x] Validate the protected slot calendar in-browser with an administrator, including month navigation, day selection, form prefilling, and open/reserved/paused states. Completed with the user-authorized isolated fixture; a client-owned confirmation remains an optional launch handover item.
+- [x] Allow valid Ambernath East PIN 421501 customer addresses to schedule care even when a saved city label is inconsistent, while keeping server-side coverage validation strict.
+- [x] Verify Ambernath East address eligibility, out-of-area rejection, booking safeguards, and customer-facing error guidance.
+- [x] Verify the Ambernath East booking flow in-browser with a saved PIN 421501 address and record the visible success/error guidance after scheduling loads. Completed with the user-authorized isolated fixture; a client-owned confirmation remains an optional launch handover item.
+- [x] Add administrator-only booking detail access from the recent-bookings list using an operationally minimal server-authorized order record.
+- [x] Add administrator-only pending-booking status controls that use the validated order-state machine and record status history.
+- [x] Validate booking-detail and status controls in-browser with an administrator, including a permitted status change and an invalid-transition rejection. Completed with the user-authorized isolated fixture; a client-owned confirmation remains an optional launch handover item.
+- [x] Delete and verify any temporary operational alerts or notifications generated by the controlled owner-workflow fixture order.
+- [x] Extend cleanup verification to confirm the temporary order, items, history, address, slots, profile, and all generated related records are absent before marking the controlled fixture cleanup complete.
+- [x] Complete and record the controlled owner-workflow demonstration cleanup without retaining customer, administrator, or operational test data.
+- [x] Create isolated temporary administrator and customer fixtures to complete the remaining owner-control and Ambernath East browser verifications, then remove every related record.
+- [x] Verify and record rate update, future-slot creation, calendar navigation/day prefilling, permitted and rejected owner order transitions, and the Ambernath East 421501 customer scheduling flow in-browser.
+- [x] Verify comprehensive cleanup of the final controlled browser-verification fixtures, including alerts and notifications.
+- [x] Correct India Standard Time slot-prefilling and persistence in the owner scheduling calendar so selected 10:00–12:00 windows remain 10:00–12:00 after creation.
+- [x] Validate calendar date prefilling, saved-window display, and customer-visible schedule times after the timezone correction.
+- [x] Add administrator-only recent-booking search by operational order reference or care-item snapshot without querying customer names, emails, phones, or addresses.
+- [x] Add administrator-only status filtering and truthful no-match feedback to the Recent bookings dashboard.
+- [x] Validate search/filter behavior, state updates, role protection, and existing booking-detail workflow regression coverage.
+- [x] Assign the registered katkekartik07@gmail.com account the administrator role and confirm its protected owner-dashboard access. The user confirmed successful sign-in and dashboard access.
+- [x] Fix sign-out so an ended session reliably returns to the public homepage instead of leaving the website unavailable.
+- [x] Fix the browser-extension hydration mismatch that adds `fdprocessedid` attributes to sign-in controls and triggers the blocking development overlay. The user confirmed successful sign-in with no blocking overlay.
+- [x] Audit existing public navigation, account routes, real-data views, and role protections against the requested customer/admin UX refinement.
+- [x] Add a responsive role-aware customer navigation control while preserving the approved public navigation and booking CTA.
+- [x] Add or refine customer account, profile, orders, addresses, notifications, and reviews routes using existing authorized Supabase-backed data.
+- [x] Move the administrator entry to a subtle footer-only Admin Login link and provide an admin-specific login route without weakening role checks.
+- [x] Add navigation, role-boundary, and responsive UX regression coverage for logged-out, customer, administrator, and unauthorized flows.
+- [x] Verify successful administrator sign-in in the affected browser session and confirm the authenticated admin navigation state, dashboard access, and absence of hydration overlays. The user confirmed all flows are working properly.
+- [x] Add interaction-level regression coverage for authenticated customer/admin navigation and mobile menu behavior beyond static source assertions. Executable role-state tests now cover loading, logged-out, customer, administrator, delivery, and missing-role navigation actions; mobile and desktop controls consume the same role-state model.
+- [x] Add rendered navigation component tests for logged-out, customer, administrator, and delivery controls.
+- [x] Add mobile-menu interaction coverage for customer/admin/delivery entries and the secure sign-out form.
+- [x] Exercise administrator and delivery mobile-menu entries in rendered interaction tests and confirm customer-only options remain absent.
+- [x] Add the approved signed-out booking explainer while preserving the secure sign-in gate and `/book` return path.
+- [x] Remove duplicated service-card pricing copy and retain neutral `Final amount confirmed at review` guidance without modifying server-authoritative pricing.
+- [x] Add a lightweight public pickup-availability check that reuses the server-side postal-code service-area rule and keeps area wording replaceable.
+- [x] Validate the Priority 1 UX release with TypeScript, linting, a production build, focused route and service-area tests, stable public route smoke checks, and desktop/mobile visual review.
+- [ ] Verify the authenticated booking return journey in an already authorized customer session without accessing or changing operational data.
+- [x] Restart the managed preview after the reported loading failure and confirm the approved home journey renders at desktop and mobile widths without altering the live release.
+- [x] Add the isolated desktop-only Fabric Orb scene host, scroll progress driver, and static fallback without touching product logic or protected routes.
+- [x] Integrate the Fabric Orb behind the existing hero visual with pointer-safe layering, mobile static fallback, reduced-motion disablement, and graceful WebGL/load failure handling.
+- [x] Add focused Phase 2 regression coverage and complete TypeScript, lint, production build, desktop/mobile, browser-level reduced-motion, controlled Canvas context-loss, and console/network checks.
+- [ ] Re-run the complete suite after local Supabase key synchronization; keep its environment-dependent integration failures separate from Phase 2 presentation validation.
+- [x] Audit the deployed service cards, Services story, and How It Works visuals against the Aqueous Atelier direction without changing content or product flows.
+- [x] Source four original, optimized, high-quality garment-care visuals with documented replaceability and local-development fallback coverage.
+- [x] Upgrade Laundry, Dry Cleaning, Iron & Press, and Premium Care cards with lazy responsive imagery and reduced-motion-safe CSS depth interaction.
+- [x] Extend visual storytelling in the existing Services and How It Works sections without changing information architecture, copy, routes, or actions.
+- [x] Preserve and re-verify the desktop-only, pointer-safe, reduced-motion-safe Fabric Orb independently of the new service visuals.
+- [x] Add focused Phase 3 presentation regression coverage and complete TypeScript, lint, full-suite, production-build, desktop/mobile, reduced-motion, console, and public-boundary checks.
+- [x] Record Phase 3 asset provenance, validation results, known local-runtime limitations, and preserved product boundaries in dedicated documentation.
+- [x] Reconcile the approved Phase 3 presentation changes with GitHub and verify the resulting Vercel production release.
+- [x] Audit the deployed Phase 3 baseline and define a final visual-only polish contract for remaining storytelling, navigation, profile-shell, and tracking surfaces.
+- [x] Extend the Home storytelling surfaces with efficient Motion-value/CSS depth, reduced-motion safeguards, and no data or action changes.
+- [x] Upgrade the How It Works journey, Why DhobiExpert panel, real tracking presentation, and final CTA without changing copy, routing, lookup, or privacy behavior.
+- [x] Refine presentation-only navigation, account-shell, spacing, hierarchy, and microinteractions while retaining all authentication, role, and session behavior.
+- [x] Preserve and re-verify the existing Fabric Orb and Phase 3 editorial service visuals as the sole established visual language.
+- [x] Add focused Phase 4 regression coverage and complete TypeScript, lint, full-suite, production-build, desktop/mobile, reduced-motion, console, visual-regression, and anonymous protected-boundary checks.
+- [x] Record the Phase 4 visual contract, exact validation evidence, legacy-key limitation, and preserved product/security boundaries in dedicated QA documentation.
+- [x] Reconcile the approved Phase 4 presentation changes with GitHub and verify the resulting Vercel production release.
+- [x] Remove the booking minimum-subtotal rule from the server quote path and Supabase order function while retaining pricing, service-area, scheduling, authentication, RLS, and order-state safeguards.
+- [x] Apply and verify the production database migration, including the preserved PIN-based coverage predicate, and add a low-subtotal booking regression fixture.
+- [x] Validate the booking-policy release with TypeScript, lint, focused coverage, full-suite reporting, production builds, stable booking-entry verification, and an explicit record of the legacy-key integration limitation.
+
+
+
+---
+
+## Original file: `IMPLEMENTATION_AND_UX_ROADMAP.md`
+
+# DhobyExpert Implementation, Launch Readiness, and Booking UX Roadmap
+
+**Prepared:** 25 August 2026  
+**Purpose:** An implementation inventory, production-readiness checklist, and customer-booking improvement roadmap for DhobyExpert.
+
+> **Current status:** The application is feature-complete for its approved pre-payment scope and is release-prepared in code. It is **not yet live on `dhobyexpert.in`** because the client-controlled Vercel project, DNS, production environment variables, Supabase production configuration, and real operational data have not been verified. Payments remain deliberately inactive.
+
+## 1. What is already built
+
+DhobyExpert is a premium laundry-care customer platform built on **Next.js 16.3.2**, React, TypeScript, Tailwind, and Supabase. The approved Aqueous Atelier marketing interface is preserved behind a browser-only bridge while App Router pages own the authenticated and protected parts of the application. The platform has completed the approved foundation, customer, booking, engagement, and production-hardening phases. [1]
+
+### 1.1 Customer identity, access, and security
+
+| Capability | Current implementation | Customer or business value |
+|---|---|---|
+| Email/password accounts | Sign-up, email verification, sign-in, sign-out, password recovery and reset, plus session restoration are implemented with Supabase Auth. | Customers can manage a secure long-lived account without an application-managed password store. |
+| Role-aware portals | Separate customer, administrator, and delivery access paths are protected by server routing and hydrated client guards. | Operations data is not exposed to the wrong user type. |
+| Row-level security | Supabase RLS protects customer profiles, addresses, orders, tracking, notifications, and reviews. | A customer cannot read another customer’s records through the normal application or direct database API. |
+| Server-only privilege boundary | The Supabase service-role client is server-only; customer-submitted data is validated before privileged workflows run. | Prevents browser code from becoming an administrative database client. |
+| Security hardening | CSP, anti-framing, `nosniff`, restrictive browser permissions, referrer policy, canonical metadata, route-specific `noindex`, robots rules, sitemap, custom error state, and real 404 handling are in place. | Reduces common browser, crawler, and accidental-indexing risks. |
+
+### 1.2 Booking, pricing, orders, and tracking
+
+| Capability | Current implementation | Important control |
+|---|---|---|
+| Service catalogue | Categories, services, price records, business settings, service areas, and availability structures are in Supabase. | Operational values can be managed without trusting browser constants. |
+| Guided booking | The customer selects service/items, address, pickup and delivery slots, then reviews the booking. | Booking is entered through a validated authenticated flow. |
+| Server-authoritative pricing | The server derives pricing from current database data rather than accepting a browser total. | The browser cannot set its own payable total. |
+| Immutable price snapshots | Order items preserve the price data used when the order was created. | Later catalogue changes do not rewrite historical customer charges. |
+| Service-area and scheduling validation | Booking validates addresses/service-area eligibility and referenced slots. | Prevents orders outside the active operating area or with invalid time selection. |
+| Order lifecycle | Orders, items, status history, tracking, customer history, and a validated status-transition model are implemented. | Every permitted operational transition is recorded. |
+| Payment separation | `payment_status` is independent of order status and remains pending. | No booking is represented as paid without a verified provider flow. |
+
+### 1.3 Engagement and operating tools
+
+| Integration or feature | Current implementation | Current boundary |
+|---|---|---|
+| Map assistance | Address-aware assistance opens map/search context without exposing private customer records. | No paid Google Maps browser API key is used today. |
+| Customer notifications | In-app customer notifications are persisted and access-controlled. | SMS, WhatsApp, and transactional-email providers are not yet configured. |
+| Owner operational alerts | Operational alerts support administrator follow-up. | Client operations must define real alert ownership and response procedures. |
+| Reviews and moderation | Delivered-order review eligibility, customer-owned submissions, administrator moderation, and public approved-review display are implemented. | No fabricated ratings, reviews, or testimonials are present. |
+| Brand and assets | The supplied Dx laundry logo is used in shared brand positions and metadata. Marketing images have a local-development-compatible fallback. | The current preview uses project asset delivery; future brand assets should follow the same route. |
+
+### 1.4 Engineering, delivery, and quality controls
+
+The project is source-controlled in `Kraverse/dhobyexpert`, with changes committed to GitHub. It includes test coverage for authentication boundaries, RLS and isolation, booking validation and pricing snapshots, lifecycle transitions, tracking, notifications, moderation, SEO, cross-router links, local assets, and preview-origin behaviour. Phase 7 verification passed TypeScript, linting, production build, browser checks, Supabase security advisor checks, and the applicable test suite. The dependency review reduced the previous high/moderate findings to one documented low-severity upstream transitive advisory. [1]
+
+## 2. Integrations: connected, prepared, and not yet activated
+
+| System | Status | Scope today | What remains |
+|---|---|---|---|
+| Supabase Auth | **Connected** | Accounts, sessions, recovery, protected routes, roles. | Configure real production Site URL, redirect allow-list, leaked-password protection, and a client-owned administrator. |
+| Supabase PostgreSQL/RLS | **Connected** | Profiles, addresses, catalogue, bookings, orders, notifications, reviews, policies, indexes. | Publish real services, prices, service areas, business settings, and time slots. |
+| GitHub | **Connected** | Repository history and pushed project code. | Protect `main`, keep client ownership, and retain recovery access. |
+| Managed preview and local development | **Connected** | Preview and ordinary local development run through Next.js; approved images have a portable fallback. | The managed preview’s rotating regional host pattern has been added to Next development origins in this session. |
+| Vercel | **Prepared, not connected** | App is deployable with `pnpm`, `next build`, and `next start`. | Client must import GitHub repository, add production variables, attach domain, configure firewall/rate controls, and enable alerts. |
+| `dhobyexpert.in` DNS | **Not verified** | Canonical site configuration targets this domain. | Client must confirm registrar ownership, supply Vercel DNS records, choose apex/www strategy, and wait for HTTPS. |
+| Razorpay | **Deferred** | Payment data boundary and pending UI state are ready. | Client KYC/onboarding, server order creation, checkout, HMAC verification, webhook verification, idempotency, reconciliation, and live tests require separate approval. |
+| Maps platform | **Not activated as a paid API** | Current map assistance works without a browser API key. | Add geocoding, distance estimates, route optimisation, or Places only when operations require them. |
+| SMS/WhatsApp/email provider | **Not connected** | In-app notifications exist. | Select a provider, collect consent, define templates, implement delivery/failure handling, and measure opt-outs. |
+| Analytics, Search Console, error monitoring | **Not connected** | SEO metadata, sitemap, and robots policies are ready. | Connect tools after canonical HTTPS is active; configure privacy and consent requirements. |
+
+## 3. What must happen before accepting real orders
+
+The following items are **release gates**, not optional polish. They rely on client-owned accounts or real-world operating decisions and were intentionally not guessed or simulated during development. [2]
+
+| Priority | Required action | Owner | Why it matters |
+|---|---|---|---|
+| P0 | Connect the GitHub repository to a client-owned Vercel project. | Client | There is no confirmed production host yet. |
+| P0 | Add production Supabase URL, anon key, service-role secret, and `NEXT_PUBLIC_SITE_URL=https://dhobyexpert.in` in Vercel. | Client | The deployed application needs correct Auth, database, and canonical-host configuration. |
+| P0 | Attach `dhobyexpert.in`, configure DNS records supplied by Vercel, select the canonical host, and verify HTTPS. | Client | The requested public domain currently has no verified deployment path. |
+| P0 | Configure Supabase Auth Site URL and the minimal allowed production redirects; enable leaked-password protection when approved. | Client | Password recovery, verification, and redirects must operate only against valid hosts. |
+| P0 | Create real catalogue, prices, service areas, working hours, pickup/delivery slots, cancellation policy, and one client-owned admin user. | Client operations | The database is intentionally not populated with invented operational data. |
+| P0 | Run production smoke tests with client-owned accounts: sign-up, verification, login, reset, booking, tracking, role restrictions, notifications, and review moderation. | Client + operations | Verifies real production configuration and actual business rules. |
+| P1 | Configure WAF/rate limits, runtime alerts, backups/PITR, rollback procedure, repository recovery, and incident ownership. | Client + technical owner | A production booking service requires a recovery plan as well as application code. |
+| P1 | Connect analytics, Search Console, and privacy-compliant error monitoring after HTTPS and canonical domain verification. | Client marketing/technical owner | Enables measurable discovery, conversion, and troubleshooting. |
+| P2 | Track the documented upstream low-severity Next/styled-jsx Babel advisory and upgrade once the upstream chain contains the available patch. | Technical owner | Keeps dependency maintenance intentional without risky workarounds. |
+
+## 4. Booking and order experience: prioritized improvement roadmap
+
+The current booking flow is safe and functional. The strongest next improvements should make the flow **clearer, faster, and more confidence-building** without weakening server pricing, authorization, or payment separation.
+
+### 4.1 Highest-impact improvements before or at launch
+
+| Improvement | Customer experience change | Safeguard to preserve | Priority |
+|---|---|---|---|
+| Preserve booking intent through sign-in | Let visitors select a service and begin a lightweight booking preview, then return them to the exact step after signing in. | Store no unvalidated order or price as truth; requote server-side after authentication. | P0 |
+| Show a short booking progress rail | Use four visible steps: **Service → Address → Slot → Review** with a back action and saved progress. | Do not create an order until final validated server submission. | P0 |
+| Make service selection concrete | Add garment examples, units, minimum quantity rules, care notes, and “best for” guidance. | Catalogue, quantity limits, and price calculation stay database/server controlled. | P0 |
+| Show delivery-area eligibility early | Allow a visitor to check pincode/neighbourhood eligibility before investing in the booking flow. | Collect minimal data; show final address validation only after sign-in. | P0 |
+| Present slots as readable availability chips | Display day, window, capacity state, and cut-off; explain unavailable slots. | Revalidate the selected slot at submission to prevent races. | P0 |
+| Add a clear estimate panel | Maintain a sticky mobile-friendly “Your laundry plan” panel with item count, estimated total, pickup, and delivery context. | Clearly label it as an estimate until the final server quote. | P0 |
+
+### 4.2 Improvements that make repeat use easier
+
+| Improvement | Customer benefit | Priority |
+|---|---|---|
+| Saved address selector with labels | Returning customers can choose Home, Office, or another saved address quickly. | P1 |
+| One-tap repeat order | Recreate a prior order into a new editable basket before the server recalculates current availability and prices. | P1 |
+| Reschedule and cancellation window | Customers can see the permitted deadline and request changes without contacting support. | P1 |
+| Communication preferences | Let customers explicitly choose in-app, email, SMS, or WhatsApp updates after provider/consent setup. | P1 |
+| Care instructions and photo intake | Add optional garment notes, stain type, and securely uploaded images for special handling. | P1 |
+| Transparent order timeline | Explain each status in customer language, show next expected action, and add a support path for exceptions. | P1 |
+
+### 4.3 Later differentiators
+
+| Improvement | Expected value | Priority |
+|---|---|---|
+| Recurring pickup plans | Reduces repeat booking effort for weekly household schedules. | P2 |
+| Corporate/apartment programme flow | Supports bulk, recurring, or community laundry operations. | P2 |
+| Loyalty/referral programme | Encourages repeat purchase after real customer feedback and legal terms are ready. | P2 |
+| Route-aware pickup ETA and driver proof | Improves transparency once delivery operations and privacy design are established. | P2 |
+| Razorpay checkout and invoices | Enables verified online collection after the separate payment approval and security build. | P2 |
+
+## 5. How to measure booking experience improvement
+
+Before adding all enhancements at once, establish a small conversion dashboard after launch. Measure homepage-to-booking-start rate, booking-start-to-authentication completion rate, address eligibility failures, slot-selection failures, review-to-submit completion, booking abandonment by step, support contacts per order, reschedules, cancellations, repeat orders, and time from pickup to delivery. Review these numbers weekly with operations; the best next improvement should be the one that removes the most frequent customer friction without compromising the controls above.
+
+## 6. Preview access today
+
+The managed preview is available on a temporary development hostname and is not the production site. During this session, a sandbox restart changed that hostname, and Next.js blocked development chunks until the regional preview proxy pattern was added to the development allow-list. The current preview should now hydrate after a refresh:
+
+`https://3000-ih0wg7h5u8ecnspstuj5t-b2910cd9.sg1.manus.computer`
+
+If a browser has a stale loading screen, refresh the page once or reopen the Preview panel. This setting affects development preview hydration only; it is not a production origin permission.
+
+## 7. Recommended next decision
+
+The most valuable next sequence is: **(1)** configure real operations data and a client-owned admin, **(2)** connect Vercel plus DNS and run production smoke tests, **(3)** use early booking analytics to choose the P0 booking improvements, and **(4)** authorize the separate Razorpay implementation only after the account and webhook requirements are ready.
+
+## References
+
+[1] `PHASE_7_QA.md` and `PHASE_7_PRODUCTION_AUDIT.md`, DhobyExpert repository, 25 August 2026.
+
+[2] `PRODUCTION_HANDOVER.md`, DhobyExpert repository, 25 August 2026.
+
+[3] `OPERATING_COST_ESTIMATE.md`, DhobyExpert repository, 25 August 2026.
+
+[4] [Next.js — `allowedDevOrigins` documentation](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins).
+
