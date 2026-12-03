@@ -11,7 +11,7 @@
 Use a dedicated non-production Supabase project for integration tests. Supply test credentials only through local environment variables or CI secrets. Never weaken RLS or use production customer data to make tests pass.
 
 ## Automated CI
-The repository now defines a GitHub Actions workflow for Node.js 22.13+, frozen-lockfile installation, typecheck, lint, Vitest, production build and a high-severity production dependency audit. CI results are authoritative only after the workflow completes on the exact commit. The CodeQL upload workflow was removed because GitHub reports code scanning is not enabled for this private repository's current plan; this does not mean the code has been scanned clean.
+The repository now defines a GitHub Actions workflow for Node.js 22.13+, frozen-lockfile installation, typecheck, lint, credential-free unit tests, production build and a high-severity production dependency audit. Live Supabase integration tests are intentionally excluded from CI until isolated Supabase test-project credentials are configured as repository secrets; they are not silently reported as passing. CI results are authoritative only after the workflow completes on the exact commit. The CodeQL upload workflow was removed because GitHub reports code scanning is not enabled for this private repository's current plan; this does not mean the code has been scanned clean.
 
 ## Current status
 The commands above have not yet been executed successfully against this maintenance branch. Historical records are not current results.
