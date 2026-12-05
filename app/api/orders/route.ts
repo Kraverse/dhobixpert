@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "../../../lib/supabase/admin";
 import { requireOrderUser } from "../../../lib/orders/server";
 import { bookingInputSchema } from "../../../lib/orders/validation";
+import { customerOrderPaymentSchema } from "../../../lib/admin/validation";
+import { z } from "zod";
 
 export async function GET() {
   const { user, supabase } = await requireOrderUser();
@@ -17,11 +19,12 @@ export async function GET() {
 export async function POST(request: Request) {
   const { user } = await requireOrderUser();
   if (!user) return NextResponse.json({ error: "Sign in to create an order." }, { status: 401 });
-  const parsed = bookingInputSchema.safeParse(await request.json().catch(() => null));
+  const parsed = z.object({ ...bookingInputSchema.shape, ...customerOrderPaymentSchema.shape }).safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Your booking details are invalid." }, { status: 400 });
+  if (parsed.data.paymentMethod !== "cod") return NextResponse.json({ error: "Online and UPI payments are not active yet. Choose Cash on Delivery." }, { status: 422 });
   try {
     const admin = createAdminClient();
-    const { data, error } = await admin.rpc("create_order_from_quote", { p_user_id: user.id, p_address_id: parsed.data.addressId, p_pickup_slot_id: parsed.data.pickupSlotId, p_delivery_slot_id: parsed.data.deliverySlotId, p_items: parsed.data.items.map((item) => ({ service_id: item.serviceId, quantity: item.quantity })), p_special_instructions: parsed.data.specialInstructions });
+    const { data, error } = await admin.rpc("create_order_from_quote", { p_user_id: user.id, p_address_id: parsed.data.addressId, p_pickup_slot_id: parsed.data.pickupSlotId, p_delivery_slot_id: parsed.data.deliverySlotId, p_items: parsed.data.items.map((item) => ({ service_id: item.serviceId, quantity: item.quantity })), p_special_instructions: parsed.data.specialInstructions, p_payment_method: parsed.data.paymentMethod });
     if (error || !data?.[0]) return NextResponse.json({ error: error?.message || "We could not create your order." }, { status: 422 });
     return NextResponse.json({ order: data[0] }, { status: 201 });
   } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "We could not create your order." }, { status: 500 }); }
