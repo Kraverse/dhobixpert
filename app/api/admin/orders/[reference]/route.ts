@@ -5,7 +5,7 @@ export async function GET(_request: NextRequest, context: { params: Promise<{ re
   const auth = await requireAdminApiUser();
   if ("response" in auth) return auth.response;
   const { reference } = await context.params;
-  const orderResult = await auth.admin.from("orders").select("id,order_reference,user_id,address_id,service_area_id,pickup_slot_id,delivery_slot_id,pickup_address_snapshot,special_instructions,status,payment_status,subtotal,delivery_fee,total_amount,created_at,updated_at").eq("order_reference", reference).maybeSingle();
+  const orderResult = await auth.admin.from("orders").select("id,order_reference,user_id,address_id,service_area_id,pickup_slot_id,delivery_slot_id,pickup_address_snapshot,special_instructions,status,payment_status,payment_method,subtotal,delivery_fee,total_amount,created_at,updated_at").eq("order_reference", reference).maybeSingle();
   if (orderResult.error) return NextResponse.json({ error: "Order detail is temporarily unavailable." }, { status: 503 });
   if (!orderResult.data) return NextResponse.json({ error: "Order not found." }, { status: 404 });
   const order = orderResult.data;

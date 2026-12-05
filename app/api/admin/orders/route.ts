@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdminApiUser } from "../../../../lib/engagement/server";
 import { adminListQuerySchema } from "../../../../lib/admin/validation";
 
-type OrderRow = { id: string; order_reference: string; user_id: string; status: string; payment_status: string; subtotal: number | string; delivery_fee: number | string; total_amount: number | string; pickup_address_snapshot: unknown; pickup_slot_id: string; delivery_slot_id: string; created_at: string; updated_at: string };
+type OrderRow = { id: string; order_reference: string; user_id: string; status: string; payment_status: string; payment_method: string; subtotal: number | string; delivery_fee: number | string; total_amount: number | string; pickup_address_snapshot: unknown; pickup_slot_id: string; delivery_slot_id: string; created_at: string; updated_at: string };
 type ProfileRow = { id: string; full_name: string | null; phone: string | null };
 
 export async function GET(request: NextRequest) {
@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   const { q, status, page, pageSize } = parsed.data;
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
-  let query = auth.admin.from("orders").select("id,order_reference,user_id,status,payment_status,subtotal,delivery_fee,total_amount,pickup_address_snapshot,pickup_slot_id,delivery_slot_id,created_at,updated_at", { count: "exact" }).order("created_at", { ascending: false }).range(from, to);
+  let query = auth.admin.from("orders").select("id,order_reference,user_id,status,payment_status,payment_method,subtotal,delivery_fee,total_amount,pickup_address_snapshot,pickup_slot_id,delivery_slot_id,created_at,updated_at", { count: "exact" }).order("created_at", { ascending: false }).range(from, to);
   if (status !== "all") query = query.eq("status", status);
   if (q) query = query.ilike("order_reference", `%${q}%`);
   const result = await query;
