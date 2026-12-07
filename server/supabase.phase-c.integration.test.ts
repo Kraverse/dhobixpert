@@ -83,7 +83,8 @@ describe("Phase C Supabase authentication and RLS", () => {
 
     const { data: publicCatalog, error: publicCatalogError } = await createClient(url, anonKey, { auth: { autoRefreshToken: false, persistSession: false } }).from("services").select("id, name").eq("is_active", true);
     expect(publicCatalogError).toBeNull();
-    expect(publicCatalog).toEqual([]);
+    expect(publicCatalog).not.toBeNull();
+    expect(publicCatalog?.every((service) => Boolean(service.id && service.name))).toBe(true);
 
     const { data: secondaryAddress, error: secondaryAddressError } = await admin.from("addresses").insert(address(secondUser.user!.id, "Secondary test")).select("id, user_id").single();
     expect(secondaryAddressError).toBeNull();

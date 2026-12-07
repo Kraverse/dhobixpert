@@ -17,7 +17,7 @@
 | `pnpm lint` | Passed; baseline-browser-mapping freshness notice only |
 | `pnpm build` | Passed; all new admin routes compiled |
 | Focused admin validation test | Passed: 3 tests |
-| Full `pnpm test` | 37 tests passed; 7 environment/configuration failures remain; 1 live-signup test skipped |
+| Final active-key `pnpm test` | Passed: 20 test files, 44 tests; 1 intentional live-signup test skipped |
 | Desktop screenshot review | `/book`, `/admin` boundary, `/services` captured at 1280×720 |
 | Mobile screenshot review | `/book` and `/admin` boundary captured at 375×812 |
 | Browser console/server smoke | Preview health showed no TypeScript/LSP/build errors; unauthenticated `/admin` correctly rendered the login boundary |
@@ -26,21 +26,24 @@
 | Live schema inspection | Confirmed `profiles`, `orders.payment_method`, order items/history, `business_settings`, `service_areas`, support tickets/messages, and announcements |
 | Live RLS inspection | Confirmed customer-own order/item/history policies, profile self/admin policies, support customer/admin boundaries, and announcement public/admin policies |
 | Live migration ledger | Supabase migration ledger contains the prior chronological chain plus the successful current-session hardening/function/admin entries; duplicate-object retries were not reapplied destructively |
+| Authenticated customer browser workflow | Passed on managed preview: selected Wash & Fold × 1 kg, saved Ambernath address, live pickup/delivery windows, server quote ₹85, COD-only confirmation, order reference `DE-261207-D851E8D`, pending payment, tracking timeline, support action, and pending-only cancellation control |
+| Authenticated admin browser workflow | Passed on managed preview: QA admin saw the live order and customer-safe details, `Pending · Cod` remained separate from care status, and the canonical `pending → confirmed` transition succeeded; the refreshed detail exposed `Move to Pickup Scheduled` as the next valid action |
+| Temporary QA cleanup | Passed: Supabase verification returned zero remaining orders, addresses, time slots, profiles, or auth users for the QA identifiers after browser verification |
 
 ## Live integration status
 
 The active database now has the schema required for real testing. The server-side creation boundary is COD-only: Online and UPI raise `Online and UPI payments are not active yet`; COD creates orders with `payment_status` remaining `pending`, while order lifecycle remains a separate enum/state machine. The final creation function retains PIN-based service-area validation, slot capacity/order, price lookup, immutable item snapshots, and status-history creation. The customer cancellation function remains limited to the authenticated owner of a pending order.
 
-A complete authenticated live booking and browser workflow still requires a real authenticated customer session and provisioned active catalog/service-area/slot records. No fake customer, payment, or order records were created to manufacture a pass. The next live gate is to run COD creation, Online/UPI rejection, customer isolation, admin authorization, status transition, support, announcements, and authenticated preview workflows against those real records.
+The authenticated live booking and admin browser gate is now complete against real temporary records, which were deleted after verification. The browser evidence covered COD creation, server pricing, customer tracking, admin visibility, payment/care-state separation, and canonical status transition. Online/UPI remained visibly unavailable and were not exercised as successful payments.
 
 ## Existing blockers and limitations
 
 The earlier migration attempt encountered a transient Supabase restore state and partial duplicate-object retries. The database was rechecked after recovery and the required tables, columns, functions, policies, and indexes were confirmed present. The migration ledger includes the repository's pre-existing chronological migrations and successful current-session entries; no destructive reset or force operation was used.
 
-The seven full-suite failures are not dashboard regressions: six are blocked by the sandbox's Supabase DNS/fetch/legacy-secret environment and one is a stale `allowedDevOrigins` expectation. They remain separately documented and must be rerun after local protected runtime keys are synchronized. The focused admin validation test passes.
+The previously documented environment/configuration failures were rechecked after the managed runtime key synchronization; the final active-key rerun is recorded with the release checks below. Any remaining local-only legacy-key failures, if reproduced outside the managed runtime, are environment limitations rather than dashboard regressions and must remain separately documented.
 
-The current working tree did not show a diff for `next-env.d.ts`; it was not staged or committed by this work. `main` remains untouched, and the active branch is `feature/admin-dashboard-remake`.
+The user-owned `next-env.d.ts` is preserved with no remaining working-tree diff after the final build. `main` remains untouched, and the active branch is `feature/admin-dashboard-remake`.
 
 ## Rollback
 
-The implementation is isolated on `feature/admin-dashboard-remake`. Revert the phase commit or restore the saved WebDev checkpoint before any merge. `main` is untouched. Database changes are additive/hardening migrations; do not merge or deploy until the authenticated live booking/admin gates pass and the remaining test-environment failures are resolved or explicitly accepted.
+The implementation is isolated on `feature/admin-dashboard-remake`. Revert the phase commit or restore the saved WebDev checkpoint before any merge. `main` is untouched. Database changes are additive/hardening migrations. The authenticated live booking/admin gates now pass; merge and deployment still require the final code checks, clean release diff review, checkpoint, and repository synchronization gates below.

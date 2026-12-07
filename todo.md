@@ -168,5 +168,7 @@
 - [x] Add protected admin overview, orders, detail/status, customers, catalogue, scheduling, analytics, support, and announcements API surfaces.
 - [x] Replace the minimal operations screen with a responsive ERP-style admin dashboard shell using live data and honest unavailable states.
 - [x] Add admin validation coverage, skill evidence reports, QA documentation, preview screenshots, TypeScript, lint, production build, and focused tests.
-- [ ] Activate the inactive Supabase project, apply the foundation migration, and run live admin/RLS/browser workflows.
-- [ ] Complete preview-authenticated admin/customer end-to-end verification, then merge and deploy only after all release gates pass.
+- [x] Activate the Supabase project, apply and verify the foundation migration, and run live admin/RLS/browser workflows.
+- [x] Complete preview-authenticated customer-to-admin end-to-end verification with real temporary records, including COD creation, tracking, admin visibility, and canonical status transition; delete all temporary QA records afterward.
+- [x] Rerun final release checks after the latest migration/test edits: TypeScript, lint, active-key full suite, and production build all pass; preserve the user-owned `next-env.d.ts`.
+- [ ] Commit the scoped changes, save a managed checkpoint, then merge and deploy only after repository and release gates pass.

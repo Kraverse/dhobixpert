@@ -182,3 +182,7 @@ $$;
 revoke all on function public.create_order_from_quote(uuid, uuid, uuid, uuid, jsonb, text) from public, anon, authenticated;
 revoke all on function public.create_order_from_quote(uuid, uuid, uuid, uuid, jsonb, text, public.payment_method) from public, anon, authenticated;
 grant execute on function public.create_order_from_quote(uuid, uuid, uuid, uuid, jsonb, text, public.payment_method) to service_role;
+
+-- Avoid a PostgREST overload ambiguity once the payment-method-aware function
+-- becomes the sole server-side order-creation boundary.
+drop function if exists public.create_order_from_quote(uuid, uuid, uuid, uuid, jsonb, text);
