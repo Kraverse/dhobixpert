@@ -1,21 +1,83 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Activity, BellRing, CalendarDays, CheckCircle2, ChevronRight, ClipboardList, CreditCard, LayoutDashboard, MessageSquare, PackageCheck, Search, Settings2, ShieldCheck, Users, XCircle } from "lucide-react";
+import type { ReactNode } from "react";
+import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  ArrowUpRight,
+  Bell,
+  CalendarDays,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardList,
+  CreditCard,
+  LayoutDashboard,
+  LifeBuoy,
+  LogOut,
+  Menu,
+  PackageCheck,
+  PanelLeft,
+  Plus,
+  RefreshCw,
+  Search,
+  Settings2,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+  Users,
+  X,
+} from "lucide-react";
 
-type Order = { id: string; order_reference: string; user_id: string; status: string; payment_status: string; payment_method?: string; total_amount: number | string; created_at: string; customer?: { full_name: string | null; phone: string | null } | null };
-type Overview = { kpis: { orders: number; openOrders: number; pendingPayments: number; paidRevenue: number }; statusCounts: Record<string, number>; recentOrders: Order[]; upcomingSlots: Array<{ id: string; kind: string; starts_at: string; ends_at: string; capacity: number; booked_count: number }> };
+ type Order = {
+  id: string;
+  order_reference: string;
+  user_id: string;
+  status: string;
+  payment_status: string;
+  payment_method?: string;
+  total_amount: number | string;
+  created_at: string;
+  customer?: { full_name: string | null; phone: string | null } | null;
+};
+ type Overview = {
+  kpis: { orders: number; openOrders: number; pendingPayments: number; paidRevenue: number };
+  statusCounts: Record<string, number>;
+  recentOrders: Order[];
+  upcomingSlots: Array<{ id: string; kind: string; starts_at: string; ends_at: string; capacity: number; booked_count: number }>;
+};
+ type Customer = { id: string; full_name: string | null; phone: string | null; role: string; created_at: string; summary: { orders: number; value: number; active: number } };
+ type Catalogue = { services: Array<{ id: string; name: string; description: string | null; pricing_type: string; is_active: boolean }>; prices: Array<{ id: string; service_id: string; unit: string; price: number; active_from: string; is_active: boolean }> };
+ type Analytics = { totalOrders: number; bookedValue: number; paidValue: number; pendingValue: number; byStatus: Record<string, number>; byPaymentStatus: Record<string, number>; note?: string };
+ type Slot = { id: string; kind: string; starts_at: string; ends_at: string; capacity: number; booked_count: number; active?: boolean };
+ type SupportTicket = { id: string; subject: string; detail: string; priority: string; status: string; created_at: string };
+ type Announcement = { id: string; title: string; body: string; status: string; audience: string; publish_at: string | null; created_at: string };
+ type Setting = { key: string; value: string; is_public: boolean; updated_at: string };
 
-const nav = [
-  ["overview", "Dashboard", LayoutDashboard], ["orders", "Orders", ClipboardList], ["processing", "Processing", Activity], ["scheduling", "Pickup / Delivery", CalendarDays], ["customers", "Customers", Users], ["services", "Services & pricing", PackageCheck], ["analytics", "Analytics", Activity], ["payments", "Payments", CreditCard], ["support", "Support", MessageSquare], ["announcements", "Announcements", BellRing], ["settings", "Settings", Settings2],
-] as const;
-const dateTime = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
-const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
-const workflow = ["pending", "confirmed", "pickup_scheduled", "picked_up", "processing", "ready_for_delivery", "out_for_delivery", "delivered"];
-const label = (value: string) => value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+ const nav: Array<[string, string, LucideIcon]> = [
+  ["overview", "Dashboard", LayoutDashboard],
+  ["orders", "Orders", ClipboardList],
+  ["scheduling", "Pickup & delivery", CalendarDays],
+  ["processing", "Processing", Activity],
+  ["customers", "Customers", Users],
+  ["services", "Services & pricing", PackageCheck],
+  ["analytics", "Analytics", ArrowUpRight],
+  ["payments", "Payments", CreditCard],
+  ["support", "Support", LifeBuoy],
+  ["announcements", "Announcements", Bell],
+  ["settings", "Settings", Settings2],
+ ];
+ const workflow = ["pending", "confirmed", "pickup_scheduled", "picked_up", "processing", "ready_for_delivery", "out_for_delivery", "delivered"];
+ const dateTime = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+ const dayTime = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short" });
+ const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+ const label = (value: string) => value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 
-export function AdminOperations() {
+ export function AdminOperations() {
   const [section, setSection] = useState("overview");
+  const [mobileNav, setMobileNav] = useState(false);
   const [overview, setOverview] = useState<Overview | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [query, setQuery] = useState("");
@@ -23,37 +85,165 @@ export function AdminOperations() {
   const [selected, setSelected] = useState<Order | null>(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
+  const [moduleLoading, setModuleLoading] = useState(false);
+  const [moduleError, setModuleError] = useState("");
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
+  const [analytics, setAnalytics] = useState<Analytics | null>(null);
+  const [slots, setSlots] = useState<Slot[]>([]);
+  const [tickets, setTickets] = useState<SupportTicket[]>([]);
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+  const [settings, setSettings] = useState<Setting[]>([]);
+  const [serviceAreas, setServiceAreas] = useState<Array<{ id: string; name: string; city: string; active: boolean; postal_codes: string[] }>>([]);
 
-  async function loadOverview() {
+  const loadOverview = useCallback(async () => {
     setLoading(true);
     const response = await fetch("/api/admin/overview", { cache: "no-store" });
-    if (!response.ok) { setMessage("Live dashboard data is unavailable. Check the database migration and administrator session."); setLoading(false); return; }
-    setOverview(await response.json()); setMessage(""); setLoading(false);
-  }
+    if (!response.ok) {
+      setMessage("Live dashboard data is unavailable. Check the database migration and administrator session.");
+      setLoading(false);
+      return;
+    }
+    setOverview(await response.json());
+    setMessage("");
+    setLoading(false);
+  }, []);
+
   const loadOrders = useCallback(async () => {
     const params = new URLSearchParams({ q: query, status, page: "1", pageSize: "50" });
     const response = await fetch(`/api/admin/orders?${params}`, { cache: "no-store" });
-    if (!response.ok) { setMessage("Orders could not be loaded."); return; }
+    if (!response.ok) {
+      setMessage("Orders could not be loaded.");
+      return;
+    }
     setOrders((await response.json()).orders || []);
   }, [query, status]);
-  useEffect(() => { const timer = window.setTimeout(() => { void loadOverview(); }, 0); return () => window.clearTimeout(timer); }, []);
-  useEffect(() => { if (section !== "orders" && section !== "processing") return; const timer = window.setTimeout(() => { void loadOrders(); }, 0); return () => window.clearTimeout(timer); }, [section, loadOrders]);
+
+  const loadModule = useCallback(async (current: string) => {
+    if (["overview", "orders", "processing", "payments"].includes(current)) return;
+    setModuleLoading(true);
+    setModuleError("");
+    const endpoint = current === "customers" ? "customers?page=1&pageSize=100" : current === "services" ? "catalogue" : current;
+    const response = await fetch(`/api/admin/${endpoint}`, { cache: "no-store" });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      setModuleError(payload.error || `${label(current)} is unavailable.`);
+      setModuleLoading(false);
+      return;
+    }
+    if (current === "customers") setCustomers(payload.customers || []);
+    if (current === "services") setCatalogue(payload);
+    if (current === "analytics") setAnalytics(payload);
+    if (current === "scheduling") setSlots(payload.slots || []);
+    if (current === "support") setTickets(payload.tickets || []);
+    if (current === "announcements") setAnnouncements(payload.announcements || []);
+    if (current === "settings") {
+      setSettings(payload.settings || []);
+      setServiceAreas(payload.serviceAreas || []);
+    }
+    setModuleLoading(false);
+  }, []);
+
+  useEffect(() => { const timer = window.setTimeout(() => { void loadOverview(); }, 0); return () => window.clearTimeout(timer); }, [loadOverview]);
+  useEffect(() => {
+    if (section !== "orders" && section !== "processing") return;
+    const timer = window.setTimeout(() => { void loadOrders(); }, 180);
+    return () => window.clearTimeout(timer);
+  }, [section, loadOrders]);
+  useEffect(() => { const timer = window.setTimeout(() => { void loadModule(section); }, 0); return () => window.clearTimeout(timer); }, [section, loadModule]);
 
   const visibleOrders = useMemo(() => section === "processing" ? orders.filter((order) => !["delivered", "cancelled"].includes(order.status)) : orders, [orders, section]);
+
   async function transition(order: Order, nextStatus: string) {
-    const response = await fetch(`/api/admin/orders/${encodeURIComponent(order.order_reference)}/status`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: nextStatus }) });
-    if (!response.ok) { setMessage((await response.json().catch(() => null))?.error || "That status transition is not allowed."); return; }
-    setMessage(`${order.order_reference} moved to ${label(nextStatus)}.`); await Promise.all([loadOverview(), loadOrders()]);
+    const response = await fetch(`/api/admin/orders/${encodeURIComponent(order.order_reference)}/status`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: nextStatus }),
+    });
+    if (!response.ok) {
+      setMessage((await response.json().catch(() => null))?.error || "That status transition is not allowed.");
+      return;
+    }
+    setMessage(`${order.order_reference} moved to ${label(nextStatus)}.`);
+    setSelected({ ...order, status: nextStatus });
+    await Promise.all([loadOverview(), loadOrders()]);
   }
 
-  return <div className="min-h-[720px] overflow-hidden rounded-[2rem] border border-[#D7E7E9] bg-[#F7FBFB] text-[#102B46] shadow-[0_20px_70px_rgba(16,43,70,0.08)]"><div className="flex min-h-[720px] flex-col lg:flex-row"><aside className="w-full shrink-0 bg-[#102B46] p-5 text-white lg:w-64"><div className="flex items-center justify-between lg:block"><div><p className="text-[11px] font-black tracking-[0.28em] text-[#8FC1FF]">DHOBI</p><p className="-mt-1 text-2xl font-black tracking-[0.16em] text-[#FF8A43]">XPERT</p><p className="mt-4 hidden text-xs text-white/55 lg:block">Owner operations console</p></div><span className="rounded-full bg-emerald-400/15 px-3 py-1 text-[10px] font-bold text-emerald-200">ADMIN</span></div><nav className="mt-6 flex gap-1 overflow-x-auto pb-1 lg:mt-10 lg:block lg:space-y-1">{nav.map(([id, title, Icon]) => <button key={id} type="button" onClick={() => setSection(id)} className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-bold transition ${section === id ? "bg-white text-[#102B46]" : "text-white/65 hover:bg-white/10 hover:text-white"}`}><Icon className="h-4 w-4"/><span>{title}</span></button>)}</nav><div className="mt-8 hidden rounded-2xl border border-white/10 bg-white/5 p-4 lg:block"><ShieldCheck className="h-5 w-5 text-[#8FC1FF]"/><p className="mt-3 text-xs font-bold">Protected operations</p><p className="mt-1 text-[11px] leading-5 text-white/55">Every admin request is authenticated and server-authorized.</p></div></aside><main className="min-w-0 flex-1 p-5 sm:p-7 lg:p-9"><header className="flex flex-col justify-between gap-4 border-b border-[#D7E7E9] pb-6 sm:flex-row sm:items-end"><div><p className="text-[10px] font-black tracking-[0.22em] text-[#1D67E8]">{section === "overview" ? "TODAY AT A GLANCE" : label(section)}</p><h2 className="mt-2 font-serif text-4xl tracking-[-0.05em]">{section === "overview" ? "Care operations." : label(section)}</h2><p className="mt-2 max-w-2xl text-sm text-[#607786]">{section === "overview" ? "A live view of customer bookings, handoffs, payment visibility and the next work to complete." : "Use the existing customer and order records; unavailable capabilities are clearly marked until their migration is active."}</p></div><button type="button" onClick={() => { void loadOverview(); if (section === "orders" || section === "processing") void loadOrders(); }} className="button-secondary self-start text-sm">Refresh <Activity className="h-4 w-4"/></button></header>{message && <div role="status" className="mt-5 flex items-start gap-3 rounded-xl border border-[#F2D7AA] bg-[#FFF8E9] p-4 text-sm text-[#7A561D]"><BellRing className="mt-0.5 h-4 w-4 shrink-0"/>{message}</div>}{loading && section === "overview" ? <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[1,2,3,4].map((item) => <div key={item} className="h-28 animate-pulse rounded-2xl bg-white"/> )}</div> : section === "overview" ? <OverviewPanel overview={overview} onOpenOrders={() => setSection("orders")}/> : section === "orders" || section === "processing" ? <OrdersPanel orders={visibleOrders} query={query} setQuery={setQuery} status={status} setStatus={setStatus} selected={selected} setSelected={setSelected} onTransition={transition}/> : <ModulePanel section={section} overview={overview}/>}</main></div></div>;
-}
+  function changeSection(next: string) {
+    setSection(next);
+    setMobileNav(false);
+    setModuleError("");
+  }
 
-function OverviewPanel({ overview, onOpenOrders }: { overview: Overview | null; onOpenOrders: () => void }) { if (!overview) return <EmptyState title="No dashboard data" detail="The protected overview endpoint did not return live records."/>; return <div className="mt-7 space-y-7"><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[["Total orders", overview.kpis.orders, ClipboardList], ["Open care", overview.kpis.openOrders, Activity], ["Pending payments", overview.kpis.pendingPayments, CreditCard], ["Paid revenue", money.format(overview.kpis.paidRevenue), CheckCircle2]].map(([title, value, Icon]) => { const MetricIcon = Icon as typeof Activity; return <article key={String(title)} className="rounded-2xl border border-[#D7E7E9] bg-white p-5"><MetricIcon className="h-5 w-5 text-[#1D67E8]"/><p className="mt-5 text-xs font-bold text-[#607786]">{String(title)}</p><p className="mt-1 text-3xl font-black tracking-[-0.04em]">{String(value)}</p></article>; })}</div><div className="grid gap-7 xl:grid-cols-[1.3fr_0.7fr]"><section className="rounded-2xl border border-[#D7E7E9] bg-white p-5 sm:p-6"><div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-black tracking-[0.16em] text-[#537685]">RECENT BOOKINGS</p><h3 className="mt-2 font-serif text-2xl">What needs attention</h3></div><button type="button" onClick={onOpenOrders} className="text-xs font-bold text-[#1D67E8]">View all <ChevronRight className="inline h-4 w-4"/></button></div><div className="mt-5 divide-y divide-[#E8F0F1]">{overview.recentOrders.length ? overview.recentOrders.map((order) => <OrderRow key={order.id} order={order} onClick={onOpenOrders}/> ) : <EmptyState title="No bookings yet" detail="New customer bookings will appear here."/>}</div></section><section className="rounded-2xl border border-[#D7E7E9] bg-white p-5 sm:p-6"><p className="text-[10px] font-black tracking-[0.16em] text-[#537685]">LIFECYCLE</p><h3 className="mt-2 font-serif text-2xl">Order flow</h3><div className="mt-5 space-y-3">{workflow.map((item) => <div key={item} className="flex items-center justify-between gap-3 text-sm"><span className="capitalize text-[#607786]">{label(item)}</span><strong>{overview.statusCounts[item] || 0}</strong></div>)}</div><div className="mt-6 rounded-xl bg-[#F4FAFA] p-4 text-xs leading-5 text-[#607786]">Processing is intentionally mapped to the canonical order states so every update remains in history and customer tracking.</div></section></div></div>; }
+  return (
+    <div className="admin-console">
+      <aside className={`admin-sidebar ${mobileNav ? "is-open" : ""}`}>
+        <div className="admin-sidebar__top">
+          <Link href="/" className="admin-brand" aria-label="DhobiXpert customer website">
+            <span className="admin-brand__mark">DX</span>
+            <span><strong>Dhobi</strong><b>Xpert</b><small>Owner workspace</small></span>
+          </Link>
+          <button type="button" className="admin-mobile-close" onClick={() => setMobileNav(false)} aria-label="Close navigation"><X className="h-5 w-5" /></button>
+        </div>
+        <div className="admin-sidebar__label">Workspace</div>
+        <nav className="admin-nav" aria-label="Admin modules">
+          {nav.map(([id, title, Icon]) => <button key={id} type="button" onClick={() => changeSection(id)} className={section === id ? "is-active" : ""}><Icon className="h-4 w-4" /><span>{title}</span>{id === "orders" && overview?.kpis.openOrders ? <em>{overview.kpis.openOrders}</em> : null}</button>)}
+        </nav>
+        <div className="admin-sidebar__bottom">
+          <div className="admin-security"><ShieldCheck className="h-4 w-4" /><span>Protected admin session</span></div>
+          <Link href="/" className="admin-website-link">View customer website <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+          <form action="/auth/signout" method="post"><button className="admin-signout" type="submit"><LogOut className="h-4 w-4" /> Sign out</button></form>
+        </div>
+      </aside>
+      {mobileNav ? <button type="button" className="admin-scrim" onClick={() => setMobileNav(false)} aria-label="Close navigation overlay" /> : null}
+      <main className="admin-main">
+        <header className="admin-header">
+          <div className="admin-header__title"><button type="button" className="admin-menu-button" onClick={() => setMobileNav(true)} aria-label="Open navigation"><Menu className="h-5 w-5" /></button><div><span className="admin-kicker">DhobiXpert operations</span><h1>{section === "overview" ? "Dashboard" : label(section)}</h1><p>{section === "overview" ? "A live view of bookings, care stages, revenue and the next work to complete." : `Manage ${label(section).toLowerCase()} with protected live data and clear operational states.`}</p></div></div>
+          <div className="admin-header__actions"><label className="admin-global-search"><Search className="h-4 w-4" /><input aria-label="Search orders" value={query} onChange={(event) => { setQuery(event.target.value); if (section !== "orders") setSection("orders"); }} placeholder="Search orders" /></label><button type="button" className="admin-button admin-button--primary" onClick={() => changeSection("orders")}><Plus className="h-4 w-4" /> New order</button><button type="button" className="admin-icon-button" onClick={() => { void loadOverview(); if (section === "orders" || section === "processing") void loadOrders(); }} aria-label="Refresh data"><RefreshCw className="h-4 w-4" /></button><span className="admin-notification"><Bell className="h-4 w-4" /><i /></span><span className="admin-avatar">K</span></div>
+        </header>
+        {message ? <div className="admin-alert"><AlertTriangle className="h-4 w-4" /><span>{message}</span><button type="button" onClick={() => setMessage("")} aria-label="Dismiss alert"><X className="h-4 w-4" /></button></div> : null}
+        <div className="admin-content">
+          {loading && section === "overview" ? <LoadingDashboard /> : section === "overview" ? <OverviewPanel overview={overview} onOpenOrders={() => changeSection("orders")} /> : section === "orders" || section === "processing" ? <OrdersPanel orders={visibleOrders} processing={section === "processing"} query={query} setQuery={setQuery} status={status} setStatus={setStatus} selected={selected} setSelected={setSelected} onTransition={transition} /> : moduleLoading ? <ModuleLoading /> : <ModulePanel section={section} overview={overview} error={moduleError} customers={customers} catalogue={catalogue} analytics={analytics} slots={slots} tickets={tickets} announcements={announcements} settings={settings} serviceAreas={serviceAreas} />}
+        </div>
+      </main>
+    </div>
+  );
+ }
 
-function OrdersPanel({ orders, query, setQuery, status, setStatus, selected, setSelected, onTransition }: { orders: Order[]; query: string; setQuery: (value: string) => void; status: string; setStatus: (value: string) => void; selected: Order | null; setSelected: (order: Order | null) => void; onTransition: (order: Order, next: string) => void }) { return <div className="mt-7 grid gap-6 xl:grid-cols-[1fr_360px]"><section className="min-w-0 rounded-2xl border border-[#D7E7E9] bg-white p-5 sm:p-6"><div className="flex flex-col gap-3 sm:flex-row"><label className="relative flex-1"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7B909C]"/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search order reference" className="h-11 w-full rounded-xl border border-[#D7E7E9] pl-10 pr-3 text-sm outline-none focus:border-[#1D67E8]"/></label><select value={status} onChange={(event) => setStatus(event.target.value)} className="h-11 rounded-xl border border-[#D7E7E9] bg-white px-3 text-sm outline-none focus:border-[#1D67E8]"><option value="all">All statuses</option>{workflow.concat("cancelled").map((item) => <option key={item} value={item}>{label(item)}</option>)}</select></div><div className="mt-5 overflow-x-auto"><table className="w-full min-w-[680px] text-left text-sm"><thead className="border-b border-[#E8F0F1] text-[10px] font-black uppercase tracking-[0.12em] text-[#7B909C]"><tr><th className="pb-3">Order</th><th className="pb-3">Customer</th><th className="pb-3">Status</th><th className="pb-3">Payment</th><th className="pb-3 text-right">Total</th></tr></thead><tbody>{orders.map((order) => <tr key={order.id} onClick={() => setSelected(order)} className="cursor-pointer border-b border-[#F0F5F5] hover:bg-[#F7FBFB]"><td className="py-4 font-bold text-[#1D67E8]">{order.order_reference}<span className="mt-1 block text-[11px] font-normal text-[#7B909C]">{dateTime.format(new Date(order.created_at))}</span></td><td className="py-4">{order.customer?.full_name || "Customer"}<span className="mt-1 block text-[11px] text-[#7B909C]">{order.customer?.phone || "Contact protected"}</span></td><td className="py-4"><span className="rounded-full bg-[#EAF5F8] px-2.5 py-1 text-[11px] font-bold capitalize text-[#31596F]">{label(order.status)}</span></td><td className="py-4 text-xs capitalize text-[#607786]">{label(order.payment_status)}</td><td className="py-4 text-right font-black">{money.format(Number(order.total_amount))}</td></tr>)}</tbody></table>{!orders.length && <EmptyState title="No matching orders" detail="Try another reference or clear the status filter."/>}</div></section>{selected ? <OrderDetail order={selected} onClose={() => setSelected(null)} onTransition={onTransition}/> : <div className="rounded-2xl border border-dashed border-[#BFD7DB] p-6 text-sm leading-6 text-[#607786]">Select an order to see customer-safe details, immutable service snapshots, pickup and delivery windows, payment state, and the valid next status actions.</div>}</div>; }
+ function LoadingDashboard() { return <><div className="admin-alert admin-alert--info"><Sparkles className="h-4 w-4" /> Loading live operational data…</div><div className="admin-kpi-grid">{[1, 2, 3, 4].map((item) => <div key={item} className="admin-skeleton admin-skeleton--kpi" />)}</div><div className="admin-grid admin-grid--wide"><div className="admin-skeleton admin-skeleton--panel" /><div className="admin-skeleton admin-skeleton--panel" /></div></>; }
+ function ModuleLoading() { return <div className="admin-skeleton admin-skeleton--large" aria-label="Loading module" />; }
 
-function OrderRow({ order, onClick }: { order: Order; onClick: () => void }) { return <button type="button" onClick={onClick} className="flex w-full items-center justify-between gap-4 py-4 text-left hover:bg-[#F7FBFB]"><span><strong className="text-sm text-[#1D67E8]">{order.order_reference}</strong><span className="mt-1 block text-xs text-[#607786]">{order.customer?.full_name || "Customer"} · {dateTime.format(new Date(order.created_at))}</span></span><span className="text-right"><strong className="block text-sm">{money.format(Number(order.total_amount))}</strong><span className="mt-1 block text-[11px] capitalize text-[#607786]">{label(order.status)}</span></span></button>; }
-function OrderDetail({ order, onClose, onTransition }: { order: Order; onClose: () => void; onTransition: (order: Order, next: string) => void }) { const index = workflow.indexOf(order.status); const next = index >= 0 ? workflow[index + 1] : undefined; return <aside className="rounded-2xl border border-[#D7E7E9] bg-white p-5 sm:p-6"><div className="flex items-start justify-between"><div><p className="text-[10px] font-black tracking-[0.16em] text-[#537685]">ORDER DETAIL</p><h3 className="mt-2 text-2xl font-black">{order.order_reference}</h3></div><button type="button" onClick={onClose} aria-label="Close order details"><XCircle className="h-5 w-5 text-[#7B909C]"/></button></div><div className="mt-6 space-y-4 text-sm"><div><p className="text-xs text-[#7B909C]">Customer</p><p className="mt-1 font-bold">{order.customer?.full_name || "Customer profile"}</p><p className="text-xs text-[#607786]">{order.customer?.phone || "Contact details protected"}</p></div><div><p className="text-xs text-[#7B909C]">Payment</p><p className="mt-1 font-bold capitalize">{label(order.payment_status)} · {label(order.payment_method || "cod")}</p><p className="text-xs leading-5 text-[#607786]">Online and UPI are unavailable until gateway verification. Payment status never changes with care status.</p></div><div><p className="text-xs text-[#7B909C]">Current care state</p><p className="mt-1 font-bold capitalize">{label(order.status)}</p></div></div><div className="mt-6 border-t border-[#E8F0F1] pt-5"><p className="text-[10px] font-black tracking-[0.16em] text-[#537685]">VALID NEXT ACTION</p>{next ? <button type="button" onClick={() => onTransition(order, next)} className="button-primary mt-3 w-full justify-center text-sm">Move to {label(next)} <ChevronRight className="h-4 w-4"/></button> : <p className="mt-3 rounded-xl bg-[#F4FAFA] p-3 text-xs text-[#607786]">No further automatic transition is available from this state.</p>}</div></aside>; }
-function ModulePanel({ section, overview }: { section: string; overview: Overview | null }) { const migrationSections = ["customers", "services", "analytics", "support", "announcements", "settings"]; if (section === "scheduling") return <div className="mt-7 grid gap-5 sm:grid-cols-2">{overview?.upcomingSlots?.length ? overview.upcomingSlots.map((slot) => <article key={slot.id} className="rounded-2xl border border-[#D7E7E9] bg-white p-5"><CalendarDays className="h-5 w-5 text-[#1D67E8]"/><p className="mt-4 text-sm font-bold capitalize">{slot.kind} window</p><p className="mt-1 text-xs text-[#607786]">{dateTime.format(new Date(slot.starts_at))} · {slot.booked_count}/{slot.capacity} reserved</p></article>) : <EmptyState title="No upcoming slots" detail="Publish real pickup and delivery windows from the scheduling controls."/>}</div>; if (section === "payments") return <div className="mt-7"><EmptyState title="Payment visibility" detail="Orders currently retain a separate pending payment status. COD is active; Online and UPI remain unavailable until a verified gateway is integrated."/></div>; if (section === "processing") return null; return <div className="mt-7"><EmptyState title={`${label(section)} is ready for live records`} detail={migrationSections.includes(section) ? "This module is intentionally not populated with fake data. Its protected API and database migration must be active before records can be managed here." : "Use the Orders and Scheduling modules to operate the current workflow."}/></div>; }
-function EmptyState({ title, detail }: { title: string; detail: string }) { return <div className="rounded-2xl border border-dashed border-[#BFD7DB] bg-[#FBFEFE] p-6"><p className="font-bold text-[#31596F]">{title}</p><p className="mt-2 text-sm leading-6 text-[#607786]">{detail}</p></div>; }
+ function OverviewPanel({ overview, onOpenOrders }: { overview: Overview | null; onOpenOrders: () => void }) {
+  if (!overview) return <EmptyState title="No dashboard data" detail="The protected overview endpoint did not return live records." />;
+  const cards: Array<[string, string, string, LucideIcon]> = [["Total orders", String(overview.kpis.orders), "All time", ClipboardList], ["Open orders", String(overview.kpis.openOrders), "Need attention", Activity], ["Pending payments", String(overview.kpis.pendingPayments), "COD visibility", CreditCard], ["Paid revenue", money.format(overview.kpis.paidRevenue), "Verified paid only", CheckCircle2]];
+  return <div className="admin-stack"><div className="admin-operational-strip"><span className="admin-strip-dot" /><div><strong>Live operations overview</strong><p>Customer bookings and payment state are read from the protected admin APIs.</p></div><button type="button" onClick={onOpenOrders}>Open orders <ChevronRight className="h-4 w-4" /></button></div><div className="admin-kpi-grid">{cards.map(([title, value, note, Icon]) => <article key={title} className="admin-kpi-card"><div className="admin-kpi-card__icon"><Icon className="h-4 w-4" /></div><span>{title}</span><strong>{value}</strong><small>{note}</small></article>)}</div><div className="admin-grid admin-grid--wide"><section className="admin-card"><CardHeading eyebrow="Recent bookings" title="What needs attention" action={<button type="button" onClick={onOpenOrders} className="admin-text-button">View all <ChevronRight className="h-4 w-4" /></button>} /><div className="admin-list">{overview.recentOrders.length ? overview.recentOrders.map((order) => <OrderRow key={order.id} order={order} onClick={onOpenOrders} />) : <EmptyState title="No bookings yet" detail="New customer bookings will appear here." />}</div></section><section className="admin-card"><CardHeading eyebrow="Workshop pipeline" title="Current order flow" /><div className="admin-pipeline">{workflow.map((item) => <div key={item}><span>{label(item)}</span><strong>{overview.statusCounts[item] || 0}</strong><div className="admin-progress"><i style={{ width: `${Math.min(100, (overview.statusCounts[item] || 0) * 12)}%` }} /></div></div>)}</div></section></div><div className="admin-grid admin-grid--three"><section className="admin-card"><CardHeading eyebrow="Today&apos;s route" title="Pickup & delivery" /><div className="admin-route-summary"><Truck className="h-5 w-5" /><div><strong>{overview.upcomingSlots?.length || 0} upcoming slots</strong><p>Capacity is sourced from live scheduling data.</p></div></div><button type="button" onClick={() => onOpenOrders()} className="admin-card-link">Review bookings <ArrowUpRight className="h-4 w-4" /></button></section><section className="admin-card admin-card--accent"><CardHeading eyebrow="Owner note" title="Ask AI, later" /><p className="admin-muted">Operational recommendations can be added after the live reporting contract is approved. No fabricated insights are shown here.</p><span className="admin-disabled-chip">Unavailable</span></section><section className="admin-card"><CardHeading eyebrow="Payment boundary" title="COD active" /><p className="admin-muted">Online and UPI remain unavailable until a verified gateway integration is enabled.</p><span className="admin-status-pill">Payment-safe</span></section></div></div>;
+ }
+
+ function OrdersPanel({ orders, processing, query, setQuery, status, setStatus, selected, setSelected, onTransition }: { orders: Order[]; processing: boolean; query: string; setQuery: (value: string) => void; status: string; setStatus: (value: string) => void; selected: Order | null; setSelected: (order: Order | null) => void; onTransition: (order: Order, next: string) => void }) {
+  return <div className="admin-orders-layout"><section className="admin-card admin-card--table"><CardHeading eyebrow={processing ? "Processing floor" : "Order management"} title={processing ? "Workshop pipeline" : "Recent orders"} action={<span className="admin-record-count">{orders.length} records</span>} /><div className="admin-filter-row"><label className="admin-field admin-field--search"><Search className="h-4 w-4" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search order reference or customer" /></label><select className="admin-select" value={status} onChange={(event) => setStatus(event.target.value)}><option value="all">All statuses</option>{workflow.concat("cancelled").map((item) => <option key={item} value={item}>{label(item)}</option>)}</select></div><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Payment</th><th className="text-right">Total</th></tr></thead><tbody>{orders.map((order) => <tr key={order.id} onClick={() => setSelected(order)}><td><strong>{order.order_reference}</strong><small>{dateTime.format(new Date(order.created_at))}</small></td><td><strong>{order.customer?.full_name || "Customer"}</strong><small>{order.customer?.phone || "Contact protected"}</small></td><td><span className="admin-status-pill">{label(order.status)}</span></td><td><span className="admin-payment-text">{label(order.payment_status)}</span></td><td className="text-right"><strong>{money.format(Number(order.total_amount))}</strong></td></tr>)}</tbody></table>{!orders.length ? <EmptyState title="No matching orders" detail="Try another reference or clear the status filter." /> : null}</div></section>{selected ? <OrderDetail order={selected} onClose={() => setSelected(null)} onTransition={onTransition} /> : <div className="admin-selection-hint"><PanelLeft className="h-5 w-5" /><strong>Select an order</strong><p>View customer-safe details, payment state, and valid next status actions.</p></div>}</div>;
+ }
+
+ function OrderRow({ order, onClick }: { order: Order; onClick: () => void }) { return <button type="button" onClick={onClick} className="admin-order-row"><span><strong>{order.order_reference}</strong><small>{order.customer?.full_name || "Customer"} · {dateTime.format(new Date(order.created_at))}</small></span><span><strong>{money.format(Number(order.total_amount))}</strong><small>{label(order.status)}</small></span></button>; }
+ function OrderDetail({ order, onClose, onTransition }: { order: Order; onClose: () => void; onTransition: (order: Order, next: string) => void }) { const index = workflow.indexOf(order.status); const next = index >= 0 ? workflow[index + 1] : undefined; return <aside className="admin-card admin-order-detail"><div className="admin-detail-title"><div><span className="admin-kicker">Order detail</span><h2>{order.order_reference}</h2></div><button type="button" className="admin-icon-button" onClick={onClose} aria-label="Close order details"><X className="h-4 w-4" /></button></div><div className="admin-detail-block"><span>Customer</span><strong>{order.customer?.full_name || "Customer profile"}</strong><small>{order.customer?.phone || "Contact details protected"}</small></div><div className="admin-detail-block"><span>Payment</span><strong>{label(order.payment_status)} · {label(order.payment_method || "cod")}</strong><small>Payment status is separate from care status. COD is the only active method.</small></div><div className="admin-detail-block"><span>Care timeline</span><div className="admin-timeline">{workflow.map((step, stepIndex) => <div key={step} className={stepIndex <= index ? "is-complete" : ""}><i />{label(step)}</div>)}</div></div><div className="admin-detail-action">{next ? <button type="button" className="admin-button admin-button--primary admin-button--full" onClick={() => onTransition(order, next)}>Move to {label(next)} <ChevronRight className="h-4 w-4" /></button> : <p className="admin-muted">No further automatic transition is available from this state.</p>}</div></aside>; }
+
+ function ModulePanel({ section, overview, error, customers, catalogue, analytics, slots, tickets, announcements, settings, serviceAreas }: { section: string; overview: Overview | null; error: string; customers: Customer[]; catalogue: Catalogue | null; analytics: Analytics | null; slots: Slot[]; tickets: SupportTicket[]; announcements: Announcement[]; settings: Setting[]; serviceAreas: Array<{ id: string; name: string; city: string; active: boolean; postal_codes: string[] }> }) {
+  if (error) return <div className="admin-stack"><div className="admin-alert"><AlertTriangle className="h-4 w-4" /><span>{error}</span></div><EmptyState title={`${label(section)} is not available`} detail="The page remains operational, but it will not display sample records while its protected migration or database contract is unavailable." /></div>;
+  if (section === "scheduling") return <SchedulingPanel slots={slots} />;
+  if (section === "customers") return <CustomersPanel customers={customers} />;
+  if (section === "services") return <ServicesPanel catalogue={catalogue} />;
+  if (section === "analytics") return <AnalyticsPanel analytics={analytics} />;
+  if (section === "support") return <RecordsPanel eyebrow="Support queue" title="Customer support" rows={tickets.map((item) => [item.subject, `${label(item.priority)} priority · ${label(item.status)}`, item.detail])} empty="No support tickets are currently available." />;
+  if (section === "announcements") return <RecordsPanel eyebrow="Customer communication" title="Announcements" rows={announcements.map((item) => [item.title, `${label(item.status)} · ${label(item.audience)}`, item.body])} empty="No announcements are currently available." />;
+  if (section === "settings") return <SettingsPanel settings={settings} serviceAreas={serviceAreas} />;
+  if (section === "payments") return <div className="admin-stack"><div className="admin-operational-strip"><span className="admin-strip-dot" /><div><strong>COD is active</strong><p>Payment state is retained separately from order state.</p></div></div><EmptyState title="Online payments are unavailable" detail="Online and UPI are intentionally disabled until a verified gateway integration is approved. No order is marked paid without verified payment." /></div>;
+  return <EmptyState title={`${label(section)} is ready for live records`} detail="This module uses the protected admin boundary and will remain honest when no live records are available." />;
+ }
+
+ function SchedulingPanel({ slots }: { slots: Slot[] }) { return <div className="admin-stack"><div className="admin-section-intro"><div><span className="admin-kicker">Calendar & capacity</span><h2>Pickup & delivery slots</h2><p>Review upcoming windows and current reservations before confirming the route.</p></div><button type="button" className="admin-button admin-button--primary"><Plus className="h-4 w-4" /> New slot</button></div><div className="admin-slot-grid">{slots.length ? slots.map((slot) => <article className="admin-card admin-slot-card" key={slot.id}><div><span className="admin-status-pill">{label(slot.kind)}</span><strong>{dayTime.format(new Date(slot.starts_at))}</strong></div><p>{dateTime.format(new Date(slot.starts_at))} – {new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit" }).format(new Date(slot.ends_at))}</p><div className="admin-slot-capacity"><span>{slot.booked_count} / {slot.capacity} booked</span><i><b style={{ width: `${Math.min(100, (slot.booked_count / Math.max(slot.capacity, 1)) * 100)}%` }} /></i></div></article>) : <EmptyState title="No upcoming slots" detail="Publish real pickup and delivery windows from the scheduling controls." />}</div></div>; }
+ function CustomersPanel({ customers }: { customers: Customer[] }) { return <div className="admin-stack"><div className="admin-section-intro"><div><span className="admin-kicker">Customer directory</span><h2>Customers</h2><p>Customer records and order summaries are loaded through the protected admin API.</p></div><span className="admin-record-count">{customers.length} records</span></div><section className="admin-card admin-card--table"><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Customer</th><th>Joined</th><th>Orders</th><th>Active</th><th className="text-right">Value</th></tr></thead><tbody>{customers.map((customer) => <tr key={customer.id}><td><strong>{customer.full_name || "Unnamed customer"}</strong><small>{customer.phone || "Phone protected"}</small></td><td>{dateTime.format(new Date(customer.created_at))}</td><td>{customer.summary.orders}</td><td>{customer.summary.active}</td><td className="text-right"><strong>{money.format(customer.summary.value)}</strong></td></tr>)}</tbody></table>{!customers.length ? <EmptyState title="No customer records" detail="New customer profiles will appear here after they complete registration." /> : null}</div></section></div>; }
+ function ServicesPanel({ catalogue }: { catalogue: Catalogue | null }) { return <div className="admin-stack"><div className="admin-section-intro"><div><span className="admin-kicker">Commercial catalogue</span><h2>Services & pricing</h2><p>Manage database-backed services and rate records without changing the server pricing authority.</p></div><button type="button" className="admin-button admin-button--primary"><Plus className="h-4 w-4" /> Add rate</button></div>{catalogue ? <section className="admin-card admin-card--table"><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Service</th><th>Pricing type</th><th>Active rates</th><th>Status</th></tr></thead><tbody>{catalogue.services.map((service) => <tr key={service.id}><td><strong>{service.name}</strong><small>{service.description || "No description"}</small></td><td>{label(service.pricing_type)}</td><td>{catalogue.prices.filter((price) => price.service_id === service.id && price.is_active).map((price) => `${money.format(Number(price.price))} / ${price.unit}`).join(", ") || "No active rates"}</td><td><span className={service.is_active ? "admin-status-pill admin-status-pill--success" : "admin-disabled-chip"}>{service.is_active ? "Active" : "Inactive"}</span></td></tr>)}</tbody></table></div></section> : <EmptyState title="Catalogue unavailable" detail="The protected catalogue endpoint did not return live services or rates." />}</div>; }
+ function AnalyticsPanel({ analytics }: { analytics: Analytics | null }) { if (!analytics) return <EmptyState title="Analytics unavailable" detail="No live analytics records were returned." />; return <div className="admin-stack"><div className="admin-kpi-grid admin-kpi-grid--three">{[["Total orders", analytics.totalOrders], ["Booked value", money.format(analytics.bookedValue)], ["Paid value", money.format(analytics.paidValue)]].map(([title, value]) => <article className="admin-kpi-card" key={String(title)}><span>{title}</span><strong>{String(value)}</strong><small>From protected order records</small></article>)}</div><div className="admin-grid admin-grid--wide"><section className="admin-card"><CardHeading eyebrow="Order mix" title="By status" /><div className="admin-pipeline">{Object.entries(analytics.byStatus).map(([key, value]) => <div key={key}><span>{label(key)}</span><strong>{value}</strong><div className="admin-progress"><i style={{ width: `${Math.min(100, value * 12)}%` }} /></div></div>)}</div></section><section className="admin-card"><CardHeading eyebrow="Payment visibility" title="Separate payment state" /><p className="admin-muted">{analytics.note || "Paid and pending values remain separate."}</p><div className="admin-analytics-number">{money.format(analytics.pendingValue)}<small>pending value</small></div></section></div></div>; }
+ function RecordsPanel({ eyebrow, title, rows, empty }: { eyebrow: string; title: string; rows: string[][]; empty: string }) { return <div className="admin-stack"><div className="admin-section-intro"><div><span className="admin-kicker">{eyebrow}</span><h2>{title}</h2></div><button type="button" className="admin-button admin-button--primary"><Plus className="h-4 w-4" /> New</button></div>{rows.length ? <div className="admin-record-grid">{rows.map((row, index) => <article className="admin-card admin-record-card" key={`${row[0]}-${index}`}><span className="admin-status-pill">{row[1]}</span><h3>{row[0]}</h3><p>{row[2]}</p></article>)}</div> : <EmptyState title="Nothing to show" detail={empty} />}</div>; }
+ function SettingsPanel({ settings, serviceAreas }: { settings: Setting[]; serviceAreas: Array<{ id: string; name: string; city: string; active: boolean; postal_codes: string[] }> }) { return <div className="admin-stack"><div className="admin-section-intro"><div><span className="admin-kicker">Business controls</span><h2>Settings</h2><p>Review current business settings and service-area rules.</p></div><button type="button" className="admin-button admin-button--primary"><Settings2 className="h-4 w-4" /> Manage</button></div><div className="admin-grid admin-grid--wide"><section className="admin-card"><CardHeading eyebrow="Business settings" title="Configuration" />{settings.length ? <div className="admin-setting-list">{settings.map((item) => <div key={item.key}><span>{item.key}</span><strong>{item.value}</strong></div>)}</div> : <EmptyState title="No settings returned" detail="Business settings are not available from the protected endpoint." />}</section><section className="admin-card"><CardHeading eyebrow="Coverage" title="Service areas" />{serviceAreas.length ? <div className="admin-setting-list">{serviceAreas.map((area) => <div key={area.id}><span>{area.name}, {area.city}</span><strong>{area.active ? "Active" : "Inactive"}</strong><small>{area.postal_codes?.join(", ") || "Postal codes protected"}</small></div>)}</div> : <EmptyState title="No service areas returned" detail="Service-area configuration is not available from the protected endpoint." />}</section></div></div>; }
+ function CardHeading({ eyebrow, title, action }: { eyebrow: string; title: string; action?: ReactNode }) { return <div className="admin-card-heading"><div><span className="admin-kicker">{eyebrow}</span><h2>{title}</h2></div>{action}</div>; }
+ function EmptyState({ title, detail }: { title: string; detail: string }) { return <div className="admin-empty"><span className="admin-empty__icon"><ClipboardList className="h-4 w-4" /></span><strong>{title}</strong><p>{detail}</p></div>; }

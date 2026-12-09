@@ -172,3 +172,9 @@
 - [x] Complete preview-authenticated customer-to-admin end-to-end verification with real temporary records, including COD creation, tracking, admin visibility, and canonical status transition; delete all temporary QA records afterward.
 - [x] Rerun final release checks after the latest migration/test edits: TypeScript, lint, active-key full suite, and production build all pass; preserve the user-owned `next-env.d.ts`.
 - [ ] Commit the scoped changes, save a managed checkpoint, then merge and deploy only after repository and release gates pass.
+
+- [x] Implement the supplied PDF-inspired admin presentation: fixed navigation rail, compact operational header, KPI cards, live recent-orders table, selected-order status detail, scheduling, processing, customer, catalogue, analytics, payment, support, announcements, and settings views using existing protected APIs and honest empty/unavailable states.
+- [x] Update the public home presentation toward the supplied v4 front-page reference: navy/orange palette, clearer service journey, booking/serviceability context, and responsive hierarchy while preserving existing sections, routes, assets, authentication, booking, tracking, pricing, and COD boundary.
+- [x] Add `docs/UI_REFERENCE_NOTES.md` and refresh `plan.md` with the v4 public prototype and admin PDF visual contract.
+- [x] Verify `pnpm check`, `pnpm lint`, `pnpm test` (44 passed, 1 intentionally skipped public-signup test), `pnpm build`, HTTP 200 for `/`, `/services`, `/book`, `/tracking`, and `/manus-routes.json`, and expected protected redirect for `/admin`.
+- [x] Commit the scoped UI-reference changes to `feature/admin-dashboard-remake`; do not merge to `main` or deploy until the user reviews the preview and approves the release gate.

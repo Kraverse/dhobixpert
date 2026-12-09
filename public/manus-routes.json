@@ -1,0 +1,22 @@
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/services", "title": "Services" },
+    { "path": "/how-it-works", "title": "How it works" },
+    { "path": "/about", "title": "About" },
+    { "path": "/contact", "title": "Contact" },
+    { "path": "/faq", "title": "FAQ" },
+    { "path": "/reviews", "title": "Reviews" },
+    { "path": "/privacy", "title": "Privacy" },
+    { "path": "/terms", "title": "Terms" },
+    { "path": "/book", "title": "Book a pickup" },
+    { "path": "/tracking", "title": "Order tracking" },
+    { "path": "/account", "title": "Account" },
+    { "path": "/auth/login", "title": "Sign in" },
+    { "path": "/auth/sign-up", "title": "Create account" },
+    { "path": "/auth/forgot-password", "title": "Forgot password" },
+    { "path": "/auth/reset-password", "title": "Reset password" },
+    { "path": "/admin", "title": "Admin dashboard" },
+    { "path": "/delivery", "title": "Delivery" }
+  ]
+}
