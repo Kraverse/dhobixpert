@@ -11,6 +11,8 @@ Set these values in the hosting provider’s secret manager before enabling the 
 | `RAZORPAY_KEY_SECRET` | No | Razorpay API secret | Deferred until Razorpay activation |
 | `RAZORPAY_WEBHOOK_SECRET` | No | Razorpay webhook verification secret | Deferred until Razorpay activation |
 | `NEXT_PUBLIC_SITE_URL` | Yes | Canonical public deployment origin | SEO and callback URLs |
+| `GROQ_API_KEY` | No | Server-only API key for the optional customer help assistant | Customer assistant |
+| `GROQ_MODEL` | No | Optional Groq chat model override; defaults to `llama-3.1-8b-instant` | Customer assistant |
 
 ## Secret Handling
 
@@ -23,3 +25,10 @@ The Supabase client, server client, and session-refresh proxy are included but r
 ## Local VS Code Run
 
 Run `pnpm install` followed by `pnpm dev`, then open `http://localhost:3000`. The approved marketing images do not require `BUILT_IN_FORGE_API_URL` or `BUILT_IN_FORGE_API_KEY` locally: their project storage route redirects to a portable public fallback when those managed-runtime variables are absent. Configure the Supabase values above in an uncommitted `.env.local` only when testing sign-in, booking, or other data-backed flows.
+
+
+## Customer Assistant and Announcements
+
+The homepage assistant calls the server-only `/api/assistant` route. Configure `GROQ_API_KEY` in the hosting provider's secret manager; never use a `NEXT_PUBLIC_` prefix for this key. The assistant provides general service guidance only and cannot create bookings, change order state, or confirm payments.
+
+Customer announcements require the migration `supabase/migrations/20261212120000_announcements.sql`. Apply it through the project's reviewed Supabase migration workflow before creating or publishing announcements in the admin console. Published customer-facing announcements are read through the public endpoint and protected by row-level security.
