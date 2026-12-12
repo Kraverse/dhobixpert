@@ -309,8 +309,30 @@ export function AdminOperations() {
     } finally { setSavingOrderStatus(false); }
   }
 
-  async function resolveAlert(id: string) { const response = await fetch(`/api/admin/operations/${id}`, { method: "PATCH" }); if (response.ok) setAlerts((current) => current.map((alert) => alert.id === id ? { ...alert, resolved_at: new Date().toISOString() } : alert)); }
-  async function moderate(id: string, status: "approved" | "rejected") { const response = await fetch(`/api/admin/reviews/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) }); if (response.ok) { setReviews((current) => current.map((review) => review.id === id ? { ...review, status } : review)); setNotice({ tone: "success", text: `Review ${status}.` }); } }
+  async function resolveAlert(id: string) {
+    setNotice(null);
+    try {
+      const response = await fetch(`/api/admin/operations/${id}`, { method: "PATCH" });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "The operational alert could not be resolved.");
+      setAlerts((current) => current.map((alert) => alert.id === id ? { ...alert, resolved_at: payload.alert.resolved_at } : alert));
+      setNotice({ tone: "success", text: "Operational alert resolved." });
+    } catch (error) {
+      setNotice({ tone: "error", text: error instanceof Error ? error.message : "The operational alert could not be resolved." });
+    }
+  }
+  async function moderate(id: string, status: "approved" | "rejected") {
+    setNotice(null);
+    try {
+      const response = await fetch(`/api/admin/reviews/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "The review could not be moderated.");
+      setReviews((current) => current.map((review) => review.id === id ? { ...review, status: payload.review.status } : review));
+      setNotice({ tone: "success", text: `Review ${status}.` });
+    } catch (error) {
+      setNotice({ tone: "error", text: error instanceof Error ? error.message : "The review could not be moderated." });
+    }
+  }
   async function createAnnouncement(event: FormEvent) { event.preventDefault(); setSavingAnnouncement(true); setNotice(null); try { const response = await fetch("/api/admin/announcements", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: announcementTitle, body: announcementBody, audience: announcementAudience, status: "draft" }) }); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "The announcement could not be saved."); setAnnouncements((current) => [payload.announcement, ...current]); setAnnouncementTitle(""); setAnnouncementBody(""); setNotice({ tone: "success", text: "Announcement saved as a draft." }); } catch (error) { setNotice({ tone: "error", text: error instanceof Error ? error.message : "The announcement could not be saved." }); } finally { setSavingAnnouncement(false); } }
   async function setAnnouncementStatus(id: string, status: Announcement["status"]) { try { const response = await fetch("/api/admin/announcements", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, status }) }); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Announcement could not be updated."); setAnnouncements((current) => current.map((item) => item.id === id ? payload.announcement : item)); setNotice({ tone: "success", text: `Announcement ${status}.` }); } catch (error) { setNotice({ tone: "error", text: error instanceof Error ? error.message : "Announcement could not be updated." }); } }
   async function updateContactMessage(id: string, status: ContactMessage["status"]) { setSavingMessageId(id); setNotice(null); try { const response = await fetch("/api/admin/contact-messages", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, status }) }); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "The enquiry could not be updated."); setContactMessages((current) => current.map((message) => message.id === id ? payload.message : message)); setNotice({ tone: "success", text: `Enquiry marked ${status}.` }); } catch (error) { setNotice({ tone: "error", text: error instanceof Error ? error.message : "The enquiry could not be updated." }); } finally { setSavingMessageId(null); } }
