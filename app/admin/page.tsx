@@ -5,6 +5,8 @@ import { ContactMessages } from "../_components/ContactMessages";
 import { requireRole } from "../../lib/auth/server";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Care operations",
   robots: { index: false, follow: false },
