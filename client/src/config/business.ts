@@ -12,7 +12,7 @@ export const businessConfig = {
     whatsapp: "https://wa.me/919323025779",
   },
   email: "hello@dhobixpert.com",
-  serviceArea: "Launch neighborhoods to be announced",
+  serviceArea: "Check your PIN code for current pickup coverage",
 } as const;
 
 export const assetUrls = {
@@ -67,26 +67,26 @@ export const faqs = [
   {
     question: "How does doorstep pickup work?",
     answer:
-      "Choose a service and preferred pickup window in the booking demo. DhobiXpert will connect this flow to its production scheduling system before launch.",
+      "Choose your services, add a supported pickup address, select an available pickup and delivery window, then confirm your booking.",
   },
   {
     question: "How long does laundry take?",
     answer:
-      "Turnaround times will be confirmed when the production service is live. The experience is designed to keep every step clear from pickup through delivery.",
+      "Your selected delivery window is shown during booking. If the team needs to adjust timing, they will contact you before making the change.",
   },
   {
     question: "Do you offer dry cleaning?",
     answer:
-      "Yes. Dry cleaning is presented as a dedicated care category for delicate and premium garments; final garment handling will be confirmed at launch.",
+      "Yes. Select Dry Cleaning in the service catalogue and add the garments you want handled. The team can confirm any special-care requirements during inspection.",
   },
   {
     question: "Can I schedule a pickup?",
     answer:
-      "Yes. The Book a Pickup page provides a frontend demonstration of selecting a service, date, and time window.",
+      "Yes. The booking page loads current services, server-calculated prices, your saved address and available pickup and delivery slots.",
   },
   {
     question: "How will I track my order?",
     answer:
-      "The Track Order page demonstrates a clear status timeline. Live tracking will be connected when DhobiXpert’s operations system is ready.",
+      "Sign in to your customer account to view your orders and their latest status timeline.",
   },
 ] as const;
