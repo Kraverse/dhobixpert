@@ -1,4 +1,4 @@
-/** Aqueous Atelier: shared page frame that maintains reliable routes and a clear booking escape path. */
+/** DhobiXpert: shared customer page frame with consistent service navigation and booking access. */
 import type { PropsWithChildren } from "react";
 import { Footer } from "@/components/Footer";
 import { NavBar } from "@/components/NavBar";
