@@ -42,7 +42,7 @@ export function Footer() {
           <div>
             <BrandMark className="[&_span]:text-white" />
             <p className="mt-6 max-w-xs font-display text-3xl leading-none tracking-[-0.055em] text-white/90">
-              Fresh Clothes. <em className="text-[#8FC1FF]">Zero Hassle.</em>
+              Fresh Clothes. <em className="text-[#FFB17F]">Zero Hassle.</em>
             </p>
             <p className="mt-6 max-w-sm text-sm leading-6 text-white/62">
               Doorstep laundry care, thoughtfully designed for the pace of modern life.
@@ -52,7 +52,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3">
             {footerLinks.map((group) => (
               <div key={group.title}>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8FC1FF]">{group.title}</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FFB17F]">{group.title}</p>
                 <div className="mt-4 grid gap-3">
                   {group.links.map(([label, href]) => (
                     <Link key={label} href={href} className="text-sm text-white/70 transition-colors hover:text-white">
