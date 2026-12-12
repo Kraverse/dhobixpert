@@ -36,7 +36,7 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#102B46] text-white">
+    <footer className="bg-[#172B45] text-white">
       <div className="container py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr] lg:gap-20">
           <div>
