@@ -88,15 +88,15 @@ export function AdminOperations() {
     setIsLoading(true);
     setLoadError("");
     try {
-      const [alertsResponse, reviewsResponse, bookingsResponse, catalogueResponse, slotsResponse] = await Promise.all([
+      const [alertsResponse, reviewsResponse, bookingsResponse, catalogueResponse, slotsResponse, messagesResponse] = await Promise.all([
         fetch("/api/admin/operations"), fetch("/api/admin/reviews"), fetch("/api/admin/bookings"), fetch("/api/admin/catalogue"), fetch("/api/admin/slots"), fetch("/api/admin/contact-messages"),
       ]);
-      if (![alertsResponse, reviewsResponse, bookingsResponse, catalogueResponse, slotsResponse].every((response) => response.ok)) {
+      if (![alertsResponse, reviewsResponse, bookingsResponse, catalogueResponse, slotsResponse, messagesResponse].every((response) => response.ok)) {
         setLoadError("Operational data could not be loaded. Try again before acting on the dashboard.");
         return;
       }
-      const [alertsPayload, reviewsPayload, bookingsPayload, cataloguePayload, slotsPayload] = await Promise.all([
-        alertsResponse.json(), reviewsResponse.json(), bookingsResponse.json(), catalogueResponse.json(), slotsResponse.json(),
+      const [alertsPayload, reviewsPayload, bookingsPayload, cataloguePayload, slotsPayload, messagesPayload] = await Promise.all([
+        alertsResponse.json(), reviewsResponse.json(), bookingsResponse.json(), catalogueResponse.json(), slotsResponse.json(), messagesResponse.json(),
       ]);
       const loadedServices = cataloguePayload.services || [];
       const loadedAreas = cataloguePayload.serviceAreas || [];
