@@ -5,7 +5,7 @@ import { NavBar } from "@/components/NavBar";
 
 export function PageShell({ children }: PropsWithChildren) {
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#FAFCFC] text-[#102B46]">
+    <div className="min-h-screen overflow-x-clip bg-[#FFFDFA] text-[#172B45]">
       <NavBar />
       <main className="page-frame">{children}</main>
       <Footer />
