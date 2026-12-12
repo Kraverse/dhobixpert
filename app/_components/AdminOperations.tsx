@@ -116,7 +116,8 @@ export function AdminOperations() {
       const loadedAreas = cataloguePayload.serviceAreas || [];
       setAlerts(alertsPayload.alerts || []);
       setContactMessages(messagesPayload.messages || []);
-      setCustomers(customersPayload.customers || []);\n      const announcementsPayload = announcementsResponse.ok ? await announcementsResponse.json() : { announcements: [] };\n      setAnnouncements(announcementsPayload.announcements || []);\n      setAnnouncementError(announcementsResponse.ok ? "" : "Apply the announcements database migration to enable this module.");
+      setCustomers(customersPayload.customers || []);
+      const announcementsPayload = announcementsResponse.ok ? await announcementsResponse.json() : { announcements: [] };\n      setAnnouncements(announcementsPayload.announcements || []);\n      setAnnouncementError(announcementsResponse.ok ? "" : "Apply the announcements database migration to enable this module.");
       setReviews(reviewsPayload.reviews || []);
       setBookings(bookingsPayload.bookings || []);
       setServices(loadedServices);
