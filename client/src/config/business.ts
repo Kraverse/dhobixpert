@@ -61,10 +61,6 @@ export const services = [
     price: "Final amount confirmed at review",
     image: assetUrls.premiumCare,
   },
-  {
-    question: "Which payment methods are available?",
-    answer: "Cash on delivery is currently available. Online and UPI payments will be enabled only after the payment gateway is verified and configured.",
-  },
 ] as const;
 
 export const faqs = [
@@ -92,5 +88,9 @@ export const faqs = [
     question: "How will I track my order?",
     answer:
       "Sign in to your customer account to view your orders and their latest status timeline.",
+  },
+  {
+    question: "Which payment methods are available?",
+    answer: "Cash on delivery is currently available. Online and UPI payments will be enabled only after the payment gateway is verified and configured.",
   },
 ] as const;
