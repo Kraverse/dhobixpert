@@ -5,6 +5,8 @@ import { AccountEngagement } from "../_components/AccountEngagement";
 import { requireUser } from "../../lib/auth/server";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Your account",
   robots: { index: false, follow: false },
