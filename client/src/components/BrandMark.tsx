@@ -1,5 +1,5 @@
-/** Aqueous Atelier: compact folded-fabric mark with an editorial wordmark. */
-import { assetUrls, businessConfig } from "@/config/business";
+/** Shared DhobiXpert brand mark: compact icon with the approved stacked orange wordmark. */
+import { assetUrls } from "@/config/business";
 import { cn } from "@/lib/utils";
 
 type BrandMarkProps = {
@@ -9,7 +9,7 @@ type BrandMarkProps = {
 
 export function BrandMark({ className, compact = false }: BrandMarkProps) {
   return (
-    <div className={cn("flex items-center gap-2.5", className)}>
+    <div className={cn("inline-flex items-center gap-2.5", className)} aria-label="DhobiXpert">
       <img
         src={assetUrls.logo}
         alt=""
@@ -17,8 +17,9 @@ export function BrandMark({ className, compact = false }: BrandMarkProps) {
         className="h-10 w-10 shrink-0 object-contain"
       />
       {!compact && (
-        <span className="font-display text-[1.18rem] leading-[1.05] tracking-[-0.035em] text-[#102B46] sm:text-[1.28rem]">
-          {businessConfig.name}
+        <span className="flex flex-col font-sans text-[1.08rem] font-black leading-[0.78] tracking-[-0.075em] text-[#F36B1D] sm:text-[1.2rem]">
+          <span>DHOBI</span>
+          <span className="mt-1">XPERT</span>
         </span>
       )}
     </div>

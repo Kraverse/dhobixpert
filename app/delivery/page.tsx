@@ -3,6 +3,8 @@ import { AccessNotice, PortalShell } from "../_components/PortalShell";
 import { requireRole } from "../../lib/auth/server";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Delivery partner access",
   robots: { index: false, follow: false },
