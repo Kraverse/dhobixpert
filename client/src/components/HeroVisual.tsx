@@ -22,22 +22,22 @@ export function HeroVisual() {
     <div className="relative mx-auto w-full max-w-[680px]" aria-label="DhobiXpert laundry care visual">
       <motion.div
         aria-hidden="true"
-        className="absolute left-[7%] top-[12%] h-44 w-44 rounded-full border border-[#1D67E8]/20 bg-[#BFE7F1]/35 blur-[1px]"
+        className="absolute left-[7%] top-[12%] h-44 w-44 rounded-full border border-[#F36B1D]/20 bg-[#FFE2CF]/35 blur-[1px]"
         animate={reduceMotion ? {} : { y: [0, -11, 0], x: [0, 5, 0] }}
         transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
         aria-hidden="true"
-        className="absolute bottom-[6%] right-[2%] h-24 w-24 rounded-full border border-[#1D67E8]/25 bg-white/70 shadow-[0_20px_55px_rgba(38,107,155,0.14)]"
+        className="absolute bottom-[6%] right-[2%] h-24 w-24 rounded-full border border-[#F36B1D]/25 bg-white/70 shadow-[0_20px_55px_rgba(38,107,155,0.14)]"
         animate={reduceMotion ? {} : { y: [0, 10, 0] }}
         transition={{ duration: 6.4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
       />
-      <div className="relative overflow-hidden rounded-[2.2rem_2.2rem_7rem_2.2rem] border border-white/85 bg-[#D7EDF3] p-3 shadow-[0_40px_80px_rgba(19,61,91,0.16)] sm:p-5">
+      <div className="relative overflow-hidden rounded-[2.2rem_2.2rem_7rem_2.2rem] border border-white/85 bg-[#FFF1E8] p-3 shadow-[0_40px_80px_rgba(19,61,91,0.16)] sm:p-5">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(255,255,255,0.9),transparent_34%),linear-gradient(150deg,rgba(255,255,255,0.18),transparent_55%)]" />
         <HeroImage />
         {canUse3d ? <ScrollSceneHost /> : null}
-        <div className="absolute bottom-7 left-7 z-20 flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3.5 py-2 text-[11px] font-semibold tracking-[0.1em] text-[#102B46] backdrop-blur-sm sm:bottom-9 sm:left-9">
-          <Sparkles className="h-3.5 w-3.5 text-[#315D6C]" />
+        <div className="absolute bottom-7 left-7 z-20 flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3.5 py-2 text-[11px] font-semibold tracking-[0.1em] text-[#172B45] backdrop-blur-sm sm:bottom-9 sm:left-9">
+          <Sparkles className="h-3.5 w-3.5 text-[#084387]" />
           CARE, IN MOTION
         </div>
       </div>
