@@ -100,7 +100,8 @@ export function AdminOperations() {
       ]);
       const loadedServices = cataloguePayload.services || [];
       const loadedAreas = cataloguePayload.serviceAreas || [];
-      setAlerts(alertsPayload.alerts || []);\n      setContactMessages(messagesPayload.messages || []);
+      setAlerts(alertsPayload.alerts || []);
+      setContactMessages(messagesPayload.messages || []);
       setReviews(reviewsPayload.reviews || []);
       setBookings(bookingsPayload.bookings || []);
       setServices(loadedServices);
