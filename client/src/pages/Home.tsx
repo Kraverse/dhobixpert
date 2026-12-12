@@ -1,6 +1,6 @@
 /** Aqueous Atelier home: a fluid editorial journey from convenient pickup to transparent care and tracking. */
 import { motion, useReducedMotion } from "framer-motion";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -51,9 +51,21 @@ const trackingSteps = [
   ["Delivered", "upcoming"],
 ] as const;
 
+type PublicAnnouncement = { id: string; title: string; body: string };
+
 export default function Home() {
+  const [announcements, setAnnouncements] = useState<PublicAnnouncement[]>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/announcements", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => response.ok ? response.json() : { announcements: [] })
+      .then((payload) => { if (!controller.signal.aborted) setAnnouncements(payload.announcements || []); })
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, []);
   return (
     <PageShell>
+      {announcements.length ? <section aria-label="DhobiXpert announcements" className="mx-auto mt-24 grid max-w-6xl gap-3 px-5 sm:mt-28">{announcements.map((announcement) => <article key={announcement.id} className="rounded-xl border border-[#F2B18C] bg-[#FFF7F1] px-4 py-3 sm:px-5"><p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#F36B1D]">DhobiXpert update</p><h2 className="mt-1 text-sm font-extrabold text-[#172B45]">{announcement.title}</h2><p className="mt-1 text-sm leading-6 text-[#66758A]">{announcement.body}</p></article>)}</section> : null}
       <Hero />
       <TrustStrip />
       <ServicesPreview />
