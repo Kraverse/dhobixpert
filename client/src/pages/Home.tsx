@@ -80,12 +80,12 @@ function Hero() {
       <div aria-hidden="true" className="absolute right-[28%] top-[16%] h-20 w-20 rounded-full border border-[#F36B1D]/15" />
       <div className="container relative grid items-center gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:gap-12">
         <div className="max-w-2xl lg:pb-4">
-          <motion.div {...heroItem(0)} className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#B8DDE6] bg-white/72 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#285574] backdrop-blur-sm">
+          <motion.div {...heroItem(0)} className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F2B18C] bg-white/72 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8D4A25] backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F36B1D]" />
             Doorstep textile care, redesigned
           </motion.div>
           <motion.h1 {...heroItem(0.07)} className="font-display text-[clamp(3.8rem,7vw,6.65rem)] leading-[0.84] tracking-[-0.075em] text-[#172B45]">
-            Fresh clothes. <em className="text-[#315D6C]">Zero hassle.</em>
+            Fresh clothes. <em className="text-[#084387]">Zero hassle.</em>
           </motion.h1>
           <motion.p {...heroItem(0.14)} className="mt-7 max-w-xl text-base leading-7 text-[#65758B] sm:text-lg sm:leading-8">
             Professional laundry, dry cleaning and iron press — picked up from your doorstep, carefully handled and delivered fresh.
@@ -104,7 +104,7 @@ function Hero() {
           <motion.ul {...heroItem(0.28)} className="mt-9 flex flex-wrap gap-x-5 gap-y-3 text-xs font-bold text-[#52647A] sm:text-sm">
             {["Doorstep pickup", "Professional care", "Easy booking"].map((item) => (
               <li key={item} className="flex items-center gap-2">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-[#FFF0E7] text-[#315D6C]">
+                <span className="grid h-5 w-5 place-items-center rounded-full bg-[#FFF0E7] text-[#084387]">
                   <Check className="h-3 w-3" strokeWidth={3} />
                 </span>
                 {item}
@@ -152,7 +152,7 @@ function ServiceabilityCheck() {
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E4F5F7] text-[#F36B1D]"><MapPin className="h-4 w-4" /></span>
       <div className="min-w-0">
         <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#718095]">Pickup availability</p>
-        <p className="mt-1 text-sm font-bold leading-5 text-[#315D6C]">Enter a postal code to check if pickup is currently open.</p>
+        <p className="mt-1 text-sm font-bold leading-5 text-[#084387]">Enter a postal code to check if pickup is currently open.</p>
       </div>
     </div>
     <form onSubmit={(event) => void checkAvailability(event)} className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -173,7 +173,7 @@ function TrustStrip() {
           const Icon = benefit.icon;
           return (
             <AnimatedInView key={benefit.title} delay={index * 0.06} className="flex gap-3.5">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[#8FC1FF]">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[#FFB17F]">
                 <Icon className="h-5 w-5" />
               </div>
               <div>
@@ -213,7 +213,7 @@ function ServicesPreview() {
               <AnimatedInView key={service.key} delay={index * 0.07}>
                 <article className="group h-full overflow-hidden rounded-[1.45rem_1.45rem_3.6rem_1.45rem] border border-[#D9E9EC] bg-white p-3 shadow-[0_12px_30px_rgba(30,79,103,0.045)] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(30,79,103,0.12)]">
                   <ServiceVisual src={service.image} alt={`${service.title} garment care`} sizes="(min-width: 1280px) 280px, (min-width: 640px) 45vw, 100vw" tone={index === 1 ? "pearl" : index === 2 ? "ink" : index === 3 ? "sage" : "aqua"} className="h-56 rounded-[1rem_1rem_2.5rem_1rem]">
-                    <div className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/85 text-[#315D6C] shadow-[0_7px_16px_rgba(30,79,103,0.08)] backdrop-blur-sm">
+                    <div className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/85 text-[#084387] shadow-[0_7px_16px_rgba(30,79,103,0.08)] backdrop-blur-sm">
                       <Icon className="h-4 w-4" />
                     </div>
                   </ServiceVisual>
@@ -222,7 +222,7 @@ function ServicesPreview() {
                     <p className="mt-2 min-h-14 text-sm leading-5 text-[#60768A]">{service.description}</p>
                     <div className="mt-5 flex items-center justify-between border-t border-[#E1EDF0] pt-4">
                       <span className="text-xs font-extrabold text-[#52647A]">{service.price}</span>
-                      <Link href="/services" className="grid h-8 w-8 place-items-center rounded-lg bg-[#EEF8FA] text-[#315D6C] transition-colors hover:bg-[#F36B1D] hover:text-white" aria-label={`Explore ${service.title}`}>
+                      <Link href="/services" className="grid h-8 w-8 place-items-center rounded-lg bg-[#EEF8FA] text-[#084387] transition-colors hover:bg-[#F36B1D] hover:text-white" aria-label={`Explore ${service.title}`}>
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                     </div>
@@ -254,7 +254,7 @@ function HowItWorks() {
               <AnimatedInView key={step.number} delay={index * 0.07} className="journey-step relative">
                 <div className="journey-step__card rounded-[1.2rem_1.2rem_2.5rem_1.2rem] border border-white/75 bg-white/75 p-5 backdrop-blur-sm">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-2xl tracking-[-0.06em] text-[#315D6C]">{step.number}</span>
+                    <span className="font-display text-2xl tracking-[-0.06em] text-[#084387]">{step.number}</span>
                     <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#172B45] text-[#A9DDE8]">
                       <Icon className="h-4 w-4" />
                     </span>
@@ -281,16 +281,16 @@ function WhyDhobiXpert() {
           <div aria-hidden="true" className="absolute -right-20 -top-24 h-80 w-80 rounded-full border-[30px] border-[#F36B1D]/20" />
           <div aria-hidden="true" className="absolute bottom-0 left-0 h-52 w-52 rounded-tr-[5rem] bg-[#BDEAF2]/12" />
           <div className="relative z-10 max-w-md">
-            <p className="eyebrow text-[#8FC1FF]">The DhobiXpert difference</p>
+            <p className="eyebrow text-[#FFB17F]">The DhobiXpert difference</p>
             <h2 className="mt-5 font-display text-5xl leading-[0.9] tracking-[-0.07em] text-white sm:text-6xl">
-              More than laundry. <em className="text-[#8FC1FF]">It&apos;s care.</em>
+              More than laundry. <em className="text-[#FFB17F]">It&apos;s care.</em>
             </h2>
             <p className="mt-7 text-base leading-7 text-white/68">A customer experience designed around fabric-first handling, doorstep convenience, and a service that remains easy to follow.</p>
           </div>
           <div className="absolute bottom-7 left-7 right-7 grid gap-3 sm:grid-cols-2">
             {["Fabric-first care", "Doorstep convenience", "Easy order visibility", "Reliable handoff"].map((item) => (
               <div key={item} className="flex items-center gap-2 border-t border-white/15 pt-3 text-sm font-bold text-white/85">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8FC1FF]" /> {item}
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FFB17F]" /> {item}
               </div>
             ))}
           </div>
@@ -305,7 +305,7 @@ function WhyDhobiXpert() {
                 <h3 className="mt-4 font-display text-3xl tracking-[-0.055em] text-[#172B45]">Clothes aren&apos;t just another task.</h3>
                 <p className="mt-3 text-sm leading-6 text-[#60768A]">Garment-led service choices make the future experience feel considered, not automated for the sake of it.</p>
               </div>
-              <Shirt className="h-7 w-7 shrink-0 text-[#315D6C]" />
+              <Shirt className="h-7 w-7 shrink-0 text-[#084387]" />
             </div>
           </AnimatedInView>
           <AnimatedInView delay={0.14} className="why-benefit overflow-hidden rounded-[1.5rem_1.5rem_3.5rem_1.5rem] bg-[#F1F8F5] p-5 sm:p-7">
@@ -315,7 +315,7 @@ function WhyDhobiXpert() {
                 <h3 className="mt-4 font-display text-3xl tracking-[-0.055em] text-[#172B45]">A handoff you can follow.</h3>
                 <p className="mt-3 text-sm leading-6 text-[#60768A]">Clear status language and a connected tracking model take the ambiguity out of traditional laundry service.</p>
               </div>
-              <PackageCheck className="h-7 w-7 shrink-0 text-[#315D6C]" />
+              <PackageCheck className="h-7 w-7 shrink-0 text-[#084387]" />
             </div>
           </AnimatedInView>
         </div>
@@ -342,10 +342,10 @@ function TrackingPreview() {
             <div aria-hidden="true" className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#F36B1D]/20 blur-3xl" />
             <div className="relative flex items-start justify-between border-b border-white/10 pb-5">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#8FC1FF]">Sample tracking</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#FFB17F]">Sample tracking</p>
                 <h3 className="mt-1 font-display text-3xl tracking-[-0.055em]">Order #DHX1024</h3>
               </div>
-              <div className="rounded-xl border border-[#8FC1FF]/25 bg-[#8FC1FF]/10 px-3 py-2 text-xs font-bold text-[#BDEAF2]">In care</div>
+              <div className="rounded-xl border border-[#FFB17F]/25 bg-[#FFB17F]/10 px-3 py-2 text-xs font-bold text-[#BDEAF2]">In care</div>
             </div>
             <ol className="relative mt-6 grid gap-0">
               {trackingSteps.map(([label, state], index) => (
@@ -355,7 +355,7 @@ function TrackingPreview() {
                     {state === "complete" && <Check className="h-3 w-3" strokeWidth={3} />}
                   </span>
                   <span className={`text-sm ${state === "upcoming" ? "text-white/42" : "font-bold text-white"}`}>{label}</span>
-                  {state === "current" && <span className="tracking-now ml-auto text-[10px] font-bold uppercase tracking-[0.13em] text-[#8FC1FF]">Now</span>}
+                  {state === "current" && <span className="tracking-now ml-auto text-[10px] font-bold uppercase tracking-[0.13em] text-[#FFB17F]">Now</span>}
                 </li>
               ))}
             </ol>
@@ -397,7 +397,7 @@ function FinalCta() {
         <div aria-hidden="true" className="final-cta__ripple" />
         <AnimatedInView className="final-cta__content relative max-w-3xl">
           <p className="eyebrow">A lighter routine awaits</p>
-          <h2 className="mt-5 font-display text-5xl leading-[0.9] tracking-[-0.07em] text-[#172B45] sm:text-6xl lg:text-7xl">Ready to make laundry <em className="text-[#315D6C]">easier?</em></h2>
+          <h2 className="mt-5 font-display text-5xl leading-[0.9] tracking-[-0.07em] text-[#172B45] sm:text-6xl lg:text-7xl">Ready to make laundry <em className="text-[#084387]">easier?</em></h2>
           <p className="mt-6 max-w-xl text-base leading-7 text-[#65758B] sm:text-lg">Let DhobiXpert take care of the clothes while you take care of your day.</p>
           <div className="mt-8 flex flex-wrap gap-3"><Link href="/book" className="button-primary px-5 py-3.5">Book a pickup <ArrowRight className="h-4 w-4" /></Link><Link href="/contact" className="button-secondary bg-white/65 px-5 py-3.5">Contact DhobiXpert</Link></div>
         </AnimatedInView>
