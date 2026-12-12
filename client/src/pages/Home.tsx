@@ -22,6 +22,7 @@ import { Link } from "wouter";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { AnimatedInView } from "@/components/AnimatedInView";
 import { HeroVisual } from "@/components/HeroVisual";
+import { CustomerAssistant } from "@/components/CustomerAssistant";
 import { PageShell } from "@/components/PageShell";
 import { ScrollDrift } from "@/components/ScrollDrift";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -74,6 +75,7 @@ export default function Home() {
       <TrackingPreview />
       <FaqPreview />
       <FinalCta />
+      <CustomerAssistant />
     </PageShell>
   );
 }
