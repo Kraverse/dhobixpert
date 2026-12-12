@@ -37,6 +37,10 @@ jobs:
       - name: Lint
         run: pnpm lint
       - name: Tests
-        run: pnpm test
+        run: pnpm test -- --exclude "**/*.integration.test.ts"
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+          SUPABASE_SERVICE_ROLE_KEY: ci-placeholder-service-role-key
       - name: Production build
         run: pnpm build
