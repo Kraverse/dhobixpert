@@ -1,56 +1,54 @@
-/** Aqueous Atelier: the approved hero image remains primary while an eligible desktop receives an optional Fabric Orb layer. */
-import { useEffect, useState } from "react";
+/** Prototype-aligned laundry-care orbit visual for the public homepage. */
 import { motion, useReducedMotion } from "framer-motion";
-import { Sparkles } from "lucide-react";
-import { ScrollSceneHost } from "@/components/3d/ScrollSceneHost";
-import { FABRIC_SCENE } from "@/components/3d/scene-tokens";
+import { Check, Shirt, Sparkles, Truck } from "lucide-react";
 import { assetUrls } from "@/config/business";
+
+const orbitLabels = [
+  { label: "Doorstep pickup", icon: Truck, className: "left-0 top-[18%] sm:left-2" },
+  { label: "Professional care", icon: Sparkles, className: "right-0 top-[42%] sm:right-1" },
+  { label: "Fresh delivery", icon: Shirt, className: "bottom-[12%] left-[12%] sm:left-[14%]" },
+];
 
 export function HeroVisual() {
   const reduceMotion = useReducedMotion();
-  const [canUse3d, setCanUse3d] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia(FABRIC_SCENE.desktopQuery);
-    const update = () => setCanUse3d(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   return (
-    <div className="relative mx-auto w-full max-w-[680px]" aria-label="DhobiXpert laundry care visual">
+    <div className="relative mx-auto aspect-square w-full max-w-[510px]" aria-label="DhobiXpert doorstep laundry pickup and delivery">
+      <div aria-hidden="true" className="absolute inset-[8%] rounded-full border border-dashed border-[#084387]/25" />
+      <div aria-hidden="true" className="absolute inset-[17%] rounded-full border border-[#F36B1D]/20" />
       <motion.div
         aria-hidden="true"
-        className="absolute left-[7%] top-[12%] h-44 w-44 rounded-full border border-[#F36B1D]/20 bg-[#FFE2CF]/35 blur-[1px]"
-        animate={reduceMotion ? {} : { y: [0, -11, 0], x: [0, 5, 0] }}
-        transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-[25%] rounded-full bg-[radial-gradient(circle,#FFE4D2_0%,#FFF4EC_58%,rgba(255,255,255,0)_72%)]"
+        animate={reduceMotion ? {} : { scale: [1, 1.04, 1] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
       />
+      <svg aria-hidden="true" viewBox="0 0 500 500" className="absolute inset-0 h-full w-full">
+        <circle cx="250" cy="250" r="190" fill="none" stroke="#084387" strokeOpacity=".18" strokeWidth="1.5" strokeDasharray="4 9" />
+        <circle cx="250" cy="250" r="150" fill="none" stroke="#F36B1D" strokeOpacity=".28" strokeWidth="2" />
+        <path d="M250 60 A190 190 0 0 1 425 175" fill="none" stroke="#F36B1D" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="425" cy="175" r="7" fill="#F36B1D" />
+        <circle cx="105" cy="355" r="6" fill="#084387" />
+      </svg>
       <motion.div
-        aria-hidden="true"
-        className="absolute bottom-[6%] right-[2%] h-24 w-24 rounded-full border border-[#F36B1D]/25 bg-white/70 shadow-[0_20px_55px_rgba(38,107,155,0.14)]"
-        animate={reduceMotion ? {} : { y: [0, 10, 0] }}
-        transition={{ duration: 6.4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-      />
-      <div className="relative overflow-hidden rounded-[2.2rem_2.2rem_7rem_2.2rem] border border-white/85 bg-[#FFF1E8] p-3 shadow-[0_40px_80px_rgba(19,61,91,0.16)] sm:p-5">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(255,255,255,0.9),transparent_34%),linear-gradient(150deg,rgba(255,255,255,0.18),transparent_55%)]" />
-        <HeroImage />
-        {canUse3d ? <ScrollSceneHost /> : null}
-        <div className="absolute bottom-7 left-7 z-20 flex items-center gap-2 rounded-full border border-white/80 bg-white/75 px-3.5 py-2 text-[11px] font-semibold tracking-[0.1em] text-[#172B45] backdrop-blur-sm sm:bottom-9 sm:left-9">
-          <Sparkles className="h-3.5 w-3.5 text-[#084387]" />
-          CARE, IN MOTION
-        </div>
-      </div>
+        className="absolute left-1/2 top-1/2 z-10 grid h-[43%] w-[43%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white bg-white/90 p-7 shadow-[0_24px_65px_rgba(8,67,135,.15)]"
+        animate={reduceMotion ? {} : { y: [0, -7, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <img src={assetUrls.logo} alt="DhobiXpert" className="max-h-full max-w-full object-contain" />
+      </motion.div>
+      {orbitLabels.map(({ label, icon: Icon, className }, index) => (
+        <motion.div
+          key={label}
+          className={`absolute z-20 inline-flex items-center gap-2 rounded-full border border-[#E8E1DA] bg-white px-3 py-2.5 text-[11px] font-extrabold text-[#172B45] shadow-[0_12px_28px_rgba(23,43,69,.09)] sm:px-4 sm:text-xs ${className}`}
+          initial={false}
+          animate={reduceMotion ? {} : { y: [0, index % 2 ? 6 : -6, 0] }}
+          transition={{ duration: 4.5 + index * .6, repeat: Infinity, ease: "easeInOut", delay: index * .25 }}
+        >
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#FFF1E8] text-[#F36B1D]"><Icon className="h-3.5 w-3.5" /></span>
+          {label}
+          <Check className="h-3.5 w-3.5 text-[#0B8A62]" />
+        </motion.div>
+      ))}
     </div>
-  );
-}
-
-function HeroImage() {
-  return (
-    <img
-      src={assetUrls.hero}
-      alt="Futuristic DhobiXpert laundry care machine with freshly folded fabric"
-      className="relative h-[430px] w-full rounded-[1.65rem_1.65rem_6.25rem_1.65rem] object-cover object-[70%_center] sm:h-[530px]"
-    />
   );
 }
