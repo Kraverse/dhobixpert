@@ -25,10 +25,9 @@ export const assetUrls = {
 } as const;
 
 export const mainNavigation = [
-  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "How it works", href: "/how-it-works" },
-  { label: "About", href: "/about" },
+  { label: "FAQs", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
