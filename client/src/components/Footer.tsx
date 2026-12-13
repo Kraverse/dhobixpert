@@ -42,9 +42,9 @@ export function Footer() {
           <div>
             <BrandMark />
             <p className="mt-6 max-w-xs font-display text-3xl leading-none tracking-[-0.055em] text-[#172B45]">
-              Fresh Clothes. <em className="text-[#FFB17F]">Zero Hassle.</em>
+              Fresh Clothes. <em className="text-[#F36B1D]">Zero Hassle.</em>
             </p>
-            <p className="mt-6 max-w-sm text-sm leading-6 text-white/62">
+            <p className="mt-6 max-w-sm text-sm leading-6 text-[#60768A]">
               Doorstep laundry care, thoughtfully designed for the pace of modern life.
             </p>
           </div>
@@ -70,14 +70,14 @@ export function Footer() {
             <a href={`tel:${businessConfig.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-[#F36B1D]">
               {businessConfig.phone}
             </a>
-            <a href={`mailto:${businessConfig.email}`} className="transition-colors hover:text-white">
+            <a href={`mailto:${businessConfig.email}`} className="transition-colors hover:text-[#F36B1D]">
               {businessConfig.email}
             </a>
             <NextLink href="/auth/login?next=%2Fadmin" className="transition-colors hover:text-white">
               Admin Login
             </NextLink>
           </div>
-          <div className="flex gap-4 text-sm text-white/70">
+          <div className="flex gap-4 text-sm text-[#52647A]">
             {[
               ["Instagram", businessConfig.socialLinks.instagram],
               ["Facebook", businessConfig.socialLinks.facebook],
