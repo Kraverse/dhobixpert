@@ -27,7 +27,7 @@ import { PageShell } from "@/components/PageShell";
 import { ScrollDrift } from "@/components/ScrollDrift";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceVisual } from "@/components/ServiceVisual";
-import { faqs, services } from "@/config/business";
+import { assetUrls, faqs } from "@/config/business";
 
 const benefits = [
   { icon: MapPin, title: "Doorstep pickup", copy: "We collect your clothes from your doorstep." },
@@ -89,40 +89,31 @@ function Hero() {
   });
 
   return (
-    <section className="home-hero relative isolate overflow-hidden bg-[#FFFAF6] pb-14 pt-32 sm:pb-20 sm:pt-40 lg:min-h-[760px] lg:pb-16">
-      <div aria-hidden="true" className="absolute left-[-18rem] top-[-12rem] h-[38rem] w-[38rem] rounded-full bg-[#FFE2CF]/55 blur-3xl" />
-      <div aria-hidden="true" className="absolute right-[28%] top-[16%] h-20 w-20 rounded-full border border-[#F36B1D]/15" />
-      <div className="container relative grid items-center gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:gap-12">
-        <div className="max-w-2xl lg:pb-4">
-          <motion.div {...heroItem(0)} className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F2B18C] bg-white/72 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8D4A25] backdrop-blur-sm">
+    <section className="home-hero relative isolate overflow-hidden bg-[#FFF8F2] pb-14 pt-32 sm:pb-20 sm:pt-36 lg:min-h-[680px] lg:pb-16">
+      <div aria-hidden="true" className="absolute -left-48 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#FFE1CC]/60 blur-3xl" />
+      <div aria-hidden="true" className="absolute right-[8%] top-[12%] h-56 w-56 rounded-full border border-[#F36B1D]/15" />
+      <div className="container relative grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
+        <div className="max-w-2xl">
+          <motion.div {...heroItem(0)} className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F2B18C] bg-white px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#8D4A25]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F36B1D]" />
-            Doorstep textile care, redesigned
+            Doorstep laundry · Ambernath (East)
           </motion.div>
-          <motion.h1 {...heroItem(0.07)} className="font-display text-[clamp(3.8rem,7vw,6.65rem)] leading-[0.84] tracking-[-0.075em] text-[#172B45]">
-            Fresh clothes. <em className="text-[#084387]">Zero hassle.</em>
+          <motion.h1 {...heroItem(0.07)} className="font-display text-[clamp(3rem,6.5vw,5.8rem)] leading-[.92] tracking-[-.075em] text-[#172B45]">
+            Laundry picked up from your door in <em className="text-[#084387]">Ambernath (East).</em>
           </motion.h1>
-          <motion.p {...heroItem(0.14)} className="mt-7 max-w-xl text-base leading-7 text-[#65758B] sm:text-lg sm:leading-8">
-            Professional laundry, dry cleaning and iron press — picked up from your doorstep, carefully handled and delivered fresh.
+          <motion.p {...heroItem(0.14)} className="mt-6 max-w-xl text-base leading-7 text-[#65758B] sm:text-lg sm:leading-8">
+            Wash and fold, dry cleaning, iron & press — we collect your clothes, take care of them, and bring them back fresh.
           </motion.p>
           <motion.div {...heroItem(0.21)} className="mt-8 flex flex-wrap gap-3">
-            <Link href="/book" className="button-primary px-5 py-3.5">
-              Book a pickup <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link href="/services" className="button-secondary px-5 py-3.5">
-              Explore services <ChevronRight className="h-4 w-4" />
-            </Link>
+            <Link href="/book" className="button-primary px-5 py-3.5">Book pickup <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/services" className="button-secondary px-5 py-3.5">See services & prices <ChevronRight className="h-4 w-4" /></Link>
           </motion.div>
-          <motion.div {...heroItem(0.25)} className="mt-5 max-w-xl">
+          <motion.div {...heroItem(0.25)} className="mt-6 max-w-xl">
             <ServiceabilityCheck />
           </motion.div>
-          <motion.ul {...heroItem(0.28)} className="mt-9 flex flex-wrap gap-x-5 gap-y-3 text-xs font-bold text-[#52647A] sm:text-sm">
-            {["Doorstep pickup", "Professional care", "Easy booking"].map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-[#FFF0E7] text-[#084387]">
-                  <Check className="h-3 w-3" strokeWidth={3} />
-                </span>
-                {item}
-              </li>
+          <motion.ul {...heroItem(0.28)} className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-xs font-bold text-[#52647A] sm:text-sm">
+            {["Doorstep pickup", "Careful handling", "Clear pricing after inspection"].map((item) => (
+              <li key={item} className="flex items-center gap-2"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#FFF0E7] text-[#084387]"><Check className="h-3 w-3" strokeWidth={3} /></span>{item}</li>
             ))}
           </motion.ul>
         </div>
@@ -202,50 +193,70 @@ function TrustStrip() {
   );
 }
 
-function ServicesPreview() {
-  const serviceIcons = [Shirt, Sparkles, WandSparkles, Feather];
-  return (
-    <section className="services-story story-section py-20 sm:py-28">
-      <div className="container">
-        <AnimatedInView className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-end">
-          <SectionHeading
-            eyebrow="The care library"
-            title="Everything your clothes need."
-            description="From everyday laundry to delicate dry cleaning, DhobiXpert takes care of your clothes from pickup to delivery."
-          />
-          <div className="lg:justify-self-end">
-            <Link href="/services" className="button-secondary">
-              See all services <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </AnimatedInView>
+type LiveHomeService = { id: string; name: string; slug: string; description: string | null; image_url: string | null; pricing_type: string };
+type LiveHomePrice = { service_id: string; price: number; unit: string };
+type LiveHomeCatalog = { services: LiveHomeService[]; prices: LiveHomePrice[] };
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {services.map((service, index) => {
-            const Icon = serviceIcons[index];
+function ServicesPreview() {
+  const [catalog, setCatalog] = useState<LiveHomeCatalog | null>(null);
+  const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "empty" | "error">("loading");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/catalog", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Catalogue unavailable");
+        return response.json() as Promise<LiveHomeCatalog>;
+      })
+      .then((payload) => {
+        if (controller.signal.aborted) return;
+        const activeServices = Array.isArray(payload.services) ? payload.services : [];
+        setCatalog({ services: activeServices, prices: Array.isArray(payload.prices) ? payload.prices : [] });
+        setCatalogStatus(activeServices.length ? "ready" : "empty");
+      })
+      .catch(() => { if (!controller.signal.aborted) setCatalogStatus("error"); });
+    return () => controller.abort();
+  }, []);
+
+  const priceByService = new Map((catalog?.prices || []).map((price) => [price.service_id, price]));
+  const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 });
+
+  return (
+    <section className="services-story story-section bg-[#FFFDFA] py-20 sm:py-24">
+      <div className="container">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-[#F36B1D]">Our services</p>
+            <h2 className="mt-3 font-display text-4xl tracking-[-.06em] text-[#172B45] sm:text-5xl">Services and prices.</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[#60768A]">Choose the care your clothes need. Rates are estimates; the final amount is confirmed after checking the actual weight or item count.</p>
+          </div>
+          <Link href="/services" className="button-secondary">View all services <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+        {catalogStatus === "loading" && <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Loading services">{[1,2,3,4].map((item) => <div key={item} className="h-72 animate-pulse rounded-xl border border-[#E7E5E2] bg-white" />)}</div>}
+        {catalogStatus === "error" && <p role="status" className="mt-8 rounded-xl border border-[#F2D8C8] bg-[#FFF7F1] p-4 text-sm text-[#8D4A25]">Live services could not be loaded. Please visit the services page or try again shortly.</p>}
+        {catalogStatus === "empty" && <p className="mt-8 rounded-xl border border-[#E7E5E2] bg-white p-5 text-sm text-[#60768A]">There are no services currently published for booking. Please check back soon.</p>}
+        {catalogStatus === "ready" && catalog && <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {catalog.services.slice(0, 8).map((service, index) => {
+            const price = priceByService.get(service.id);
+            const fallback = /dry|delicate/i.test(service.name) ? assetUrls.dryCleaning : /iron|press/i.test(service.name) ? assetUrls.pressing : /premium|special/i.test(service.name) ? assetUrls.premiumCare : assetUrls.laundry;
             return (
-              <AnimatedInView key={service.key} delay={index * 0.07}>
-                <article className="group h-full overflow-hidden rounded-[1.45rem_1.45rem_3.6rem_1.45rem] border border-[#D9E9EC] bg-white p-3 shadow-[0_12px_30px_rgba(30,79,103,0.045)] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(30,79,103,0.12)]">
-                  <ServiceVisual src={service.image} alt={`${service.title} garment care`} sizes="(min-width: 1280px) 280px, (min-width: 640px) 45vw, 100vw" tone={index === 1 ? "pearl" : index === 2 ? "ink" : index === 3 ? "sage" : "aqua"} className="h-56 rounded-[1rem_1rem_2.5rem_1rem]">
-                    <div className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/85 text-[#084387] shadow-[0_7px_16px_rgba(30,79,103,0.08)] backdrop-blur-sm">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                  </ServiceVisual>
-                  <div className="px-2 pb-2 pt-5">
-                    <h3 className="font-display text-2xl tracking-[-0.05em] text-[#172B45]">{service.title}</h3>
-                    <p className="mt-2 min-h-14 text-sm leading-5 text-[#60768A]">{service.description}</p>
-                    <div className="mt-5 flex items-center justify-between border-t border-[#E1EDF0] pt-4">
-                      <span className="text-xs font-extrabold text-[#52647A]">{service.price}</span>
-                      <Link href="/services" className="grid h-8 w-8 place-items-center rounded-lg bg-[#EEF8FA] text-[#084387] transition-colors hover:bg-[#F36B1D] hover:text-white" aria-label={`Explore ${service.title}`}>
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                    </div>
+              <article key={service.id} className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E7E5E2] bg-white transition hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(23,43,69,.09)]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#FFF1E8]">
+                  <img src={service.image_url || fallback} alt={service.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" onError={(event) => { event.currentTarget.src = fallback; }} />
+                  <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.12em] text-[#084387]">DhobiXpert care</span>
+                </div>
+                <div className="flex flex-1 flex-col p-4">
+                  <h3 className="text-lg font-extrabold text-[#172B45]">{service.name}</h3>
+                  <p className="mt-1 min-h-10 text-xs leading-5 text-[#60768A]">{service.description || "Professional care with doorstep pickup and delivery."}</p>
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#ECE9E5] pt-3">
+                    <div><span className="block text-[10px] font-bold uppercase tracking-[.1em] text-[#8490A0]">Starting rate</span><strong className="text-sm text-[#172B45]">{price ? money.format(Number(price.price)) : "On inspection"}</strong>{price && <span className="ml-1 text-xs text-[#60768A]">/ {price.unit}</span>}</div>
+                    <Link href="/book" className="rounded-lg bg-[#F36B1D] px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-[#D95512]">Book</Link>
                   </div>
-                </article>
-              </AnimatedInView>
+                </div>
+              </article>
             );
           })}
-        </div>
+        </div>}
       </div>
     </section>
   );
