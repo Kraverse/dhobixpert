@@ -36,12 +36,12 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#172B45] text-white">
+    <footer className="border-t-[6px] border-[#084387] bg-[#FFFDF8] text-[#172B45]">
       <div className="container py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr] lg:gap-20">
           <div>
-            <BrandMark className="[&_span]:text-white" />
-            <p className="mt-6 max-w-xs font-display text-3xl leading-none tracking-[-0.055em] text-white/90">
+            <BrandMark />
+            <p className="mt-6 max-w-xs font-display text-3xl leading-none tracking-[-0.055em] text-[#172B45]">
               Fresh Clothes. <em className="text-[#FFB17F]">Zero Hassle.</em>
             </p>
             <p className="mt-6 max-w-sm text-sm leading-6 text-white/62">
@@ -52,10 +52,10 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3">
             {footerLinks.map((group) => (
               <div key={group.title}>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FFB17F]">{group.title}</p>
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#F36B1D]">{group.title}</p>
                 <div className="mt-4 grid gap-3">
                   {group.links.map(([label, href]) => (
-                    <Link key={label} href={href} className="text-sm text-white/70 transition-colors hover:text-white">
+                    <Link key={label} href={href} className="text-sm font-semibold text-[#52647A] transition-colors hover:text-[#F36B1D]">
                       {label}
                     </Link>
                   ))}
@@ -65,9 +65,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-6 border-t border-white/12 pt-7 sm:grid-cols-[1fr_auto] sm:items-end">
-          <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-white/70">
-            <a href={`tel:${businessConfig.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-white">
+        <div className="mt-14 grid gap-6 border-t border-[#E8E1DA] pt-7 sm:grid-cols-[1fr_auto] sm:items-end">
+          <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-[#52647A]">
+            <a href={`tel:${businessConfig.phone.replace(/\s/g, "")}`} className="transition-colors hover:text-[#F36B1D]">
               {businessConfig.phone}
             </a>
             <a href={`mailto:${businessConfig.email}`} className="transition-colors hover:text-white">
