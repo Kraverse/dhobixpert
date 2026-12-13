@@ -8,15 +8,12 @@ import {
   ChevronRight,
   Clock3,
   Droplets,
-  Feather,
   MapPin,
   PackageCheck,
   ShieldCheck,
   Shirt,
   Smartphone,
-  Sparkles,
   Truck,
-  WandSparkles,
 } from "lucide-react";
 import { Link } from "wouter";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -26,7 +23,6 @@ import { CustomerAssistant } from "@/components/CustomerAssistant";
 import { PageShell } from "@/components/PageShell";
 import { ScrollDrift } from "@/components/ScrollDrift";
 import { SectionHeading } from "@/components/SectionHeading";
-import { ServiceVisual } from "@/components/ServiceVisual";
 import { assetUrls, faqs } from "@/config/business";
 
 const benefits = [
