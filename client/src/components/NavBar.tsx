@@ -171,23 +171,28 @@ export function NavBar() {
   useEffect(() => setOpen(false), [location]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="mx-auto mb-2 flex max-w-[1360px] flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-[#084387] px-3 py-2 text-white sm:px-5">
-        <p className="hidden text-xs font-semibold text-white/80 sm:block">Doorstep laundry & garment care in Ambernath (East)</p>
-        <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-[11px] font-semibold sm:gap-x-4 sm:text-xs">
-          <a href={`tel:${businessConfig.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[#FFB17F]"><Phone className="h-3.5 w-3.5 text-[#FFB17F]"/><span>{businessConfig.phone}</span></a>
-          <a href={businessConfig.socialLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DhobiXpert" className="inline-flex items-center gap-1.5 hover:text-[#FFB17F]"><MessageCircle className="h-3.5 w-3.5 text-[#FFB17F]"/><span className="hidden sm:inline">WhatsApp</span></a>
-          <a href={businessConfig.socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram DhobiXpert" className="inline-flex items-center gap-1.5 hover:text-[#FFB17F]"><Instagram className="h-3.5 w-3.5 text-[#FFB17F]"/><span className="hidden sm:inline">Instagram</span></a>
-          <a href={businessConfig.socialLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook DhobiXpert" className="inline-flex items-center gap-1.5 hover:text-[#FFB17F]"><Facebook className="h-3.5 w-3.5 text-[#FFB17F]"/><span className="hidden sm:inline">Facebook</span></a>
-          <a href={`mailto:${businessConfig.email}`} className="hidden items-center gap-1.5 hover:text-[#FFB17F] md:inline-flex"><Mail className="h-3.5 w-3.5 text-[#FFB17F]"/>{businessConfig.email}</a>
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="w-full bg-[#084387] text-white">
+        <div className="mx-auto flex min-h-10 max-w-[1280px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-1.5 sm:px-6 lg:px-9">
+          <p className="hidden text-xs font-semibold text-white/80 sm:block">Doorstep laundry & garment care in Ambernath (East)</p>
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-[11px] font-semibold sm:gap-x-4 sm:text-xs">
+            <a href={`tel:${businessConfig.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[#FFB17F]"><Phone className="h-3.5 w-3.5 text-[#FFB17F]"/><span>{businessConfig.phone}</span></a>
+            <a href={businessConfig.socialLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DhobiXpert" className="inline-flex items-center gap-1.5 hover:text-[#FFB17F]"><MessageCircle className="h-3.5 w-3.5 text-[#FFB17F]"/><span className="hidden sm:inline">WhatsApp</span></a>
+            <a href={businessConfig.socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram DhobiXpert" className="inline-flex items-center gap-1.5 hover:text-[#FFB17F]"><Instagram className="h-3.5 w-3.5 text-[#FFB17F]"/><span className="hidden sm:inline">Instagram</span></a>
+            <a href={businessConfig.socialLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook DhobiXpert" className="inline-flex items-center gap-1.5 hover:text-[#FFB17F]"><Facebook className="h-3.5 w-3.5 text-[#FFB17F]"/><span className="hidden sm:inline">Facebook</span></a>
+            <a href={`mailto:${businessConfig.email}`} className="hidden items-center gap-1.5 hover:text-[#FFB17F] md:inline-flex"><Mail className="h-3.5 w-3.5 text-[#FFB17F]"/>{businessConfig.email}</a>
+          </div>
         </div>
       </div>
-      <div className={cn("nav-surface mx-auto flex max-w-[1360px] items-center justify-between rounded-[1.3rem] px-4 py-3 transition-[background-color,box-shadow,backdrop-filter] duration-300 sm:px-5", scrolled || open ? "border border-white/70 bg-white/88 shadow-[0_14px_40px_rgba(27,66,91,0.12)] backdrop-blur-xl" : "bg-white/90 backdrop-blur-md")}>
-        <Link href="/" aria-label="DhobiExpert home"><BrandMark /></Link>
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("nav-link text-sm font-semibold transition-colors hover:text-[#F36B1D]", location === item.href ? "text-[#F36B1D]" : "text-[#52647A]")}>{item.label}</Link>)}</nav>
-        <div className="flex items-center gap-2"><DesktopSessionControl state={session} unreadCount={unreadCount} /><Link href="/book" className="nav-booking button-primary hidden sm:inline-flex">Book a pickup</Link><button type="button" className="grid h-10 w-10 place-items-center rounded-xl text-[#172B45] transition-colors hover:bg-[#FFF1E8] lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button></div>
+      <div className={cn("border-b border-[#E9E5E1] bg-white transition-shadow duration-300", scrolled || open ? "shadow-[0_8px_24px_rgba(23,43,69,.08)]" : "")}>
+        <div className="mx-auto flex min-h-[72px] max-w-[1280px] items-center justify-between gap-5 px-4 py-3 sm:px-6 lg:px-9">
+          <Link href="/" aria-label="DhobiXpert home"><BrandMark /></Link>
+          <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("nav-link text-sm font-semibold transition-colors hover:text-[#F36B1D]", location === item.href ? "text-[#F36B1D]" : "text-[#52647A]")}>{item.label}</Link>)}</nav>
+          <div className="flex items-center gap-2"><DesktopSessionControl state={session} unreadCount={unreadCount} /><Link href="/book" className="nav-booking button-primary hidden sm:inline-flex">Book pickup</Link><button type="button" className="grid h-10 w-10 place-items-center rounded-xl text-[#172B45] transition-colors hover:bg-[#FFF1E8] lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button></div>
+        </div>
       </div>
-      <AnimatePresence>{open && <motion.nav initial={reduceMotion ? false : { opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduceMotion ? {} : { opacity: 0, y: -6, scale: 0.99 }} transition={{ duration: 0.2 }} className="mx-auto mt-2 max-w-[1360px] rounded-[1.3rem] border border-white/70 bg-white/95 p-3 shadow-[0_18px_48px_rgba(27,66,91,0.14)] backdrop-blur-xl lg:hidden" aria-label="Mobile navigation"><div className="grid gap-1">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("rounded-xl px-4 py-3 text-base font-semibold transition-colors", location === item.href ? "bg-[#FFF1E8] text-[#F36B1D]" : "text-[#52647A] hover:bg-[#FFF7F2]")}>{item.label}</Link>)}<MobileSessionLinks state={session} unreadCount={unreadCount} /><Link href="/book" className="button-primary mt-2 justify-center">Book a pickup</Link></div></motion.nav>}</AnimatePresence>
+      <AnimatePresence>{open && <motion.nav initial={reduceMotion ? false : { opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduceMotion ? {} : { opacity: 0, y: -6, scale: 0.99 }} transition={{ duration: 0.2 }} className="mx-auto max-w-[1280px] border-b border-[#E9E5E1] bg-white p-3 shadow-[0_18px_48px_rgba(27,66,91,0.14)] lg:hidden" aria-label="Mobile navigation"><div className="grid gap-1">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("rounded-xl px-4 py-3 text-base font-semibold transition-colors", location === item.href ? "bg-[#FFF1E8] text-[#F36B1D]" : "text-[#52647A] hover:bg-[#FFF7F2]")}>{item.label}</Link>)}<MobileSessionLinks state={session} unreadCount={unreadCount} /><Link href="/book" className="button-primary mt-2 justify-center">Book a pickup</Link></div></motion.nav>}</AnimatePresence>
+
     </header>
   );
 }
