@@ -7,6 +7,11 @@ import {
   LogOut,
   MapPin,
   Menu,
+  Mail,
+  MessageCircle,
+  Phone,
+  Instagram,
+  Facebook,
   MessageSquareHeart,
   PackageSearch,
   ShieldCheck,
@@ -25,7 +30,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { mainNavigation } from "@/config/business";
+import { businessConfig, mainNavigation } from "@/config/business";
 import { cn } from "@/lib/utils";
 import { getSessionAction, type NavigationRole } from "@/components/navigation-model";
 
@@ -167,7 +172,17 @@ export function NavBar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className={cn("nav-surface mx-auto flex max-w-[1360px] items-center justify-between rounded-[1.3rem] px-4 py-3 transition-[background-color,box-shadow,backdrop-filter] duration-300 sm:px-5", scrolled || open ? "border border-white/70 bg-white/88 shadow-[0_14px_40px_rgba(27,66,91,0.12)] backdrop-blur-xl" : "bg-white/50 backdrop-blur-md")}>
+      <div className="mx-auto mb-2 flex max-w-[1360px] flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-[#084387] px-3 py-2 text-white sm:px-5">
+        <p className="hidden text-xs font-semibold text-white/80 sm:block">Doorstep laundry & garment care in Ambernath (East)</p>
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-[11px] font-semibold sm:gap-x-4 sm:text-xs">
+          <a href={`tel:${businessConfig.phone.replace(/\\s/g, "")}`} className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-[#FFB17F]"><Phone className="h-3.5 w-3.5 text-[#FFB17F]"/><span>{businessConfig.phone}</span></a>
+          <a href={businessConfig.socialLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DhobiXpert" className="inline-flex items-center gap-1.5 hover:text-[#FFB17F]"><MessageCircle className="h-3.5 w-3.5 text-[#FFB17F]"/><span className="hidden sm:inline">WhatsApp</span></a>
+          <a href={businessConfig.socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram DhobiXpert" className="inline-flex items-center gap-1.5 hover:text-[#FFB17F]"><Instagram className="h-3.5 w-3.5 text-[#FFB17F]"/><span className="hidden sm:inline">Instagram</span></a>
+          <a href={businessConfig.socialLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook DhobiXpert" className="inline-flex items-center gap-1.5 hover:text-[#FFB17F]"><Facebook className="h-3.5 w-3.5 text-[#FFB17F]"/><span className="hidden sm:inline">Facebook</span></a>
+          <a href={`mailto:${businessConfig.email}`} className="hidden items-center gap-1.5 hover:text-[#FFB17F] md:inline-flex"><Mail className="h-3.5 w-3.5 text-[#FFB17F]"/>{businessConfig.email}</a>
+        </div>
+      </div>
+      <div className={cn("nav-surface mx-auto flex max-w-[1360px] items-center justify-between rounded-[1.3rem] px-4 py-3 transition-[background-color,box-shadow,backdrop-filter] duration-300 sm:px-5", scrolled || open ? "border border-white/70 bg-white/88 shadow-[0_14px_40px_rgba(27,66,91,0.12)] backdrop-blur-xl" : "bg-white/90 backdrop-blur-md")}>
         <Link href="/" aria-label="DhobiExpert home"><BrandMark /></Link>
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">{mainNavigation.map((item) => <Link key={item.href} href={item.href} className={cn("nav-link text-sm font-semibold transition-colors hover:text-[#F36B1D]", location === item.href ? "text-[#F36B1D]" : "text-[#52647A]")}>{item.label}</Link>)}</nav>
         <div className="flex items-center gap-2"><DesktopSessionControl state={session} unreadCount={unreadCount} /><Link href="/book" className="nav-booking button-primary hidden sm:inline-flex">Book a pickup</Link><button type="button" className="grid h-10 w-10 place-items-center rounded-xl text-[#172B45] transition-colors hover:bg-[#FFF1E8] lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button></div>
