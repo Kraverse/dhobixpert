@@ -143,7 +143,7 @@ function ServiceabilityCheck() {
   const message = status === "available"
     ? "Pickup availability is currently open for this postal code. Continue to book when you are ready."
     : status === "unavailable"
-      ? "Pickup availability has not been opened for this postal code. Coverage details are being finalized."
+      ? "We are not currently accepting pickups for this postal code. Contact us if you think this is a mistake."
       : status === "error"
         ? "We could not check pickup availability right now. Please try again shortly."
         : null;
@@ -161,7 +161,7 @@ function ServiceabilityCheck() {
       <input id="pickup-postal-code" value={postalCode} onChange={(event) => setPostalCode(event.target.value)} inputMode="numeric" autoComplete="postal-code" maxLength={10} placeholder="Pickup postal code" className="h-11 min-w-0 flex-1 rounded-xl border border-[#C7E2E8] bg-white px-3.5 text-sm font-semibold text-[#172B45] outline-none placeholder:text-[#78909A] focus:border-[#F36B1D] focus:ring-4 focus:ring-[#DCEEFF]" />
       <button type="submit" disabled={!postalCode.trim() || status === "checking"} className="button-secondary h-11 shrink-0 px-4 disabled:cursor-not-allowed disabled:opacity-60">{status === "checking" ? "Checking…" : "Check pickup"}</button>
     </form>
-    <p className="mt-2 text-xs leading-5 text-[#60768A]">Coverage wording is being finalized. Your saved address is checked again against live service rules before a pickup window can be reserved.</p>
+    <p className="mt-2 text-xs leading-5 text-[#60768A]">Your postal code is checked against current service-area rules before a pickup window can be reserved.</p>
     <p aria-live="polite" className={`min-h-5 pt-2 text-xs font-bold leading-5 ${status === "available" ? "text-[#26755A]" : status === "unavailable" || status === "error" ? "text-[#8A5B2E]" : "text-transparent"}`}>{message || "Availability status will appear here."}</p>
   </section>;
 }
